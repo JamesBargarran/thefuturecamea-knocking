@@ -888,12 +888,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 .closing-back{
   position:fixed; inset:0; z-index:600; background:rgba(8,10,9,0.82);
   -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px);
-  display:flex; align-items:center; justify-content:center; padding:16px;
+  display:flex; padding:16px;
   opacity:0; transition:opacity .28s ease; overflow-x:hidden; overflow-y:auto;
 }
 .closing-back.open{ opacity:1; }
 .closing-card{
-  position:relative; width:min(1080px, calc(100vw - 32px)); max-width:100%; background:#17211e; color:var(--cc-ink);
+  position:relative; margin:auto; width:min(1080px, calc(100vw - 32px)); max-width:100%; background:#17211e; color:var(--cc-ink);
   font-family:'Nanum Myeongjo','Noto Serif KR',serif;
   padding:clamp(28px,4.2vw,58px) clamp(22px,4.4vw,60px);
   box-shadow:0 30px 90px rgba(0,0,0,0.6);
@@ -963,6 +963,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       </div>
       <button class="auth-btn" id="authSubmit" type="submit">로그인 · Sign In</button>
       <button class="auth-btn ghost" id="authSwitchBtn" type="button">회원가입으로 전환</button>
+      <button class="auth-btn ghost" id="authCancelBtn" type="button">닫기 · 취소</button>
     </form>
     <div class="auth-info" id="authMode">신규 사용자라면 회원가입 후 로그인하세요.</div>
   </div>
@@ -10189,6 +10190,17 @@ async function handleAuthSubmit() {
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
       if (error) throw error;
     } else {
+      // Upgrade path: if the visitor is currently an anonymous (auto-save) user, CONVERT that
+      // same account with updateUser so their anonymous-session data (same user_id) carries
+      // over. A plain signUp() would mint a NEW user_id and orphan everything they recorded.
+      if (currentUser && currentUser.is_anonymous) {
+        const { data, error } = await sb.auth.updateUser({ email, password });
+        if (error) throw error;
+        if (data && data.user) { currentUser = data.user; updateUserChip(); }
+        showAuthError('계정이 만들어졌습니다 — 지금까지의 기록이 그대로 연결됩니다. 이메일로 전송된 인증 링크를 확인하면 다른 기기에서도 로그인할 수 있어요.');
+        $('#authSubmit').disabled = false;
+        return;
+      }
       const { data, error } = await sb.auth.signUp({ email, password });
       if (error) throw error;
       if (!data.session) {
@@ -10233,6 +10245,22 @@ function updateUserChip() {
   applyRoleClasses();
   const chip = document.getElementById('userChip');
   if (!chip) return;
+  if (currentUser && currentUser.is_anonymous) {
+    // Anonymous auto-save user: records ARE persisting to the cloud under an anonymous id,
+    // but the visitor experiences it as "just works / local". Offer an optional upgrade to a
+    // real account, which carries the data over (see handleAuthSubmit's updateUser branch).
+    chip.style.display = 'inline-flex';
+    chip.innerHTML = `
+      <span style="color: var(--ink-faint); font-size: 9px; letter-spacing: 0.15em;">자동 저장됨</span>
+      <button id="guestUpgradeBtn" type="button">계정 만들기</button>
+    `;
+    document.getElementById('guestUpgradeBtn')?.addEventListener('click', () => {
+      setAuthMode('signup');
+      showAuthError(null);
+      showAuthOverlay(true);
+    });
+    return;
+  }
   if (currentUser) {
     chip.style.display = 'inline-flex';
     chip.innerHTML = `
@@ -11218,7 +11246,24 @@ async function bootApp() {
     await initSession(session);
     return;
   } else {
-    // Guest — load seed data in read-only mode
+    // No session — attempt a silent anonymous sign-in so a visitor's records persist to the
+    // cloud (keyed to an anonymous user_id) WITHOUT ever seeing a login screen. initSession is
+    // id-guarded, so the SIGNED_IN this triggers via onAuthStateChange is absorbed as a no-op.
+    // If anonymous sign-ins are disabled on the project or the call fails, fall back to the
+    // existing read-only guest path.
+    let anonSession = null;
+    try {
+      const { data, error } = await sb.auth.signInAnonymously();
+      if (error) throw error;
+      anonSession = data.session;
+    } catch (err) {
+      console.warn('Anonymous sign-in unavailable — read-only guest fallback', err);
+    }
+    if (anonSession) {
+      await initSession(anonSession);
+      return;
+    }
+    // Read-only guest fallback (anonymous sign-ins disabled / offline)
     showAuthOverlay(false);
     updateGuestChip();
     try {
@@ -11273,6 +11318,7 @@ if (SUPABASE_ENABLED) {
     $('#authForm') && $('#authForm').addEventListener('submit', (e) => { e.preventDefault(); handleAuthSubmit(); });
     $('#authSubmit') && $('#authSubmit').addEventListener('click', handleAuthSubmit);
     $('#authSwitchBtn') && $('#authSwitchBtn').addEventListener('click', () => setAuthMode(authMode === 'signin' ? 'signup' : 'signin'));
+    $('#authCancelBtn') && $('#authCancelBtn').addEventListener('click', () => { showAuthError(null); showAuthOverlay(false); });
 
     if (sb) {
       sb.auth.onAuthStateChange((event, session) => {
