@@ -71,6 +71,52 @@ header { border-bottom: 1px solid var(--rule); padding-bottom: 24px; margin-bott
 .group-tab { background: none; border: 1px solid transparent; color: var(--ink-faint); font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; padding: 9px 18px; cursor: pointer; transition: color 0.2s, border-color 0.2s; font-weight: 500; }
 .group-tab:hover { color: var(--ink); }
 .group-tab.active { color: var(--gold); border-color: var(--gold-dim); background: rgba(184, 155, 94, 0.08); }
+
+/* ===== 소개(About) · glowing edges · 100회 공연 기념 배지 ===== */
+.about-prose { max-width: 700px; font-family: var(--serif-body); color: var(--ink-dim); line-height: 1.85; }
+.about-prose .lede { font-size: 17px; color: var(--ink); font-style: italic; margin-bottom: 18px; }
+.about-prose h3 { font-family: var(--serif-display); font-style: italic; font-size: 20px; color: var(--ink); margin: 26px 0 10px; font-weight: 400; }
+.about-prose p { margin: 0 0 14px; }
+.about-prose a { color: var(--gold); }
+.about-prose .fine { font-size: 12px; color: var(--ink-faint); font-style: italic; }
+.about-disclaimer { max-width: 700px; margin-top: 24px; padding: 14px 18px; border: 1px solid var(--rule); background: var(--paper-raised); font-family: var(--serif-body); font-size: 13px; color: var(--ink-faint); font-style: italic; line-height: 1.7; }
+.faq-item { border-top: 1px solid var(--rule); padding: 18px 0; max-width: 740px; }
+.faq-item:last-of-type { border-bottom: 1px solid var(--rule); }
+.faq-q { font-family: var(--serif-display); font-size: 18px; font-style: italic; color: var(--ink); margin-bottom: 8px; }
+.faq-q .en { font-family: var(--mono); font-size: 10px; font-style: normal; letter-spacing: 0.12em; color: var(--gold); text-transform: uppercase; display: block; margin-top: 3px; }
+.faq-a { font-family: var(--serif-body); color: var(--ink-dim); line-height: 1.8; }
+.faq-a a { color: var(--gold); }
+.updates-list { max-width: 740px; }
+.update-row { display: flex; gap: 16px; padding: 12px 0; border-top: 1px solid var(--rule); }
+.update-row:first-child { border-top: none; }
+.update-date { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--gold); white-space: nowrap; flex: none; width: 104px; padding-top: 2px; }
+.update-text { font-family: var(--serif-body); color: var(--ink-dim); line-height: 1.7; }
+.show-badge { display: inline-flex; align-items: center; gap: 3px; font-family: var(--mono); font-size: 9px; font-weight: 600; letter-spacing: 0.06em; color: #1a140a; background: linear-gradient(145deg, #d8bd78, #b89b5e); border: 1px solid var(--gold-dim); border-radius: 2px; padding: 1px 6px; vertical-align: middle; box-shadow: 0 0 6px rgba(184,155,94,0.5); }
+.timeline-strip { display: flex; gap: 2px; align-items: flex-end; height: 34px; margin-top: 6px; }
+.timeline-seg { flex: 1 1 0; min-width: 3px; height: 100%; display: flex; align-items: flex-end; background: rgba(184,155,94,0.08); border-radius: 1px; }
+.timeline-seg .fill { width: 100%; background: var(--gold); border-radius: 1px; box-shadow: 0 0 5px rgba(184,155,94,0.55); }
+.timeline-legend { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 8px; letter-spacing: 0.06em; color: var(--ink-faint); margin-top: 3px; }
+.glow-legend { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.glow-legend .chip { font-family: var(--mono); font-size: 10px; color: var(--ink-dim); border: 1px solid var(--rule); border-radius: 2px; padding: 8px 12px; background: var(--paper-raised); }
+.lang-toggle { display: inline-flex; border: 1px solid var(--gold-dim); border-radius: 2px; overflow: hidden; }
+.lang-seg { background: transparent; border: none; color: var(--ink-faint); font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; padding: 4px 9px; cursor: pointer; transition: background 0.15s, color 0.15s; }
+.lang-seg + .lang-seg { border-left: 1px solid var(--gold-dim); }
+.lang-seg.active { background: rgba(184,155,94,0.18); color: var(--gold); }
+/* 생성형 AI 기여도 대시보드 (FAQ) */
+.ai-dash { max-width: 560px; margin: 14px 0 4px; border: 1px solid var(--rule); background: var(--paper-raised); padding: 14px 16px 12px; }
+.ai-dash-head { display: grid; grid-template-columns: 64px 1fr 40px; align-items: center; gap: 14px; margin-bottom: 8px; }
+.ai-dash-head .scale { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; color: var(--ink-faint); text-transform: uppercase; }
+.ai-dash-head .scale b { color: var(--gold); font-weight: 600; }
+.ai-row { display: grid; grid-template-columns: 64px 1fr 40px; align-items: center; gap: 14px; padding: 8px 0; }
+.ai-row + .ai-row { border-top: 1px solid rgba(58,51,41,0.5); }
+.ai-label { font-family: var(--serif-body); font-size: 13px; color: var(--ink-dim); }
+.ai-bar { position: relative; height: 7px; border-radius: 4px; background: linear-gradient(90deg, rgba(184,155,94,0.6), rgba(136,116,68,0.18) 55%, rgba(58,51,41,0.35)); }
+.ai-bar .tick { position: absolute; top: -4px; bottom: -4px; width: 1px; background: var(--rule); }
+.ai-bar .tick.l { left: 0; } .ai-bar .tick.r { right: 0; }
+.ai-bar .mark { position: absolute; top: 50%; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 7px solid var(--gold); transform: translate(-50%, -50%); filter: drop-shadow(0 0 3px rgba(184,155,94,0.65)); }
+.ai-pct { font-family: var(--mono); font-size: 12px; color: var(--ink); text-align: right; }
+/* 사진 저작권 캡션 (© 원작자) */
+.photo-credit { font-family: var(--mono); font-size: 8px; letter-spacing: 0.06em; color: var(--ink-faint); margin-top: 3px; text-align: left; opacity: 0.85; }
 nav { display: flex; gap: 0; margin-bottom: 40px; border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
 .tab { background: none; border: none; color: var(--ink-dim); font-family: var(--mono); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; padding: 16px 24px; cursor: pointer; position: relative; transition: color 0.2s; font-weight: 400; }
 .tab:hover { color: var(--ink); }
@@ -986,6 +1032,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <div class="counter-label">Visits Recorded</div>
         <div class="counter-manderley" id="manderleyCounter" style="display:none; font-family: var(--mono); font-size: 9px; letter-spacing: 0.22em; color: var(--ink-faint); text-transform: lowercase; margin-top: 4px;"></div>
         <div style="margin-top: 8px; display: flex; gap: 8px; justify-content: flex-end; align-items: center;">
+          <span id="langToggle" class="lang-toggle" title="언어 · Language">
+            <button type="button" class="lang-seg" data-lang="ko">한</button>
+            <button type="button" class="lang-seg" data-lang="en">EN</button>
+          </span>
           <button id="helpBtn" title="사용법 · 도움말" style="background: transparent; border: 1px solid var(--gold-dim); color: var(--gold); font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; padding: 4px 8px; cursor: pointer;">? 도움말</button>
           <button id="undoBtn" title="마지막 작업 되돌리기" style="background: transparent; border: 1px solid var(--rule); color: var(--ink-faint); font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; padding: 4px 8px; cursor: pointer;">↶ UNDO</button>
           <span id="saveIndicator" style="font-family: var(--mono); font-size: 9px; color: var(--ink-faint); letter-spacing: 0.1em; opacity: 0.5; transition: opacity 0.3s;">—</span>
@@ -1000,6 +1050,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <button class="group-tab" data-group="casting">캐스팅 · Casting</button>
     <button class="group-tab" data-group="cast">배우 · Performers</button>
     <button class="group-tab" data-group="data">데이터 · Archive</button>
+    <button class="group-tab" data-group="about">소개 · About</button>
   </div>
   <nav>
     <button class="tab active" data-page="record" data-group="record">기록 · Record</button>
@@ -1018,6 +1069,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <button class="tab tab-hidden" data-page="myfaves" data-group="cast">최애 · Faves</button>
     <button class="tab tab-hidden" data-page="favorites" data-group="cast">색상 · Tags</button>
     <button class="tab tab-hidden" data-page="data" data-group="data">데이터 · Archive</button>
+    <button class="tab tab-hidden" data-page="why" data-group="about">개요 · Overview</button>
+    <button class="tab tab-hidden" data-page="updates" data-group="about">업데이트 · Updates</button>
+    <button class="tab tab-hidden" data-page="faq" data-group="about">자주 묻는 질문 · FAQ</button>
   </nav>
 
   <div class="page active" id="page-record">
@@ -1486,15 +1540,16 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="casting-intro">
       각 배우의 체크인·체크아웃 날짜와 상태를 기록합니다. 한 배우가 여러 배역을 맡아도 정보는 통일 관리됩니다.
+      호텔에 머무는 배우는 <strong>현 거주자 · Residents</strong>, 체크아웃해 떠난 배우는 <strong>Missing Residents · 떠난 거주자</strong>로 표시됩니다.
     </div>
     <div class="history-controls">
       <input type="text" id="performerSearch" placeholder="배우명 검색…" style="flex: 1; min-width: 240px;">
       <select id="performerStatusFilter">
-        <option value="all">전체</option>
-        <option value="active">ACTIVE</option>
-        <option value="inactive">INACTIVE</option>
-        <option value="active-director">ACTIVE (Director)</option>
-        <option value="unset">— 미지정 —</option>
+        <option value="all">전체 · All</option>
+        <option value="active">현 거주자 · Residents</option>
+        <option value="inactive">Missing Residents · 떠난 거주자</option>
+        <option value="active-director">연출 · Director</option>
+        <option value="unset">— 미지정 · Unset —</option>
       </select>
     </div>
     <div id="performersList" class="pool-editor-list"></div>
@@ -1641,6 +1696,84 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <button class="mini-btn danger" id="deleteAccount" style="margin-left: 8px;" data-auth-only>계정 기록 전체 삭제</button>
       <button class="mini-btn danger admin-only" id="resetPool" style="margin-left: 8px;">캐스팅 풀 기본값 복원</button>
       <button class="mini-btn danger admin-only" id="resetScenes" style="margin-left: 8px;">장면 풀 기본값 복원</button>
+    </div>
+  </div>
+
+  <div class="page" id="page-why">
+    <h2 class="section-title">Overview</h2>
+    <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
+    <div class="about-prose">
+      <h3 style="margin-top:0;">왜 만들었나요?</h3>
+      <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.22em; color:var(--gold); text-transform:uppercase; margin:0 0 14px;">만든 이유</div>
+      <p class="lede">이곳은 슬립 노 모어(Sleep No More)를 향한 러브레터입니다.</p>
+      <p>흩어져 있던 출연진 정보를 모으고 정리해 누구나 쉽게 찾아보고 둘러볼 수 있도록 기록해 두었습니다. 오랜 시간 이 공연을 살아 숨 쉬게 해 온 수많은 퍼포머들을 기억하고, 새로 알아 가고, 함께 기리는 공간이 되었으면 합니다.</p>
+      <p>슬립 노 모어에는 공식 캐스트 기록이 없습니다. 그 빈자리를 채워 온 건 오랜 세월 공연을 보며 그 순간들을 기록하고 기억해 온 팬들이었습니다. 어떤 방식으로든 캐스트 기록에 힘을 보태 주신 모든 분의 노력에 깊은 감사를 전합니다.</p>
+      <div class="about-disclaimer">
+        이 프로젝트는 <strong>팬이 만든 비공식 아카이브</strong>로, <a href="https://www.instagram.com/punchdrunkint/" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">Punchdrunk</a> · <a href="https://www.instagram.com/msjackson_official/" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">Ms. Jackson</a> 등 그 어떤 공식 제작 주체와도 <strong>무관</strong>합니다. 초상 사진은 각 사진사에게 권리가 있습니다. 자세한 내용은 FAQ의 저작권 항목을 참고하세요.
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="page-faq">
+    <h2 class="section-title">FAQ</h2>
+    <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
+    <div class="about-prose" style="margin-bottom:8px;"><p>자주 묻는 질문들 · Frequently asked questions</p></div>
+
+    <div class="faq-item">
+      <div class="faq-q">공식 사이트인가요?<span class="en">Is this official?</span></div>
+      <div class="faq-a">아니요. 이곳은 <strong>팬 프로젝트</strong>이며 <a href="https://www.instagram.com/punchdrunkint/" target="_blank" rel="noopener noreferrer">Punchdrunk</a>, <a href="https://www.instagram.com/msjackson_official/" target="_blank" rel="noopener noreferrer">Ms. Jackson</a>, <a href="https://www.dumaurier.org/" target="_blank" rel="noopener noreferrer">대프니 듀 모리에 저작권 관리 측</a>과는 아무런 관련이 없습니다.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">캐스트 데이터는 얼마나 완전한가요?<span class="en">How complete is the cast data?</span></div>
+      <div class="faq-a">이 사이트의 캐스트 정보는 팬들이 함께 모아 온 기록입니다. 꼭 짚어 둘 점은 이 기록이 여러모로 <strong>불완전</strong>하다는 것입니다. 캐스트 리스트가 빈칸 없이 채워져 있어도 완전히 정확하다고 장담할 수는 없습니다. 공연이 이어지는 동안 일부 역할이 새로 생기기도 하고, 공연 중 교체도 있기에 혹 오류를 발견하실 경우 연락해 주시면 감사하겠습니다.<br><a href="mailto:supadope0325@naver.com">supadope0325@naver.com</a></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">배우에 붙은 금빛 배지는 뭔가요?<span class="en">The 100-show badge</span></div>
+      <div class="faq-a">기록된 공연이 <strong>100회 단위</strong>를 넘길 때마다 수여되는 작은 <strong>기념 메달</strong>입니다 (100 · 200 · 300 …). 이 무대에 쌓아 올린 밤들을 기리는 표식이에요.
+        <div style="margin-top:10px;" id="faqBadgeSample"></div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">생성형 AI를 사용했나요?<span class="en">Generative AI</span></div>
+      <div class="faq-a">생성형 AI는 작가가 아니라 <strong>도구</strong>로 쓰였습니다. 이 사이트의 모든 부분은 사람이 방향을 잡았습니다. 무엇을 만들지, 어떤 모습일지, 무슨 말을 할지는 모두 사람이 직접 정했습니다. 생성형 AI에게 창작의 주도권은 거의 주지 않았습니다. 다만 실제 작업에서 AI가 맡은 몫은 부분마다 다릅니다. 아래는 '전부 생성형 AI'부터 '전부 사람'까지의 척도로 나타낸 것입니다.
+        <div class="ai-dash" id="faqAiDash"></div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">사이트의 사진 저작권은 누구에게 있나요?<span class="en">Photo rights</span></div>
+      <div class="faq-a">이 사이트에 실린 인물 사진과 그 밖의 제3자 저작물의 권리는 <strong>원작자</strong>에게 있습니다. 이 자료들은 인물 식별과 논평, 교육을 위해 <strong>공정 이용</strong> 원칙에 따라 사용하고 있습니다. 권리를 가지고 계신 분이 작품의 사용 방식에 우려가 있으시면 언제든 연락해 주세요.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">쿠키 배너는 없나요?<span class="en">No cookie banner?</span></div>
+      <div class="faq-a">필요하지 않습니다. 이 사이트는 <strong>쿠키를 쓰지 않고</strong>, 방문자를 추적하지도 않습니다. 광고나 방문 분석을 위한 어떤 추적 도구도 두지 않았습니다. 로그인하면 관극 기록은 계정(클라우드)에 저장되고, 언어·화면 설정 같은 정보만 이 브라우저에 남습니다. 그 어느 것도 당신을 추적하는 데 쓰이지 않습니다.</div>
+    </div>
+  </div>
+
+  <div class="page" id="page-updates">
+    <h2 class="section-title">Updates</h2>
+    <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
+    <div class="about-prose" style="margin-bottom:12px;"><p>최근 변경 사항 · What's new (newest first)</p></div>
+    <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 14</div><div class="update-text"><strong>소개(About)</strong> 영역 신설: 개요 · 업데이트 · 자주 묻는 질문. <strong>100회 공연 기념 배지</strong>, 배우 사진 저작권 표기, 한국어·영어 전환을 더했습니다.</div></div>
+      <div class="update-row"><div class="update-date">2026 · 12 · 14</div><div class="update-text">휴대폰 홈 화면 앱(PWA)에서 클라우드 기록이 동기화되지 않던 문제를 바로잡았습니다.</div></div>
+      <div class="update-row"><div class="update-date">2026 · 12 · 10</div><div class="update-text">로그인 없이도 기록이 클라우드에 저장되는 <strong>익명 저장</strong>을 공개했습니다. 막공(442회 · 12/31)까지 세어 주는 <strong>폐막 카운트다운</strong> 배너와 공지를 더했습니다.</div></div>
+      <div class="update-row"><div class="update-date">2026 · 11 · 19</div><div class="update-text">휴대폰에서의 로그인을 안정화했습니다. 네트워크 상황과 무관하게 안정적으로 열립니다.</div></div>
+      <div class="update-row"><div class="update-date">2026 · 11 · 18</div><div class="update-text">홈 화면에 앱처럼 추가(설치)하는 안내를 더했습니다.</div></div>
+      <div class="update-row"><div class="update-date">2026 · 11 · 17</div><div class="update-text"><strong>캐스팅보드 · Board</strong> 탭을 추가했습니다. 회차를 고르면 그 밤의 캐스팅이 배역별 초상 사진 보드로 펼쳐집니다.</div></div>
+      <div class="update-row"><div class="update-date">2026 · 11 · 04</div><div class="update-text"><strong>최애 · Faves</strong> 탭과 배우 프로필 사진을 추가했습니다. 배역마다 나만의 최애를 순위로 지정할 수 있습니다.</div></div>
+      <div class="update-row"><div class="update-date">2026 · 11 · 03</div><div class="update-text">통계와 명단을 전체 · 시즌 · 연도 · 월 기간별로 볼 수 있는 변천사 필터를 더했습니다.</div></div>
+      <div class="update-row"><div class="update-date">2026 · 10 · 19</div><div class="update-text">캐스팅 풀의 등급·팀 이력이 새로고침해도 유지되도록 보완하고, 인터랙션 통계의 배우 표기 오류를 수정했습니다.</div></div>
+      <div class="update-row"><div class="update-date">2026 · 09 · 11</div><div class="update-text">관리자가 편집한 내용이 안전하게 저장·동기화되도록 보강했습니다.</div></div>
+      <div class="update-row"><div class="update-date">2026 · 07 · 31</div><div class="update-text">특정 배역이 비어 있던 회차도 '공백'으로 정확히 기록되도록 빈 캐스팅 처리를 더했습니다.</div></div>
+      <div class="update-row"><div class="update-date">2026 · 07 · 30</div><div class="update-text">캐스팅 입력을 개선했습니다. 공연 중 교체 투입 기록, 팀 단위 일괄 배치, 되돌리기(UNDO), 새로고침해도 보던 탭이 유지되는 기능을 더했습니다.</div></div>
+      <div class="update-row"><div class="update-date">2026 · 07 · 29</div><div class="update-text">오타 등으로 갈라진 같은 배역 이름을 하나로 합치는 배역 병합 도구를 더하고, 배역 표기를 정리했습니다.</div></div>
+      <div class="update-row"><div class="update-date">2026 · 07 · 08</div><div class="update-text">한 배우가 한 회차에서 여러 배역을 맡아도 정확히 집계되도록 통계 규칙을 정비하고, 대량 관극 기록·엑셀 일괄 입력·장면 풀 편집을 다듬었습니다.</div></div>
+      <div class="update-row"><div class="update-date">2026 · 05</div><div class="update-text">McKithan Hotel 아카이브를 공개했습니다. 회차 기록, 캐스팅 풀·팀 관리, 통계 · 배역 · 페어링 · 인터랙션, 맨덜리 경험. "당신이 본 그 밤, 기억하시죠?"</div></div>
     </div>
   </div>
 </div>
@@ -2837,7 +2970,7 @@ function openAssignPicker(charName, team, opts) {
       <div class="modal-sub">${subHead}</div>
       <div style="max-height:46vh; overflow:auto; margin-top:12px;">${list}</div>
       <div style="display:flex; justify-content:flex-end; margin-top:16px;">
-        <button type="button" class="btn ghost" style="width:auto; padding:10px 20px;" data-pick-cancel>닫기</button>
+        <button type="button" class="btn ghost" style="width:auto; padding:10px 20px;" data-pick-cancel>${L('close')}</button>
       </div>
       <div style="margin-top:10px; font-size:11px; color:var(--ink-faint); font-style:italic;">중간 시점 팀 이동은 배우 칩을 눌러 이력에서 편집하세요. 창 바깥/ESC = 닫기</div>
     </div>`;
@@ -3230,6 +3363,41 @@ function restoreTabFromHash() {
   page.classList.add('active');
   setActiveGroup(btn.dataset.group); // 해시로 진입한 탭이 속한 그룹을 상단 바에 반영
 }
+
+// ============ 가벼운 한/영 토글 (핵심 UI 라벨만; 본문 산문·토스트는 한국어 유지) ============
+// 네비 라벨('KO · EN')은 '·' 분리로 자동 전환, 그 외 정적 버튼은 data-i18n + I18N 맵, 동적 팝업은 L() 사용.
+let uiLang = 'ko';
+try { uiLang = localStorage.getItem('snm_lang') === 'en' ? 'en' : 'ko'; } catch (e) {}
+const I18N = {
+  close:       { ko: '닫기',                 en: 'Close' },
+  confirm:     { ko: '확인',                 en: 'OK' },
+  hideSession: { ko: '이 세션에서 보지 않기', en: "Don't show this session" },
+  hideDay:     { ko: '하루간 보지 않기',      en: 'Hide for a day' },
+  hideWeek:    { ko: '일주일간 보지 않기',    en: 'Hide for a week' },
+  hideForever: { ko: '다시 보지 않기',        en: "Don't show again" },
+};
+// 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
+function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
+function applyLang() {
+  document.documentElement.setAttribute('data-lang', uiLang);
+  // 네비 라벨: 'KO · EN' → EN 모드는 영문만, KO 모드는 기존 병기 그대로.
+  $$('.group-tab, .tab').forEach(el => {
+    if (el.dataset.ko === undefined) {
+      const full = el.textContent;
+      el.dataset.ko = full;
+      const i = full.indexOf(' · ');
+      el.dataset.en = i >= 0 ? full.slice(i + 3) : full;
+    }
+    el.textContent = (uiLang === 'en') ? el.dataset.en : el.dataset.ko;
+  });
+  // 정적 DOM의 data-i18n 요소.
+  $$('[data-i18n]').forEach(el => { const e = I18N[el.dataset.i18n]; if (e) el.textContent = (uiLang === 'en' ? e.en : e.ko); });
+  // 토글 활성 표시.
+  $$('#langToggle .lang-seg').forEach(b => b.classList.toggle('active', b.dataset.lang === uiLang));
+}
+function setLang(l) { uiLang = (l === 'en') ? 'en' : 'ko'; try { localStorage.setItem('snm_lang', uiLang); } catch (e) {} applyLang(); }
+$$('#langToggle .lang-seg').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+applyLang(); // 부팅 시 1회 적용(네비 라벨 캐시 + 저장된 언어 반영)
 
 // ============ RECORD ============
 let selectedScenes = [];
@@ -3822,10 +3990,10 @@ function showMilestonePopup(al) {
         <div class="modal-sub">${sub}</div>
         <div style="font-size:14px; color:var(--ink-dim); margin:12px 0 22px; line-height:1.6;">${body}</div>
         <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-          <button type="button" class="btn" style="width:auto; padding:12px 26px;" data-ms="close">닫기</button>
-          <button type="button" class="btn ghost" style="width:auto; padding:12px 16px;" data-ms="day">하루간 보지 않기</button>
-          <button type="button" class="btn ghost" style="width:auto; padding:12px 16px;" data-ms="week">일주일간 보지 않기</button>
-          <button type="button" class="btn ghost" style="width:auto; padding:12px 16px;" data-ms="forever">다시 보지 않기</button>
+          <button type="button" class="btn" style="width:auto; padding:12px 26px;" data-ms="close">${L('close')}</button>
+          <button type="button" class="btn ghost" style="width:auto; padding:12px 16px;" data-ms="day">${L('hideDay')}</button>
+          <button type="button" class="btn ghost" style="width:auto; padding:12px 16px;" data-ms="week">${L('hideWeek')}</button>
+          <button type="button" class="btn ghost" style="width:auto; padding:12px 16px;" data-ms="forever">${L('hideForever')}</button>
         </div>
       </div>`;
     document.body.appendChild(back);
@@ -5906,6 +6074,85 @@ let statsScope = 'watched'; // 'watched' or 'performances'
 let statsPeriod = { type: 'all' }; // 통계 기간: {type:'all'|'season'|'year'|'month', value}
 let statsView = 'performer'; // 'performer' or 'encounter'
 
+// ===== Glowing edges & 100회 공연 기념 배지 (파생·표시 전용, 저장 데이터 무변경) =====
+const BADGE_STEP = 100; // 100회 단위 기념 배지. (근접 알림용 MILESTONE_STEP=50 과 별개)
+// 생성형 AI 기여도(각 항목에서 'AI가 맡은 몫' %, 0=전부 사람·100=전부 AI). 체감에 맞게 자유 조정.
+const AI_CONTRIB = [
+  { k: '기획',     ai: 25 },
+  { k: '아트워크', ai: 90 },
+  { k: '디자인',   ai: 50 },
+  { k: '글',       ai: 20 },
+  { k: '코드',     ai: 90 },
+];
+
+// 한 배우의 전체(기간 무관) 기록 공연 회차. allTimePerfCounts 재사용(per-visit dedup).
+function allTimeShowCount(actor) {
+  return allTimePerfCounts(new Set([actor]))[actor] || 0;
+}
+
+// 기록된 공연이 100의 배수를 넘기면 수여되는 금빛 기념 배지 — 획득한 최고 구간 1개. 미달이면 ''.
+function milestoneBadgeHtml(showCount) {
+  const n = Math.floor((showCount || 0) / BADGE_STEP) * BADGE_STEP;
+  if (n < BADGE_STEP) return '';
+  return `<span class="show-badge" title="기록된 공연 ${showCount}회 · ${n}회 돌파 기념 / ${n}-show milestone">✦ ${n}</span>`;
+}
+
+// 기록된 공연이 많을수록 더 밝게 빛나는 금빛 테두리(glowing edges). dim=체크아웃(떠난 거주자)은 은은하게.
+function glowLevel(showCount) {
+  const n = showCount || 0;
+  if (n >= 100) return 5; if (n >= 60) return 4; if (n >= 30) return 3; if (n >= 10) return 2; if (n >= 1) return 1; return 0;
+}
+function glowStyle(showCount, dim) {
+  const lvl = glowLevel(showCount);
+  if (lvl === 0) return '';
+  const a = [0, 0.12, 0.2, 0.32, 0.48, 0.68][lvl] * (dim ? 0.35 : 1);
+  const spread = [0, 2, 4, 7, 11, 15][lvl];
+  return `box-shadow: 0 0 ${spread}px rgba(184,155,94,${a.toFixed(2)}); border-color: rgba(184,155,94,${Math.min(0.9, a + 0.18).toFixed(2)});`;
+}
+
+// 시즌 축을 따라 배우 출연 회차를 금빛 밝기로 보여주는 컴팩트 타임라인(glowing edges 원리).
+function performerActivityTimeline(actor) {
+  const seasons = sortedSeasons();
+  if (!seasons.length) return '';
+  const bySeason = {};
+  state.visits.forEach(v => {
+    if (v.isLegacy) return;
+    if (!getVisitActorAppearances(v).has(actor)) return;
+    const s = seasonOfVisit(v);
+    if (!s) return;
+    bySeason[s.id] = (bySeason[s.id] || 0) + 1;
+  });
+  const counts = seasons.map(s => bySeason[s.id] || 0);
+  const max = Math.max(1, ...counts);
+  if (!counts.some(c => c > 0)) return '';
+  const segs = seasons.map((s, i) => {
+    const c = counts[i];
+    const h = c ? Math.max(10, Math.round(c / max * 100)) : 0;
+    const op = c ? (0.3 + 0.7 * (c / max)).toFixed(2) : 0;
+    return `<div class="timeline-seg" title="${escapeHtml(s.name || s.id)} · ${c}회"><div class="fill" style="height:${h}%; opacity:${op};"></div></div>`;
+  }).join('');
+  const lab = s => escapeHtml((s && (s.name || s.id) || '').toString());
+  return `<div class="timeline-strip">${segs}</div><div class="timeline-legend"><span>${lab(seasons[0])}</span><span>시즌별 출연 · by season</span><span>${lab(seasons[seasons.length - 1])}</span></div>`;
+}
+
+// FAQ 탭의 동적 조각: 글로우 밝기 범례 + 배지 샘플. (page-faq 렌더 시 주입)
+function renderAboutFaq() {
+  const sample = $('#faqBadgeSample');
+  if (sample) sample.innerHTML = [100, 200, 300].map(n => milestoneBadgeHtml(n)).join(' ');
+  const dash = $('#faqAiDash');
+  if (dash) {
+    dash.innerHTML =
+      '<div class="ai-dash-head"><span></span><div class="scale"><b>생성형 AI</b><b>사람</b></div><span></span></div>' +
+      AI_CONTRIB.map(r => {
+        const ai = Math.max(0, Math.min(100, r.ai));
+        const markLeft = 100 - ai; // 왼쪽 끝=전부 AI, 오른쪽 끝=전부 사람
+        return `<div class="ai-row"><div class="ai-label">${escapeHtml(r.k)}</div>`
+          + `<div class="ai-bar"><span class="tick l"></span><span class="tick r"></span><span class="mark" style="left:${markLeft}%"></span></div>`
+          + `<div class="ai-pct">${ai}%</div></div>`;
+      }).join('');
+  }
+}
+
 function inWatchlist(actor) { return (state.watchlist || []).includes(actor); }
 function toggleWatchlist(actor) {
   if (guardGuest()) return;
@@ -7860,6 +8107,11 @@ function renderActorTags() {
 }
 
 // ============ 배역별 최애 (프로필 사진) ============
+// 사진 저작권 표기(프로덕션 스틸 기준 기본값). 출처가 다른 사진이 늘면 배우별 필드로 확장.
+const PHOTO_CREDIT = 'Ms. Jackson';
+function photoCreditHtml(actor) {
+  return (actor && performerPhoto(actor)) ? `<span class="photo-credit">© ${escapeHtml(PHOTO_CREDIT)}</span>` : '';
+}
 function performerPhoto(actor) {
   if (!actor) return null;
   const key = String(actor).trim();
@@ -8211,9 +8463,11 @@ function boardRoleCardHtml(role, castVal) {
     nameHtml = `<span class="board-actor"><span class="ba-empty">${isEmpty ? '공백' : '미기록'}</span></span>`;
   }
   const sub = role.sub ? `<span class="brl-sub">${escapeHtml(role.sub)}</span>` : '';
+  const credit = photoCreditHtml(primary); // 사진이 있을 때만 © 표기
   return `
     <div class="board-role">
       ${portrait}
+      ${credit}
       <div class="board-role-label" data-board-role="${escapeHtml(role.key)}">${escapeHtml(role.label)}${sub}</div>
       ${nameHtml}
     </div>`;
@@ -8382,13 +8636,16 @@ function renderPerformers() {
     });
   });
 
+  const showCounts = allTimePerfCounts(new Set(actors)); // glowing edges + 100회 배지용 (1패스)
   wrap.innerHTML = actors.map(a => {
     const c = state.performerCheckins[a] || {};
     const status = performerStatusComputed(a);
+    const shows = showCounts[a] || 0;
+    const showBadge = milestoneBadgeHtml(shows); // 글로우는 배우 탭에서 제외(배지만), 글로우는 배우 상세 창에만
     const statusLabel = {
-      'active': '<span style="color: var(--gold);">ACTIVE</span>',
-      'inactive': '<span style="color: var(--blood-bright);">INACTIVE</span>',
-      'active-director': '<span style="color: var(--gold);">ACTIVE (Director)</span>',
+      'active': '<span style="color: var(--gold);" title="현 거주자 · Resident">RESIDENT</span>',
+      'inactive': '<span style="color: var(--blood-bright);" title="체크아웃 · 떠난 거주자">MISSING</span>',
+      'active-director': '<span style="color: var(--gold);" title="연출 · Director">DIRECTOR</span>',
       'unset': '<span style="color: var(--ink-faint);">—</span>'
     }[status] || '';
     const roles = actorRoles[a] || [];
@@ -8402,7 +8659,7 @@ function renderPerformers() {
     return `
       <div class="pool-card" data-perf-actor="${escapeHtml(a)}">
         <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
-          <div class="pool-char-name">${dotHtml}${escapeHtml(a)}${manualBadge}</div>
+          <div class="pool-char-name">${dotHtml}${escapeHtml(a)}${manualBadge}${showBadge ? `<span style="margin-left:6px;">${showBadge}</span>` : ''}</div>
           <div style="display:flex; align-items:center; gap:8px; flex:none;">
             <span style="font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em;">${statusLabel}</span>
             ${currentUserIsAdmin && manualOnly ? `<button type="button" data-remove-manual="${escapeHtml(a)}" title="명단에서 제거 (풀·기록에 없는 수동 등록 배우)" style="background:transparent; border:1px solid var(--rule); color:var(--ink-faint); font-family:var(--mono); font-size:9px; letter-spacing:0.1em; padding:2px 7px; cursor:pointer; white-space:nowrap;">제거</button>` : ''}
@@ -8567,11 +8824,23 @@ function openActorModal(actor) {
   ` : '';
 
   const content = `
+    ${performerPhoto(actor) ? `<div style="display:flex; justify-content:center; margin-bottom:20px;"><div style="width:150px;"><div style="width:150px; height:190px; overflow:hidden; border:1px solid var(--rule); background:var(--paper-deep);"><img src="${performerPhoto(actor)}" alt="${escapeHtml(actor)}" style="width:100%; height:100%; object-fit:cover; display:block;"></div>${photoCreditHtml(actor)}</div></div>` : ''}
     <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 24px; padding: 16px; background: var(--paper-raised); border: 1px solid var(--rule);">
       <div><div style="font-family: var(--mono); font-size: 9px; color: var(--gold); letter-spacing: 0.2em;">총 인카운터</div><div style="font-family: var(--serif-display); font-size: 28px; font-style: italic;">${count}</div></div>
       <div><div style="font-family: var(--mono); font-size: 9px; color: var(--gold); letter-spacing: 0.2em;">만날 확률</div><div style="font-family: var(--serif-display); font-size: 28px; font-style: italic;">${prob}%</div></div>
       <div><div style="font-family: var(--mono); font-size: 9px; color: var(--gold); letter-spacing: 0.2em;">고유 배역</div><div style="font-family: var(--serif-display); font-size: 28px; font-style: italic;">${new Set(encounters.map(e => e.scene && e.scene.id).filter(Boolean)).size}</div></div>
     </div>
+    ${(() => {
+      const allShows = allTimeShowCount(actor);
+      if (!allShows) return '';
+      return `<div style="margin-bottom:24px; padding:14px 16px; border:1px solid var(--rule); background:var(--paper-raised);">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span style="font-family:var(--mono); font-size:9px; color:var(--gold); letter-spacing:0.2em;">기록된 공연 · RECORDED SHOWS</span>
+          <span style="font-family:var(--serif-display); font-size:22px; font-style:italic;">${allShows}</span>
+          ${milestoneBadgeHtml(allShows)}
+        </div>
+      </div>`;
+    })()}
     ${playedSection}
     ${Object.entries(byType).filter(([_,items])=>items.length>0).map(([type, items]) => `
       <div style="margin-bottom: 20px;">
@@ -10150,6 +10419,8 @@ const PAGE_RENDERERS = {
   myfaves: () => renderMyFaves(),
   board: () => renderCastingBoard(),
   data: () => { renderBulkWatch(); refreshMergeTool(); },
+  faq: () => renderAboutFaq(),
+  // why · updates 는 정적 콘텐츠라 렌더러 불필요.
 };
 function renderActive(page) {
   (PAGE_RENDERERS[page] || (() => {}))();
@@ -11612,7 +11883,7 @@ document.addEventListener('keydown', (e) => {
       +'<div class="step"><span class="n">1</span><span>Safari 하단의 <b>공유</b> 버튼(네모에 화살표)을 누르세요.</span></div>'
       +'<div class="step"><span class="n">2</span><span>메뉴에서 <b>홈 화면에 추가</b> 를 선택하세요.</span></div>'
       +'<div class="step"><span class="n">3</span><span>오른쪽 위 <b>추가</b> 를 누르면 완료됩니다.</span></div>'
-      +'<button class="pwa-ok" type="button">확인</button></div>';
+      +'<button class="pwa-ok" type="button">'+L('confirm')+'</button></div>';
     document.body.appendChild(sheet);
     sheet.querySelector('.pwa-ok').onclick=function(){ sheet.style.display='none'; setDismissed(); };
     sheet.onclick=function(e){ if(e.target===sheet){ sheet.style.display='none'; } };
@@ -11751,10 +12022,10 @@ document.addEventListener('keydown', (e) => {
       +   '</div>'
       + '</div>'
       + '<div class="cc-actions">'
-      +   '<button type="button" class="cc-btn primary" data-cd="close">닫기</button>'
-      +   '<button type="button" class="cc-btn" data-cd="session">이 세션에서 보지 않기</button>'
-      +   '<button type="button" class="cc-btn" data-cd="day">하루간 보지 않기</button>'
-      +   '<button type="button" class="cc-btn" data-cd="forever">다시 보지 않기</button>'
+      +   '<button type="button" class="cc-btn primary" data-cd="close">'+L('close')+'</button>'
+      +   '<button type="button" class="cc-btn" data-cd="session">'+L('hideSession')+'</button>'
+      +   '<button type="button" class="cc-btn" data-cd="day">'+L('hideDay')+'</button>'
+      +   '<button type="button" class="cc-btn" data-cd="forever">'+L('hideForever')+'</button>'
       + '</div>'
       + '</div>';
   }
