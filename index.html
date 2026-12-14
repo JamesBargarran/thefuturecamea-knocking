@@ -6994,10 +6994,21 @@ function populateTeamsSeasonSelect() {
 function populateTeamsDateSelect() {
   const sel = $('#teamsDate'); if (!sel) return;
   const dates = teamsSeasonId ? datesInSeason(teamsSeasonId) : [];
-  sel.innerHTML = dates.length
-    ? dates.map(d => `<option value="${d}">${d}</option>`).join('')
-    : '<option value="">— 공연 기록 없음 —</option>';
-  if (!dates.includes(teamsDate)) teamsDate = dates.length ? dates[dates.length - 1] : ''; // 기본=시즌 최신일
+  // 열린(현재 진행 중) 시즌이면 '오늘'을 기준일 후보로 올려 기본값으로 쓴다. 팀 '로스터'는
+  // '마지막 공연 기록일'이 아니라 '지금 이 순간의 로스터'를 보여줘야 하기 때문 — 적용 시작일이
+  // 최신 공연일보다 뒤인 배치(예: 최근 배치/최근 체크인)가 팀관리에서만 안 보이던 문제를 해결한다.
+  // (시즌결산은 시즌 전체를 오늘까지 훑어 이미 보였음.) 과거 날짜 조회는 드롭다운에서 그대로 가능.
+  const range = teamsSeasonId ? seasonDateRange(teamsSeasonId) : null;
+  const today = todayIso();
+  const seasonOpenNow = !!range && range[1] === null && today >= normalizeDateStr(range[0]);
+  const showToday = seasonOpenNow && !dates.includes(today);
+  const opts = [];
+  if (showToday) opts.push(`<option value="${today}">${today} · 오늘(현재 로스터)</option>`);
+  opts.push(...dates.map(d => `<option value="${d}">${d}</option>`));
+  sel.innerHTML = opts.length ? opts.join('') : '<option value="">— 공연 기록 없음 —</option>';
+  const valid = showToday ? [today, ...dates] : dates;
+  // 기본값: 열린 시즌=오늘, 닫힌 시즌=그 시즌 최신 공연일 (기존 동작 유지)
+  if (!valid.includes(teamsDate)) teamsDate = seasonOpenNow ? today : (dates.length ? dates[dates.length - 1] : '');
   sel.value = teamsDate || '';
 }
 
@@ -11295,8 +11306,14 @@ async function loadFromSupabase() {
       if (restored) queueScenePush(s.id);
     });
   }
-  // Restore per-actor character meta (team/availability/status/subName) the remote row lacks.
-  if (currentUserIsAdmin && seed.characters.length > 0) {
+  // Restore per-actor character meta (team/availability/status/subName/teamLog/statusLog) the remote
+  // row lacks. PRESERVATION runs for EVERY session — not just admin — because a page-load now does a
+  // silent anonymous sign-in by default (signInAnonymously). A non-admin load replaces state.characters
+  // with the cloud rows (whose actor_meta has historically been empty) and then saveState()s; if the
+  // admin's locally-entered team/grade data isn't re-merged here first, that load WIPES it from
+  // localStorage before the admin ever signs in — so it never reaches the cloud either. Merging local
+  // back in is harmless for guests (they never push). Re-PUSH stays admin-only.
+  if (seed.characters.length > 0) {
     state.characters.forEach(c => {
       const loc = localCharByName[c.name];
       if (!loc || !loc.actorMeta) return;
@@ -11322,7 +11339,7 @@ async function loadFromSupabase() {
         }
         c.actorMeta[actor] = filled;
       });
-      if (restored) queueCharacterPush(c.name);
+      if (restored && currentUserIsAdmin) queueCharacterPush(c.name); // 보존은 전원, 재푸시는 관리자만
     });
   }
   if (seed.performances.length > 0) {
@@ -11559,9 +11576,15 @@ async function bootApp() {
     try {
       const seed = await fetchSeedFromSupabase();
       if (seed) {
+        // 세션 없는 게스트 로드도 state.characters를 클라우드(빈 actor_meta)로 교체 후 saveState 하므로,
+        // 관리자가 로컬에 입력한 팀/등급 메타가 날아간다 → 교체 전에 스냅샷해 두고 교체 후 다시 병합(원격
+        // 우선·로컬로 공백 채움). loadFromSupabase의 self-heal과 같은 취지. 게스트는 push 안 하므로 안전.
+        const localMetaByName = {};
+        (state.characters || []).forEach(c => { if (c && c.actorMeta && Object.keys(c.actorMeta).length) localMetaByName[c.name] = c.actorMeta; });
         if (seed.characters.length > 0) state.characters = reorderCharacters(seed.characters);
         rebuildCharAliasMap();
         state.characters = reorderCharacters(state.characters);
+        state.characters.forEach(c => { if (localMetaByName[c.name]) c.actorMeta = deepMergeActorMeta(c.actorMeta || {}, localMetaByName[c.name]); });
         if (seed.scenes.length > 0) state.scenes = mergeNewSeedScenes(seed.scenes).sort((a, b) => (a.sortIdx ?? 999) - (b.sortIdx ?? 999));
         if (seed.performances.length > 0) {
           state.visits = seed.performances.map(p => ({
