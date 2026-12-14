@@ -10189,6 +10189,13 @@ async function handleAuthSubmit() {
     if (authMode === 'signin') {
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
       if (error) throw error;
+      // 로그인 성공 → 전체 리로드로 깨끗이 재부팅. bootApp의 getSession이 '실제 계정' 세션을 읽어
+      // 그 계정 데이터를 처음부터 로드하는, PC/폰웹에서 검증된 경로를 그대로 탄다. 이렇게 하면
+      // 익명→실계정 전환 잔여(익명의 빈 개인상태가 남아 재렌더되는 틈)와 onAuthStateChange의
+      // fire-and-forget initSession 경합을 원천 차단 — 특히 홈화면 PWA(iOS)에서 "로그인은 됐는데
+      // 기록이 안 붙는" 증상의 확실한 해결. (로그아웃도 동일하게 location.reload() 사용.)
+      location.reload();
+      return;
     } else {
       // Upgrade path: if the visitor is currently an anonymous (auto-save) user, CONVERT that
       // same account with updateUser so their anonymous-session data (same user_id) carries
@@ -10247,13 +10254,25 @@ function updateUserChip() {
   if (!chip) return;
   if (currentUser && currentUser.is_anonymous) {
     // Anonymous auto-save user: records ARE persisting to the cloud under an anonymous id,
-    // but the visitor experiences it as "just works / local". Offer an optional upgrade to a
-    // real account, which carries the data over (see handleAuthSubmit's updateUser branch).
+    // but the visitor experiences it as "just works / local". Two exits are offered:
+    //   • 로그인 (signin): for someone who ALREADY has an account on another device/browser.
+    //     This is the fix for the iOS home-screen PWA (standalone) case — a PWA has its own
+    //     localStorage jar separate from Safari, so it never saw the Safari login session and
+    //     silently auto-signed-in as a brand-new anonymous user. Logging into the same account
+    //     here reunites this device with the real user_id (personal data is keyed on user_id).
+    //   • 계정 만들기 (signup): for a genuine new visitor — converts THIS anonymous account via
+    //     updateUser so the auto-saved data carries over (see handleAuthSubmit's updateUser branch).
     chip.style.display = 'inline-flex';
     chip.innerHTML = `
       <span style="color: var(--ink-faint); font-size: 9px; letter-spacing: 0.15em;">자동 저장됨</span>
+      <button id="guestSigninBtn" type="button" style="color: var(--ink); border-color: var(--ink-dim);" title="다른 기기에서 쓰던 계정으로 로그인하면 그 기록이 이 기기에도 나타납니다">로그인</button>
       <button id="guestUpgradeBtn" type="button">계정 만들기</button>
     `;
+    document.getElementById('guestSigninBtn')?.addEventListener('click', () => {
+      setAuthMode('signin');
+      showAuthError(null);
+      showAuthOverlay(true);
+    });
     document.getElementById('guestUpgradeBtn')?.addEventListener('click', () => {
       setAuthMode('signup');
       showAuthError(null);
