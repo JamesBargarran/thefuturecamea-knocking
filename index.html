@@ -1791,6 +1791,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p>최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 15</div><div class="update-text"><strong>영어 전환(EN) 추가 확장</strong> — 저장·삭제 등의 알림과 확인창, 그리고 주요 팝업(관극 확인 · 등급/팀 적용 시작일 · 등급·팀 이력 편집)을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 15</div><div class="update-text"><strong>사진첩 · Gallery</strong> 탭을 새로 더했습니다. 거주자 · Residents와 떠난 거주자 · Missing Residents의 프로필 사진을 상태별로 모아 봅니다. 배우 이름에 한국어·영문 병기를 추가하고(갤러리·퍼포머 탭), 퍼포머 탭에서는 ‘+N’ 배역을 눌러 전체 배역을 펼쳐볼 수 있습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 15</div><div class="update-text"><strong>회차 정보 엑셀 내려받기</strong>를 더했습니다. 회차 탭에서 전체 회차의 배역별 캐스팅을 엑셀 파일로 받아볼 수 있습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 15</div><div class="update-text"><strong>영어 전환(EN)</strong>을 크게 확장했습니다. 주요 메뉴·버튼·입력 폼에 더해 각 탭 설명문, 로그인 화면, 상단 상태 표시(자동 저장 · 로그인 · 계정 만들기)까지 영어로 전환됩니다.</div></div>
@@ -2389,7 +2390,7 @@ function snapshotForUndo(label) {
 function undoLast() {
   const last = undoStack.pop();
   updateUndoBtn();
-  if (!last) { showToast('되돌릴 작업이 없습니다'); return; }
+  if (!last) { showToast(L('msgNothingToUndo')); return; }
   try {
     const restored = JSON.parse(last.snap);
     // Capture pre-undo snapshots so the revert can be RE-QUEUED to the cloud. Undo used to
@@ -2443,7 +2444,7 @@ function undoLast() {
     renderHistory();
     renderActive(document.querySelector('.tab.active')?.dataset.page);
     showToast(`되돌렸습니다: ${last.label}`);
-  } catch (e) { showToast('되돌리기 실패'); }
+  } catch (e) { showToast(L('msgUndoFailed')); }
 }
 
 let lastSaveTime = 0;
@@ -2712,7 +2713,7 @@ function queueSeasonsPush() {
 }
 function addManualPerformer(actor) {
   actor = (actor || '').trim();
-  if (!actor) { showToast('배우명을 입력하세요'); return false; }
+  if (!actor) { showToast(L('msgEnterPerformer')); return false; }
   if (!currentUserIsAdmin) return false; // shared/global — admin only
   if (!Array.isArray(state.manualPerformers)) state.manualPerformers = [];
   // 이미 어디든(풀/기록/수동) 존재하면 중복 등록 불필요 — 단, 숨김 상태면 복원해서 보이게.
@@ -2726,7 +2727,7 @@ function addManualPerformer(actor) {
     state.manualPerformers.push(actor);
     queueManualPerformerPush(actor);
   } else if (!wasHidden) {
-    showToast('이미 등록된 배우'); return false;
+    showToast(L('msgPerformerExists')); return false;
   }
   saveState();
   return true;
@@ -2987,7 +2988,7 @@ function assignmentCandidates(charName, team, opts) {
 }
 // + 배치 모달. opts = { date, from, rerender }(Teams) | { seasonId, seasonStart, rerender }(Review)
 function openAssignPicker(charName, team, opts) {
-  if (!currentUserIsAdmin) { showToast('관리자만 배치할 수 있습니다'); return; }
+  if (!currentUserIsAdmin) { showToast(L('msgAdminOnlyAssign')); return; }
   const cands = assignmentCandidates(charName, team, opts);
   const teamKo = team === 'Pink' ? 'Pink' : 'Blue';
   const back = document.createElement('div');
@@ -3077,22 +3078,22 @@ function askEffectiveDate(defaultIso, opts) {
     const back = document.createElement('div');
     back.className = 'modal-backdrop open';
     back.style.zIndex = '450';
-    const kindLabel = opts.kind === 'team' ? '팀' : '등급';
-    const toLabel = opts.to === '' ? `${kindLabel} 없음` : (opts.to || '');
+    const kindLabel = opts.kind === 'team' ? L('wordTeam') : L('wordGrade');
+    const toLabel = opts.to === '' ? Lf('aedNoKind', { kind: kindLabel }) : (opts.to || '');
     const ctx = opts.actor
       ? `<div class="modal-sub">${escapeHtml(opts.actor)}${opts.char ? ' · ' + escapeHtml(opts.char) : ''}${opts.to !== undefined ? ` → <strong style="color:var(--gold);">${escapeHtml(toLabel)}</strong>` : ''}</div>`
       : '';
     back.innerHTML = `
       <div class="modal" style="max-width:420px; text-align:center;">
-        <h3 style="margin-bottom:6px;">${kindLabel} 변경 적용 시작일</h3>
+        <h3 style="margin-bottom:6px;">${Lf('aedTitle', { kind: kindLabel })}</h3>
         ${ctx}
-        <div style="font-size:13px; color:var(--ink-dim); margin:10px 0 14px; line-height:1.6;">이 날짜부터의 회차에 새 ${kindLabel}이(가) 반영됩니다.<br>이전 회차는 기존 ${kindLabel}을(를) 유지합니다.</div>
+        <div style="font-size:13px; color:var(--ink-dim); margin:10px 0 14px; line-height:1.6;">${Lf('aedDesc', { kind: kindLabel })}</div>
         <input type="date" id="aedDate" value="${escapeHtml(defaultIso || '')}" style="font-family:var(--mono); font-size:15px; padding:10px 14px; background:var(--paper); border:1px solid var(--rule); color:var(--ink); text-align:center;">
         <div style="display:flex; gap:10px; justify-content:center; margin-top:18px;">
-          <button type="button" class="btn ghost" style="width:auto; padding:12px 22px;" data-aed="cancel">취소</button>
-          <button type="button" class="btn" style="width:auto; padding:12px 28px;" data-aed="ok">적용</button>
+          <button type="button" class="btn ghost" style="width:auto; padding:12px 22px;" data-aed="cancel">${L('cancel')}</button>
+          <button type="button" class="btn" style="width:auto; padding:12px 28px;" data-aed="ok">${L('apply')}</button>
         </div>
-        <div style="margin-top:12px; font-size:11px; color:var(--ink-faint); font-style:italic;">창 바깥 클릭 또는 ESC = 취소</div>
+        <div style="margin-top:12px; font-size:11px; color:var(--ink-faint); font-style:italic;">${L('modalEscCancel')}</div>
       </div>`;
     document.body.appendChild(back);
     const inp = back.querySelector('#aedDate');
@@ -3153,8 +3154,8 @@ function manageStatusHistory(charName, actorName) {
   back.style.zIndex = '450';
   back.innerHTML = `
     <div class="modal" style="max-width:500px;">
-      <h3 style="margin-bottom:4px;">등급·팀 이력 · ${escapeHtml(actorName)}</h3>
-      <div class="modal-sub">${escapeHtml(charName)} · 언제부터 어떤 등급/팀인지 구간별로 지정</div>
+      <h3 style="margin-bottom:4px;">${L('hsTitle')} · ${escapeHtml(actorName)}</h3>
+      <div class="modal-sub">${escapeHtml(charName)} · ${L('hsSub')}</div>
       ${FIELDS.map(f => `
         <div style="margin-top:16px;">
           <div style="font-family:var(--mono); font-size:11px; letter-spacing:0.18em; color:var(--gold); text-transform:uppercase; margin-bottom:8px;">${f.label} 이력</div>
@@ -3163,10 +3164,10 @@ function manageStatusHistory(charName, actorName) {
         </div>
       `).join('')}
       <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
-        <button type="button" class="btn ghost" style="width:auto; padding:11px 22px;" data-hs-cancel>취소</button>
-        <button type="button" class="btn" style="width:auto; padding:11px 28px;" data-hs-save>저장</button>
+        <button type="button" class="btn ghost" style="width:auto; padding:11px 22px;" data-hs-cancel>${L('cancel')}</button>
+        <button type="button" class="btn" style="width:auto; padding:11px 28px;" data-hs-save>${L('saveShort')}</button>
       </div>
-      <div style="margin-top:12px; font-size:11px; color:var(--ink-faint); font-style:italic; line-height:1.6;">각 구간은 "그 날짜부터 다음 전환 전까지" 유효합니다. 창 바깥 클릭 또는 ESC = 취소</div>
+      <div style="margin-top:12px; font-size:11px; color:var(--ink-faint); font-style:italic; line-height:1.6;">${L('hsHint')}</div>
     </div>`;
   document.body.appendChild(back);
 
@@ -3270,7 +3271,7 @@ function manageStatusHistory(charName, actorName) {
     if (typeof renderStats === 'function') renderStats();
     if (typeof renderTeams === 'function' && document.getElementById('page-teams') && document.getElementById('page-teams').classList.contains('active')) renderTeams();
     if (typeof renderReview === 'function' && document.getElementById('page-review') && document.getElementById('page-review').classList.contains('active')) renderReview();
-    showToast('등급·팀 이력 저장됨');
+    showToast(L('msgGradeTeamSaved'));
   });
   document.addEventListener('keydown', onKey);
 }
@@ -3520,9 +3521,143 @@ const I18N = {
   chipSignInRecord: { ko: '로그인 · 기록하기', en: 'Sign in to record' },
   saveSaved:        { ko: '저장됨',            en: 'Saved' },
   saveCloudSaved:   { ko: '클라우드 저장됨',   en: 'Cloud-saved' },
+
+  // ── 2단계: 토스트/확인창 영문화 ──
+  msgNoDateCol: { ko: '"date" 컬럼을 찾을 수 없습니다', en: 'Could not find the "date" column' },
+  msgCsvExported: { ko: 'CSV 내보내기 완료', en: 'CSV export complete' },
+  msgNoCastingSheet: { ko: 'Casting 시트를 찾을 수 없습니다', en: 'Casting sheet not found' },
+  msgNoEncountersSheet: { ko: 'Encounters 시트를 찾을 수 없습니다', en: 'Encounters sheet not found' },
+  msgNeedBarTrio: { ko: 'Host · Woman in Bar · Man in Bar 캐스팅이 모두 필요합니다', en: 'Host · Woman in Bar · Man in Bar casting are all required' },
+  msgLegacyDeleted: { ko: 'Legacy 삭제됨', en: 'Legacy deleted' },
+  cfmDeleteAllLegacy: { ko: 'Legacy 시드 데이터를 모두 삭제할까요?', en: 'Delete all legacy seed data?' },
+  cfmDeleteLegacy: { ko: 'Legacy 시드 데이터를 삭제할까요?', en: 'Delete legacy seed data?' },
+  msgLegacySeedDeleted: { ko: 'Legacy 시드 삭제됨', en: 'Legacy seed deleted' },
+  msgMarkedManderley: { ko: 'The Manderley Experience로 표시되었습니다', en: 'Marked as The Manderley Experience' },
+  msgMarkedManderley2: { ko: 'The Manderley Experience로 표시됨', en: 'Marked as The Manderley Experience' },
+  msgNoDataToImport: { ko: '가져올 데이터가 없습니다', en: 'No data to import' },
+  msgNoDataToImportDetail: { ko: '가져올 데이터가 없습니다 (날짜가 비어있거나 캐스팅 정보가 없음)', en: 'No data to import (date is empty or casting info is missing)' },
+  msgSceneNameExists: { ko: '같은 이름의 장면이 이미 있어요', en: 'A scene with that name already exists' },
+  cfmDeleteAccount: { ko: '경고: 내 계정의 모든 기록을 영구 삭제합니다.\n관극 기록·인카운터·메모·태그가 모두 사라집니다.\n시드 공연 데이터(날짜·캐스팅 원본)는 유지됩니다.', en: 'Warning: this permanently deletes all records in my account.\nVisits, encounters, notes and tags will all be gone.\nSeed performance data (dates·original casting) is kept.' },
+  msgAccountDeleted: { ko: '계정 기록 삭제 완료', en: 'Account records deleted' },
+  msgVisitLogged: { ko: '관극 기록됨', en: 'Visit recorded' },
+  msgNoWatchedOrEnc: { ko: '관극 표시(O)나 인카운터이 있는 줄이 없습니다', en: 'No row has a watched mark (O) or an encounter' },
+  msgVisitUnmarked: { ko: '관극 해제됨', en: 'Visit mark removed' },
+  msgAdminOnly: { ko: '관리자만 가능합니다', en: 'Admins only' },
+  msgAdminOnlyAssign: { ko: '관리자만 배치할 수 있습니다', en: 'Only admins can assign' },
+  msgAdminOnlyDelete: { ko: '관리자만 삭제할 수 있습니다', en: 'Only admins can delete' },
+  msgAdminOnlyAddSeason: { ko: '관리자만 시즌을 추가할 수 있습니다', en: 'Only admins can add a season' },
+  msgAdminOnlyConfirm: { ko: '관리자만 확정할 수 있습니다', en: 'Only admins can finalize' },
+  cfmAdminDeleteSeed: { ko: '관리자입니다. 이 시드 공연 회차를 *완전히 삭제*하시려면 OK,\n본인 관극 기록만 비우려면 취소를 누르세요.', en: 'You are an admin. Press OK to *permanently delete* this seed performance,\nor Cancel to clear only your own visit record.' },
+  msgNoRefDate: { ko: '기준일이 없습니다', en: 'No reference date' },
+  msgBadDateFormat: { ko: '날짜 형식 오류 (YYYY-MM-DD) — 변경 취소', en: 'Invalid date format (YYYY-MM-DD) — change cancelled' },
+  msgEnterDate: { ko: '날짜를 입력하세요', en: 'Enter a date' },
+  msgMyRecordsCleared: { ko: '내 기록이 비워졌습니다', en: 'Your records have been cleared' },
+  msgSyncedOtherTab: { ko: '다른 탭의 변경사항을 반영했습니다', en: 'Applied changes from another tab' },
+  msgNoData: { ko: '데이터가 없습니다', en: 'No data' },
+  msgUndoFailed: { ko: '되돌리기 실패', en: 'Undo failed' },
+  msgNothingToUndo: { ko: '되돌릴 작업이 없습니다', en: 'Nothing to undo' },
+  msgEnterBothRoles: { ko: '두 배역명을 모두 입력하세요', en: 'Enter both role names' },
+  msgGradeTeamSaved: { ko: '등급·팀 이력 저장됨', en: 'Grade · team history saved' },
+  msgNoLegacyData: { ko: '레거시 데이터가 없습니다', en: 'No legacy data' },
+  msgAuthLibFailed: { ko: '로그인 라이브러리를 불러오지 못했습니다 — 네트워크 확인 후 새로고침하세요', en: 'Could not load the login library — check your network and refresh' },
+  cfmDeleteAccountFinal: { ko: '마지막 확인: 정말로 계정 기록을 삭제할까요? 되돌릴 수 없습니다.', en: 'Final check: really delete your account records? This cannot be undone.' },
+  msgConfirmAfterPreview: { ko: '미리보기 확인 후 확정하세요', en: 'Review the preview, then confirm' },
+  msgNothingToApply: { ko: '반영할 내용이 없습니다', en: 'Nothing to apply' },
+  msgNoPerfToApply: { ko: '반영할 회차가 없습니다', en: 'No performances to apply' },
+  msgEnterRole: { ko: '배역명을 입력하세요', en: 'Enter a role name' },
+  msgSelectPerformer: { ko: '배우를 선택하세요', en: 'Select a performer' },
+  msgEnterPerformer: { ko: '배우명을 입력하세요', en: 'Enter a performer name' },
+  msgBackupDownloaded: { ko: '백업 다운로드 완료', en: 'Backup downloaded' },
+  msgAliasSaved: { ko: '별칭 저장됨', en: 'Alias saved' },
+  msgDeleted: { ko: '삭제됨', en: 'Deleted' },
+  msgEnterDifferentRoles: { ko: '서로 다른 배역명을 입력하세요', en: 'Enter two different role names' },
+  msgNoPersonalToPromote: { ko: '승격할 개인 회차가 없습니다', en: 'No personal performances to promote' },
+  msgSeedDownloaded: { ko: '시드 데이터 다운로드 완료 (관리자 배포용)', en: 'Seed data downloaded (for admin distribution)' },
+  msgSeedPerfDeleted: { ko: '시드 회차 삭제됨', en: 'Seed performance deleted' },
+  msgSelectStartDate: { ko: '시작일을 선택하세요', en: 'Select a start date' },
+  msgNoSeasonInfo: { ko: '시즌 정보가 없습니다', en: 'No season info' },
+  msgEnterSeasonName: { ko: '시즌명을 입력하세요', en: 'Enter a season name' },
+  msgKeepOneSeason: { ko: '시즌은 최소 1개 유지', en: 'Keep at least one season' },
+  msgNoSheet: { ko: '시트를 찾을 수 없습니다', en: 'Sheet not found' },
+  msgXlsxLoadFailed: { ko: '엑셀 모듈 로드 실패 — 네트워크 확인', en: 'Excel module failed to load — check your network' },
+  msgXlsxLoadFailed2: { ko: '엑셀 모듈을 불러오지 못했습니다 — 네트워크 확인 후 다시 시도', en: 'Could not load the Excel module — check your network and try again' },
+  msgXlsxReadFailed: { ko: '엑셀 읽기 실패', en: 'Failed to read the Excel file' },
+  msgReadonlyLogin: { ko: '열람 전용입니다 — 기록하려면 로그인하세요', en: 'Read-only — log in to record' },
+  cfmResetLocalCache: { ko: '이 기기의 로컬 캐시를 초기화합니다.\n클라우드 계정 데이터는 유지됩니다.\n(로그인 후 다시 불러와집니다)', en: 'This clears the local cache on this device.\nYour cloud account data is kept.\n(It reloads after you log in)' },
+  msgSceneNoActors: { ko: '이 장면에는 배우가 없어요. 캐스팅 풀에서 배우를 추가하세요.', en: 'This scene has no performers. Add performers from the casting pool.' },
+  cfmUnlinkScene: { ko: '이 장면의 조합 설정을 해제할까요? (개별 배우 풀로 되돌아갑니다)', en: 'Unlink this scene\'s combination? (it returns to individual performer pools)' },
+  cfmDeletePerf: { ko: '이 회차 기록을 완전히 삭제할까요?', en: 'Delete this performance record entirely?' },
+  cfmSeedClearMine: { ko: '이 회차는 전체 공연 시드 데이터입니다.\n삭제 대신 본인 관극 기록(인카운터·관극 표시)만 비울까요?', en: 'This performance is shared seed data.\nInstead of deleting, clear only your own visit record (encounters·watched mark)?' },
+  msgEnterHostFirst: { ko: '이 회차의 Host 캐스팅을 먼저 입력하세요', en: 'Enter this performance\'s Host casting first' },
+  cfmClearCasting: { ko: '이 회차의 모든 캐스팅 정보를 비울까요?', en: 'Clear all casting info for this performance?' },
+  msgRenamed: { ko: '이름 변경됨', en: 'Renamed' },
+  msgEncounterExists: { ko: '이미 기록된 인카운터입니다', en: 'This encounter is already recorded' },
+  msgPerformerExists: { ko: '이미 등록된 배우', en: 'Performer already registered' },
+  msgAllAlreadyWatched: { ko: '이미 모두 관극 표시됨', en: 'All already marked as watched' },
+  msgStartDateExists: { ko: '이미 있는 시작일', en: 'That start date already exists' },
+  msgSeasonNameExists: { ko: '이미 있는 시즌명', en: 'That season name already exists' },
+  msgCharacterIncluded: { ko: '이미 포함된 캐릭터', en: 'Character already included' },
+  msgPerformerInPool: { ko: '이미 풀에 있는 배우', en: 'Performer already in the pool' },
+  msgAlreadyInPool: { ko: '이미 풀에 있음', en: 'Already in the pool' },
+  msgEncounterDeleted: { ko: '인카운터 삭제됨', en: 'Encounter deleted' },
+  msgEncounterTemplateDownloaded: { ko: '인카운터 템플릿 다운로드 완료', en: 'Encounter template downloaded' },
+  msgEncounterAdded: { ko: '인카운터이 추가되었습니다', en: 'Encounter added' },
+  msgSomeDeleteFailed: { ko: '일부 삭제 실패 — 개발자 콘솔 확인', en: 'Some deletions failed — check the developer console' },
+  msgEnterSceneOrCasting: { ko: '장면 또는 캐스팅을 입력하세요', en: 'Enter a scene or casting' },
+  msgSceneDeleted: { ko: '장면 삭제됨', en: 'Scene deleted' },
+  msgScenePoolRestored: { ko: '장면 풀 복원됨', en: 'Scene pool restored' },
+  cfmResetScenePool: { ko: '장면 풀을 기본값으로 되돌릴까요? (사용자가 추가한 장면은 제거되지만, 회차 기록 자체는 유지)', en: 'Reset the scene pool to defaults? (scenes you added are removed, but visit records themselves are kept)' },
+  msgReplacedAll: { ko: '전체 교체 완료', en: 'Replaced everything' },
+  msgInfoSaved: { ko: '정보 저장됨', en: 'Info saved' },
+  msgCombinationUnlinked: { ko: '조합 해제됨', en: 'Combination unlinked' },
+  msgCheckoutAfterCheckin: { ko: '체크아웃은 체크인 이후여야 합니다', en: 'Check-out must be after check-in' },
+  msgCheckinBeforeCheckout: { ko: '체크인은 체크아웃 이전이어야 합니다', en: 'Check-in must be before check-out' },
+  msgCharacterRemoved: { ko: '캐릭터 제거됨', en: 'Character removed' },
+  msgSelectCharacter: { ko: '캐릭터를 선택하세요', en: 'Select a character' },
+  msgCastingCleared: { ko: '캐스팅 전체 비움', en: 'Cleared all casting' },
+  msgCastingTemplateDownloaded: { ko: '캐스팅 템플릿 다운로드 완료', en: 'Casting template downloaded' },
+  msgCastingPoolRestored: { ko: '캐스팅 풀 복원됨', en: 'Casting pool restored' },
+  cfmResetCastingPool: { ko: '캐스팅 풀을 기본값으로 되돌릴까요? (회차 기록과 색상 태그는 유지)', en: 'Reset the casting pool to defaults? (visit records and color tags are kept)' },
+  msgCacheCleared: { ko: '캐시 초기화 완료 — 페이지를 새로고침하세요', en: 'Cache cleared — refresh the page' },
+  msgSyncFailedLocal: { ko: '클라우드 동기화 실패 — 로컬 데이터로 계속합니다', en: 'Cloud sync failed — continuing with local data' },
+  msgTemplateDownloadHint: { ko: '템플릿 다운로드 — 관극 칸에 O 표시 후 업로드', en: 'Template downloaded — mark O in the watched column, then upload' },
+  msgFileReadFailed: { ko: '파일 읽기 실패', en: 'Failed to read the file' },
+  msgRatingSaved: { ko: '평가 저장됨', en: 'Rating saved' },
+  msgMarkRemovedKeepEnc: { ko: '표시 해제됨 (인카운터 기록은 유지)', en: 'Mark removed (encounter records kept)' },
+  msgMarkRemoved: { ko: '표시가 해제되었습니다', en: 'Mark removed' },
+  msgSelectPerfToMark: { ko: '표시할 회차를 선택하세요', en: 'Select a performance to mark' },
+  msgMissingColumns: { ko: '필수 컬럼이 없습니다 (date, type, role, actor)', en: 'Missing required columns (date, type, role, actor)' },
+  msgItemDeleted: { ko: '항목 삭제됨', en: 'Item deleted' },
+  msgNoMarkToRemove: { ko: '해제할 관극 표시가 없습니다', en: 'No watched mark to remove' },
+  cfmClearInput: { ko: '현재 입력을 모두 비울까요?', en: 'Clear all current input?' },
+  msgNoRosterToConfirm: { ko: '확정할 로스터가 없습니다', en: 'No roster to finalize' },
+  msgSelectPerf: { ko: '회차를 선택하세요', en: 'Select a performance' },
+  msgPerfNotFound: { ko: '회차를 찾을 수 없습니다', en: 'Performance not found' },
+
+  // ── 모달(관극확인·적용일·이력) 영문화 ──
+  wordTeam: { ko: '팀', en: 'Team' },
+  wordGrade: { ko: '등급', en: 'Grade' },
+  aedNoKind: { ko: '{kind} 없음', en: 'No {kind}' },
+  aedTitle: { ko: '{kind} 변경 적용 시작일', en: '{kind} change — effective date' },
+  aedDesc: { ko: '이 날짜부터의 회차에 새 {kind}이(가) 반영됩니다.<br>이전 회차는 기존 {kind}을(를) 유지합니다.', en: 'From this date onward the new {kind} applies.<br>Earlier performances keep the previous {kind}.' },
+  apply: { ko: '적용', en: 'Apply' },
+  modalEscCancel: { ko: '창 바깥 클릭 또는 ESC = 취소', en: 'Click outside or press ESC to cancel' },
+  hsTitle: { ko: '등급·팀 이력', en: 'Grade · team history' },
+  hsSub: { ko: '언제부터 어떤 등급/팀인지 구간별로 지정', en: 'Set grade/team by date range' },
+  saveShort: { ko: '저장', en: 'Save' },
+  hsHint: { ko: '각 구간은 "그 날짜부터 다음 전환 전까지" 유효합니다. 창 바깥 클릭 또는 ESC = 취소', en: 'Each range applies "from that date until the next change." Click outside or press ESC to cancel.' },
+  awTitle: { ko: '이 회차를 관극하셨나요?', en: 'Did you watch this performance?' },
+  awSub: { ko: '관극 여부에 따라 통계에 반영됩니다', en: 'Your choice is reflected in the statistics' },
+  awWatched: { ko: '관극함', en: 'I watched it' },
+  awRecordOnly: { ko: '기록만', en: 'Record only' },
+  awRemember: { ko: '이번 세션 동안 이 선택 기억 (다시 안 묻기)', en: 'Remember this choice for this session (don\'t ask again)' },
+  wdHintPre: { ko: '이번 세션 저장 기본값:', en: 'This session\'s save default:' },
+  wdHintPost: { ko: '팝업 없이 저장', en: 'save without the popup' },
+  wdReset: { ko: '해제', en: 'Reset' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
+function Lf(key, vars){ let t = L(key); for (const k in vars) t = t.split('{' + k + '}').join(vars[k]); return t; }
 function applyLang() {
   document.documentElement.setAttribute('data-lang', uiLang);
   // 네비 라벨: 'KO · EN' → EN 모드는 영문만, KO 모드는 기존 병기 그대로.
@@ -3718,7 +3853,7 @@ function addSelectedScene(sceneId) {
   } else {
     const pool = getSceneActorPool(scene);
     if (pool.length === 0) {
-      showToast('이 장면에는 배우가 없어요. 캐스팅 풀에서 배우를 추가하세요.');
+      showToast(L('msgSceneNoActors'));
       return;
     }
     // 이 회차 캐스팅에서 이 장면 배역의 배우를 자동 결정. 못 찾으면(캐스팅 미입력 등) 풀 첫 배우로 폴백.
@@ -3946,9 +4081,9 @@ function updateWatchDefaultHint() {
   const el = $('#watchDefaultHint');
   if (!el) return;
   if (!sessionWatchDefault) { el.style.display = 'none'; el.innerHTML = ''; return; }
-  const label = sessionWatchDefault === 'watched' ? '관극함' : '기록만';
+  const label = sessionWatchDefault === 'watched' ? L('awWatched') : L('awRecordOnly');
   el.style.display = '';
-  el.innerHTML = `이번 세션 저장 기본값: <strong style="color:var(--gold);">${label}</strong> · 팝업 없이 저장 <button type="button" id="watchDefaultReset" style="background:transparent; border:1px solid var(--rule); color:var(--ink-faint); font-family:var(--mono); font-size:9px; padding:2px 7px; margin-left:4px; cursor:pointer;">해제</button>`;
+  el.innerHTML = `${L('wdHintPre')} <strong style="color:var(--gold);">${label}</strong> · ${L('wdHintPost')} <button type="button" id="watchDefaultReset" style="background:transparent; border:1px solid var(--rule); color:var(--ink-faint); font-family:var(--mono); font-size:9px; padding:2px 7px; margin-left:4px; cursor:pointer;">${L('wdReset')}</button>`;
   const r = $('#watchDefaultReset');
   if (r) r.addEventListener('click', () => { sessionWatchDefault = null; updateWatchDefaultHint(); });
 }
@@ -3960,14 +4095,14 @@ function askWatched() {
     back.style.zIndex = '400';
     back.innerHTML = `
       <div class="modal" style="max-width:440px; text-align:center;">
-        <h3 style="margin-bottom:6px;">이 회차를 관극하셨나요?</h3>
-        <div class="modal-sub">관극 여부에 따라 통계에 반영됩니다</div>
+        <h3 style="margin-bottom:6px;">${L('awTitle')}</h3>
+        <div class="modal-sub">${L('awSub')}</div>
         <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:8px;">
-          <button type="button" class="btn" style="width:auto; padding:14px 30px;" data-ans="watched">관극함</button>
-          <button type="button" class="btn ghost" style="width:auto; padding:14px 30px;" data-ans="unwatched">기록만</button>
+          <button type="button" class="btn" style="width:auto; padding:14px 30px;" data-ans="watched">${L('awWatched')}</button>
+          <button type="button" class="btn ghost" style="width:auto; padding:14px 30px;" data-ans="unwatched">${L('awRecordOnly')}</button>
         </div>
-        <label style="display:inline-flex; align-items:center; gap:7px; margin-top:16px; font-size:12px; color:var(--ink-dim); cursor:pointer;"><input type="checkbox" id="watchRemember" style="width:auto; margin:0;"> 이번 세션 동안 이 선택 기억 (다시 안 묻기)</label>
-        <div style="margin-top:14px; font-size:12px; color:var(--ink-faint); font-style:italic;">창 바깥 클릭 또는 ESC = 취소</div>
+        <label style="display:inline-flex; align-items:center; gap:7px; margin-top:16px; font-size:12px; color:var(--ink-dim); cursor:pointer;"><input type="checkbox" id="watchRemember" style="width:auto; margin:0;"> ${L('awRemember')}</label>
+        <div style="margin-top:14px; font-size:12px; color:var(--ink-faint); font-style:italic;">${L('modalEscCancel')}</div>
       </div>`;
     document.body.appendChild(back);
     let done = false;
@@ -4239,7 +4374,7 @@ function applyTeamBulkFill(team) {
       currentCastingSlots = {};
       syncCurrentCasting();
       renderCastingInputs();
-      showToast('캐스팅 전체 비움');
+      showToast(L('msgCastingCleared'));
     }
   });
 })();
@@ -4352,7 +4487,7 @@ try {
 $('#saveVisit').addEventListener('click', async () => {
   if (guardGuest()) return;
   if (selectedScenes.length === 0 && Object.keys(currentCasting).length === 0) {
-    showToast('장면 또는 캐스팅을 입력하세요'); return;
+    showToast(L('msgEnterSceneOrCasting')); return;
   }
   const watchAns = sessionWatchDefault || await askWatched();
   if (watchAns === 'cancel') return;
@@ -4447,7 +4582,7 @@ $('#saveVisit').addEventListener('click', async () => {
   } else {
     // Append entries to an existing visit (and mark as watched)
     const v = state.visits.find(x => x.id === visitChoice);
-    if (!v) { showToast('회차를 찾을 수 없습니다'); return; }
+    if (!v) { showToast(L('msgPerfNotFound')); return; }
     snapshotForUndo(`#${getVisitNumMap()[v.id] || ''} 회차 인카운터 기록`);
     // selectedScenes already holds the full set (existing entries were loaded in on
     // selection), so REPLACE rather than append — this prevents duplicate encounters.
@@ -4502,7 +4637,7 @@ $('#saveVisit').addEventListener('click', async () => {
 
 $('#clearForm').addEventListener('click', () => {
   if (selectedScenes.length === 0 && !$('#visitNotes').value && Object.keys(currentCasting).length === 0) return;
-  if (confirm('현재 입력을 모두 비울까요?')) {
+  if (confirm(L('cfmClearInput'))) {
     selectedScenes = []; currentCasting = {}; currentCastingSlots = {};
     $('#visitNotes').value = '';
     $('#visitNotes').placeholder = '';
@@ -4737,7 +4872,7 @@ function renderMandPicker() {
     if (guardGuest()) return;
     const sel = $('#mandPickSelect');
     const vid = sel ? sel.value : '';
-    if (!vid) { showToast('표시할 회차를 선택하세요'); return; }
+    if (!vid) { showToast(L('msgSelectPerfToMark')); return; }
     const v = state.visits.find(x => x.id === vid);
     if (!v) return;
     snapshotForUndo('Manderley 관람 표시');
@@ -4748,7 +4883,7 @@ function renderMandPicker() {
     saveState();
     renderManderley();
     renderHeader();
-    showToast('The Manderley Experience로 표시되었습니다');
+    showToast(L('msgMarkedManderley'));
   });
 }
 
@@ -4917,8 +5052,8 @@ function updateMergePreview() {
   if (btn) btn.addEventListener('click', () => {
     if (guardGuest && guardGuest()) return;
     const from = (fromEl.value || '').trim(), to = (toEl.value || '').trim();
-    if (!from || !to) { showToast('두 배역명을 모두 입력하세요'); return; }
-    if (from === to) { showToast('서로 다른 배역명을 입력하세요'); return; }
+    if (!from || !to) { showToast(L('msgEnterBothRoles')); return; }
+    if (from === to) { showToast(L('msgEnterDifferentRoles')); return; }
     const fn = mergeCharPerfCount(from), tn = mergeCharPerfCount(to);
     const warn = currentUserIsAdmin ? '' : '\n\n(관리자가 아니므로 공용 캐릭터 풀·장면은 반영되지 않고, 내 캐스팅 기록에만 적용됩니다.)';
     if (!confirm(`배역 "${from}" (${fn}회) 을(를) "${to}" (${tn}회) 로 병합할까요?\n모든 회차 캐스팅 키·캐릭터 풀·장면이 "${to}"로 재작성됩니다. (↶ UNDO로 취소 가능)${warn}`)) return;
@@ -4955,7 +5090,7 @@ function wireManderleyCardEvents() {
     saveState();
     renderManderley();
     renderHeader();
-    showToast('표시가 해제되었습니다');
+    showToast(L('msgMarkRemoved'));
   }));
   $$('.mand-add-fixed').forEach(b => b.addEventListener('click', () => {
     if (guardGuest()) return;
@@ -4968,16 +5103,16 @@ function wireManderleyCardEvents() {
     if (sceneId === 'i31') {
       // 술 시중 → Host
       actor = cast['Host'] || '';
-      if (!actor) { showToast('이 회차의 Host 캐스팅을 먼저 입력하세요'); return; }
+      if (!actor) { showToast(L('msgEnterHostFirst')); return; }
     } else if (sceneId === 'o31') {
       // 3 on 1 → Host X Woman in Bar X Man in Bar
       const trio = [cast['Host'], cast['Woman in Bar'], cast['Man in Bar']];
-      if (trio.some(x => !x)) { showToast('Host · Woman in Bar · Man in Bar 캐스팅이 모두 필요합니다'); return; }
+      if (trio.some(x => !x)) { showToast(L('msgNeedBarTrio')); return; }
       actor = trio.join(' X ');
     }
     // Prevent duplicate identical encounter
     if ((v.entries || []).some(e => e.sceneId === sceneId && e.actor === actor)) {
-      showToast('이미 기록된 인카운터입니다'); return;
+      showToast(L('msgEncounterExists')); return;
     }
     snapshotForUndo('Manderley 인카운터 추가');
     v.entries = [...(v.entries || []), { sceneId, actor }];
@@ -4985,7 +5120,7 @@ function wireManderleyCardEvents() {
     queueManderleyPush(v);
     saveState();
     renderManderley();
-    showToast('인카운터이 추가되었습니다');
+    showToast(L('msgEncounterAdded'));
   }));
   $$('.mand-entry-del').forEach(b => b.addEventListener('click', () => {
     if (guardGuest()) return;
@@ -4998,7 +5133,7 @@ function wireManderleyCardEvents() {
     queueManderleyPush(v);
     saveState();
     renderManderley();
-    showToast('인카운터 삭제됨');
+    showToast(L('msgEncounterDeleted'));
   }));
 }
 
@@ -5690,37 +5825,37 @@ function renderHistory() {
       if (isSeedPerf) {
         if (currentUserIsAdmin) {
           // Admin sees a choice: clear my entries OR delete the seed perf entirely
-          const choice = confirm('관리자입니다. 이 시드 공연 회차를 *완전히 삭제*하시려면 OK,\n본인 관극 기록만 비우려면 취소를 누르세요.');
+          const choice = confirm(L('cfmAdminDeleteSeed'));
           if (choice) {
             snapshotForUndo('시드 회차 완전 삭제');
             const removedId = v.id;
             state.visits = state.visits.filter(x => x.id !== removedId);
             queuePerformancePush(removedId);  // triggers delete
-            saveState(); renderHistory(); renderHeader(); showToast('시드 회차 삭제됨');
+            saveState(); renderHistory(); renderHeader(); showToast(L('msgSeedPerfDeleted'));
           } else {
             snapshotForUndo('관극 기록 비움');
             v.entries = [];
             v.isWatched = false;
             touchVisit(v);
             queueVisitStatePush(v.id);
-            saveState(); renderHistory(); renderHeader(); showToast('내 기록이 비워졌습니다');
+            saveState(); renderHistory(); renderHeader(); showToast(L('msgMyRecordsCleared'));
           }
         } else {
-          if (confirm('이 회차는 전체 공연 시드 데이터입니다.\n삭제 대신 본인 관극 기록(인카운터·관극 표시)만 비울까요?')) {
+          if (confirm(L('cfmSeedClearMine'))) {
             snapshotForUndo('관극 기록 비움');
             v.entries = [];
             v.isWatched = false;
             touchVisit(v);
             queueVisitStatePush(v.id);
-            saveState(); renderHistory(); renderHeader(); showToast('내 기록이 비워졌습니다');
+            saveState(); renderHistory(); renderHeader(); showToast(L('msgMyRecordsCleared'));
           }
         }
       } else {
-        if (confirm('이 회차 기록을 완전히 삭제할까요?')) {
+        if (confirm(L('cfmDeletePerf'))) {
           snapshotForUndo('회차 삭제');
           state.visits = state.visits.filter(x => x.id !== b.dataset.delete);
           queueAddedVisitPush(b.dataset.delete);
-          saveState(); renderHistory(); renderHeader(); showToast('삭제됨');
+          saveState(); renderHistory(); renderHeader(); showToast(L('msgDeleted'));
         }
       }
     });
@@ -5734,7 +5869,7 @@ function renderHistory() {
       // queueManderleyPush routes personal visit-state correctly: user-added visits go to
       // user_added_visits, seed perfs to user_visit_state. Plain queueVisitStatePush dropped
       // user-added visits (the flusher only builds rows for seed perf_ ids).
-      if (v) { v.isWatched = true; touchVisit(v); saveState(); queueManderleyPush(v); renderHistory(); renderHeader(); showToast('관극 기록됨'); }
+      if (v) { v.isWatched = true; touchVisit(v); saveState(); queueManderleyPush(v); renderHistory(); renderHeader(); showToast(L('msgVisitLogged')); }
     });
   });
   $$('[data-unwatch]').forEach(b => {
@@ -5742,7 +5877,7 @@ function renderHistory() {
       e.stopPropagation();
       if (guardGuest()) return;
       const v = state.visits.find(x => x.id === b.dataset.unwatch);
-      if (v) { v.isWatched = false; touchVisit(v); saveState(); queueManderleyPush(v); renderHistory(); renderHeader(); showToast('관극 해제됨'); }
+      if (v) { v.isWatched = false; touchVisit(v); saveState(); queueManderleyPush(v); renderHistory(); renderHeader(); showToast(L('msgVisitUnmarked')); }
     });
   });
   $$('[data-mand-on]').forEach(b => {
@@ -5759,7 +5894,7 @@ function renderHistory() {
       saveState();
       renderHistory();
       renderHeader();
-      showToast('The Manderley Experience로 표시됨');
+      showToast(L('msgMarkedManderley2'));
     });
   });
   $$('[data-mand-off]').forEach(b => {
@@ -5775,7 +5910,7 @@ function renderHistory() {
       saveState();
       renderHistory();
       renderHeader();
-      showToast('표시 해제됨 (인카운터 기록은 유지)');
+      showToast(L('msgMarkRemovedKeepEnc'));
     });
   });
   // Edit casting mode
@@ -5796,7 +5931,7 @@ function renderHistory() {
       visitEditMode = null;
       saveState();
       renderHistory();
-      showToast('저장됨');
+      showToast(L('saveSaved'));
     });
   });
   // Meta edit mode (date/matinee/notes/perfNum)
@@ -5816,7 +5951,7 @@ function renderHistory() {
       visitMetaEditMode = null;
       saveState();
       renderHistory();
-      showToast('정보 저장됨');
+      showToast(L('msgInfoSaved'));
     });
   });
   $$('[data-meta-vid]').forEach(el => {
@@ -5960,17 +6095,17 @@ function renderHistory() {
       // Keep the card open and stay in edit mode so deleting one entry doesn't collapse the card
       const reopenBody = $('#vbody-' + v.id);
       if (reopenBody) reopenBody.classList.add('open');
-      showToast('항목 삭제됨');
+      showToast(L('msgItemDeleted'));
     });
   });
   $$('[data-delete-legacy]').forEach(b => {
     b.addEventListener('click', (e) => {
       e.stopPropagation();
       if (guardGuest()) return;
-      if (confirm('Legacy 시드 데이터를 모두 삭제할까요?')) {
+      if (confirm(L('cfmDeleteAllLegacy'))) {
         snapshotForUndo('Legacy 데이터 삭제');
         state.visits = state.visits.filter(v => !v.isLegacy);
-        saveState(); renderHistory(); renderHeader(); showToast('Legacy 삭제됨');
+        saveState(); renderHistory(); renderHeader(); showToast(L('msgLegacyDeleted'));
       }
     });
   });
@@ -6034,7 +6169,7 @@ function applyTeamBulkFillNewPerf(team) {
 }
 $('#newPerfTeamPink') && $('#newPerfTeamPink').addEventListener('click', () => applyTeamBulkFillNewPerf('Pink'));
 $('#newPerfTeamBlue') && $('#newPerfTeamBlue').addEventListener('click', () => applyTeamBulkFillNewPerf('Blue'));
-$('#newPerfTeamClear') && $('#newPerfTeamClear').addEventListener('click', () => { newPerfReplacements = {}; renderNewPerfCastingInputs(); showToast('캐스팅 전체 비움'); });
+$('#newPerfTeamClear') && $('#newPerfTeamClear').addEventListener('click', () => { newPerfReplacements = {}; renderNewPerfCastingInputs(); showToast(L('msgCastingCleared')); });
 
 $('#confirmNewPerf').addEventListener('click', () => {
   const date = $('#newPerfDate').value;
@@ -6042,7 +6177,7 @@ $('#confirmNewPerf').addEventListener('click', () => {
   const notes = $('#newPerfNotes').value.trim();
   const isWatched = $('#newPerfWatched').value === 'true';
 
-  if (!date) { showToast('날짜를 입력하세요'); return; }
+  if (!date) { showToast(L('msgEnterDate')); return; }
   const _dup = matchImportVisit(date, matinee, null);
   if (_dup) {
     const _nm = getVisitNumMap();
@@ -6404,7 +6539,7 @@ function openRatingEditor(visitId) {
       else queueVisitStatePush(v.id);
       $('#modal').classList.remove('open');
       renderHistory();
-      showToast('평가 저장됨');
+      showToast(L('msgRatingSaved'));
     }
   });
 }
@@ -7292,7 +7427,7 @@ function renderTeams() {
     btn.addEventListener('click', () => {
       if (!currentUserIsAdmin) return;
       const from = teamsDate;
-      if (!from) { showToast('기준일이 없습니다'); return; }
+      if (!from) { showToast(L('msgNoRefDate')); return; }
       openAssignPicker(btn.dataset.assignChar, btn.dataset.assignTeam, { date: teamsDate, from, rerender: renderTeams });
     });
   });
@@ -7300,13 +7435,13 @@ function renderTeams() {
 
 // 시즌 추가/삭제 (관리자만 — .admin-only 로 UI 숨김 + 핸들러 방어 가드)
 function addSeasonFromUI() {
-  if (!currentUserIsAdmin) { showToast('관리자만 시즌을 추가할 수 있습니다'); return; }
+  if (!currentUserIsAdmin) { showToast(L('msgAdminOnlyAddSeason')); return; }
   const name = ($('#newSeasonName').value || '').trim();
   const start = normalizeDateStr(($('#newSeasonStart').value || '').trim());
-  if (!name) { showToast('시즌명을 입력하세요'); return; }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(start)) { showToast('시작일을 선택하세요'); return; }
-  if ((state.seasons || []).some(s => s.name === name)) { showToast('이미 있는 시즌명'); return; }
-  if ((state.seasons || []).some(s => normalizeDateStr(s.start) === start)) { showToast('이미 있는 시작일'); return; }
+  if (!name) { showToast(L('msgEnterSeasonName')); return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(start)) { showToast(L('msgSelectStartDate')); return; }
+  if ((state.seasons || []).some(s => s.name === name)) { showToast(L('msgSeasonNameExists')); return; }
+  if ((state.seasons || []).some(s => normalizeDateStr(s.start) === start)) { showToast(L('msgStartDateExists')); return; }
   const id = 'season_' + Date.now().toString(36);
   state.seasons = [...(state.seasons || []), { id, name, start }];
   saveState();
@@ -7317,9 +7452,9 @@ function addSeasonFromUI() {
   showToast(`시즌 추가됨 — ${name}`);
 }
 function deleteLastSeason() {
-  if (!currentUserIsAdmin) { showToast('관리자만 삭제할 수 있습니다'); return; }
+  if (!currentUserIsAdmin) { showToast(L('msgAdminOnlyDelete')); return; }
   const ss = sortedSeasons();
-  if (ss.length <= 1) { showToast('시즌은 최소 1개 유지'); return; }
+  if (ss.length <= 1) { showToast(L('msgKeepOneSeason')); return; }
   const last = ss[ss.length - 1];
   if (!confirm(`시즌 "${last.name}" (${last.start}~) 를 삭제할까요?`)) return;
   state.seasons = state.seasons.filter(s => s.id !== last.id);
@@ -7429,7 +7564,7 @@ function renderReview() {
     btn.addEventListener('click', () => {
       if (!currentUserIsAdmin) return;
       const range = seasonDateRange(reviewSeasonId);
-      if (!range) { showToast('시즌 정보가 없습니다'); return; }
+      if (!range) { showToast(L('msgNoSeasonInfo')); return; }
       openAssignPicker(btn.dataset.assignChar, btn.dataset.assignTeam, { seasonId: reviewSeasonId, seasonStart: range[0], rerender: renderReview });
     });
   });
@@ -7439,9 +7574,9 @@ function renderReview() {
 // 시즌 중간 팀이동자(Pink·Blue 양쪽에 뜨는 사람)는 이력 변형 방지 위해 제외 + 카운트.
 // from이 시즌 end를 넘으면(다음 시즌 침범) skip. 다른 시즌 경계는 안 건드림(record*가 해당 from만 upsert).
 function finalizeSeasonRoster(seasonId) {
-  if (!currentUserIsAdmin) { showToast('관리자만 확정할 수 있습니다'); return; }
+  if (!currentUserIsAdmin) { showToast(L('msgAdminOnlyConfirm')); return; }
   const range = seasonDateRange(seasonId);
-  if (!range) { showToast('시즌 정보가 없습니다'); return; }
+  if (!range) { showToast(L('msgNoSeasonInfo')); return; }
   const seasonStart = range[0];
   const seasonEnd = range[1]; // null이면 열린 시즌
   const season = sortedSeasons().find(s => s.id === seasonId);
@@ -7463,7 +7598,7 @@ function finalizeSeasonRoster(seasonId) {
     [...pink].forEach(a => { if (blue.has(a)) movers++; });
   });
 
-  if (!jobs.length && !movers) { showToast('확정할 로스터가 없습니다'); return; }
+  if (!jobs.length && !movers) { showToast(L('msgNoRosterToConfirm')); return; }
   const msg = `시즌 "${season ? season.name : seasonId}" 로스터 확정\n`
     + `${jobs.length}건을 시즌 시작일 기준으로 소급 적용합니다.`
     + (movers ? `\n팀 이동자 ${movers}명은 제외됩니다(칩에서 직접 편집).` : '')
@@ -7558,7 +7693,7 @@ $('#bulkVisitSelect').addEventListener('change', (e) => {
 
 $('#bulkSave').addEventListener('click', () => {
   if (guardGuest()) return;
-  if (!bulkCurrentVisitId) { showToast('회차를 선택하세요'); return; }
+  if (!bulkCurrentVisitId) { showToast(L('msgSelectPerf')); return; }
   const v = state.visits.find(x => x.id === bulkCurrentVisitId);
   if (!v) return;
   snapshotForUndo(`#${getVisitNumMap()[bulkCurrentVisitId] || ''} 일괄 캐스팅 저장`);
@@ -7592,14 +7727,14 @@ $('#bulkSave').addEventListener('click', () => {
 
 $('#bulkClearAll').addEventListener('click', () => {
   if (!bulkCurrentVisitId) return;
-  if (confirm('이 회차의 모든 캐스팅 정보를 비울까요?')) {
+  if (confirm(L('cfmClearCasting'))) {
     bulkCurrentCasting = {};
     bulkCastingSlots = {};
     renderBulkInputs();
   }
 });
-$('#bulkTeamPink') && $('#bulkTeamPink').addEventListener('click', () => { if (!bulkCurrentVisitId) { showToast('회차를 선택하세요'); return; } applyTeamBulkFillBulk('Pink'); });
-$('#bulkTeamBlue') && $('#bulkTeamBlue').addEventListener('click', () => { if (!bulkCurrentVisitId) { showToast('회차를 선택하세요'); return; } applyTeamBulkFillBulk('Blue'); });
+$('#bulkTeamPink') && $('#bulkTeamPink').addEventListener('click', () => { if (!bulkCurrentVisitId) { showToast(L('msgSelectPerf')); return; } applyTeamBulkFillBulk('Pink'); });
+$('#bulkTeamBlue') && $('#bulkTeamBlue').addEventListener('click', () => { if (!bulkCurrentVisitId) { showToast(L('msgSelectPerf')); return; } applyTeamBulkFillBulk('Blue'); });
 
 // POOL EDITOR (cast characters) - with dropdown add mode
 const poolAddMode = {}; // {charIdx: 'manual'|'dropdown'}
@@ -7713,7 +7848,7 @@ function renderPoolEditor() {
             return;
           }
           if (!/^\d{4}-\d{2}-\d{2}$/.test(from)) {         // invalid format → abort, revert
-            showToast('날짜 형식 오류 (YYYY-MM-DD) — 변경 취소');
+            showToast(L('msgBadDateFormat'));
             el.value = prev;
             return;
           }
@@ -7735,7 +7870,7 @@ function renderPoolEditor() {
         }
         saveState();
         queueCharacterPush(c.name, true); // explicit edit → local value wins
-        showToast('저장됨');
+        showToast(L('saveSaved'));
         if (needsRerender) { renderPoolEditor(); if (typeof renderHistory === 'function') renderHistory(); if (typeof renderStats === 'function') renderStats(); }
       });
     });
@@ -7766,7 +7901,7 @@ function renderPoolEditor() {
         saveState();
         queueCharacterPush(c.name, true);
         renderPoolEditor();
-        showToast('별칭 저장됨');
+        showToast(L('msgAliasSaved'));
       });
     }
 
@@ -7797,8 +7932,8 @@ function renderPoolEditor() {
         const name = $('input[data-add-name]', card).value.trim();
         const sub = $('input[data-add-sub]', card).value.trim();
         const status = $('select[data-add-status]', card).value;
-        if (!name) { showToast('배우명을 입력하세요'); return; }
-        if (c.actors.includes(name)) { showToast('이미 풀에 있는 배우'); return; }
+        if (!name) { showToast(L('msgEnterPerformer')); return; }
+        if (c.actors.includes(name)) { showToast(L('msgPerformerInPool')); return; }
         c.actors.push(name);
         const meta = {};
         if (sub) meta.subName = sub;
@@ -7827,8 +7962,8 @@ function renderPoolEditor() {
         const name = $('select[data-add-existing]', card).value;
         const sub = $('input[data-add-sub]', card).value.trim();
         const status = $('select[data-add-status]', card).value;
-        if (!name) { showToast('배우를 선택하세요'); return; }
-        if (c.actors.includes(name)) { showToast('이미 풀에 있는 배우'); return; }
+        if (!name) { showToast(L('msgSelectPerformer')); return; }
+        if (c.actors.includes(name)) { showToast(L('msgPerformerInPool')); return; }
         c.actors.push(name);
         const meta = {};
         if (sub) meta.subName = sub;
@@ -7957,7 +8092,7 @@ function renderScenePool() {
       scene.role = newName;
       saveState();
       queueScenePush(scene.id);
-      showToast('이름 변경됨');
+      showToast(L('msgRenamed'));
     });
     nameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') nameInput.blur(); });
 
@@ -7983,8 +8118,8 @@ function renderScenePool() {
     if (addM) {
       addM.addEventListener('click', () => {
         const name = $('input[data-sp-add-name]', card).value.trim();
-        if (!name) { showToast('배우명을 입력하세요'); return; }
-        if (scene.actors.includes(name)) { showToast('이미 풀에 있음'); return; }
+        if (!name) { showToast(L('msgEnterPerformer')); return; }
+        if (scene.actors.includes(name)) { showToast(L('msgAlreadyInPool')); return; }
         scene.actors.push(name);
         saveState();
         queueScenePush(scene.id);
@@ -7996,8 +8131,8 @@ function renderScenePool() {
     if (addE) {
       addE.addEventListener('click', () => {
         const name = $('select[data-sp-add-existing]', card).value;
-        if (!name) { showToast('배우를 선택하세요'); return; }
-        if (scene.actors.includes(name)) { showToast('이미 풀에 있음'); return; }
+        if (!name) { showToast(L('msgSelectPerformer')); return; }
+        if (scene.actors.includes(name)) { showToast(L('msgAlreadyInPool')); return; }
         scene.actors.push(name);
         saveState();
         queueScenePush(scene.id);
@@ -8036,7 +8171,7 @@ function renderScenePool() {
         saveState();
         queueScenePush(scene.id);
         renderScenePool();
-        showToast('캐릭터 제거됨');
+        showToast(L('msgCharacterRemoved'));
       });
     });
 
@@ -8045,9 +8180,9 @@ function renderScenePool() {
       addCompBtn.addEventListener('click', () => {
         const sel = $('select[data-add-component]', card);
         const cn = sel.value;
-        if (!cn) { showToast('캐릭터를 선택하세요'); return; }
+        if (!cn) { showToast(L('msgSelectCharacter')); return; }
         if (!scene.composedOf) scene.composedOf = [];
-        if (scene.composedOf.includes(cn)) { showToast('이미 포함된 캐릭터'); return; }
+        if (scene.composedOf.includes(cn)) { showToast(L('msgCharacterIncluded')); return; }
         scene.composedOf.push(cn);
         saveState();
         queueScenePush(scene.id);
@@ -8059,12 +8194,12 @@ function renderScenePool() {
     const removeComposed = $('button[data-remove-composed]', card);
     if (removeComposed) {
       removeComposed.addEventListener('click', () => {
-        if (!confirm('이 장면의 조합 설정을 해제할까요? (개별 배우 풀로 되돌아갑니다)')) return;
+        if (!confirm(L('cfmUnlinkScene'))) return;
         delete scene.composedOf;
         saveState();
         queueScenePush(scene.id);
         renderScenePool();
-        showToast('조합 해제됨');
+        showToast(L('msgCombinationUnlinked'));
       });
     }
 
@@ -8080,7 +8215,7 @@ function renderScenePool() {
       saveState();
       queueScenePush(sceneId);  // pushes delete since scene no longer in state
       renderScenePool();
-      showToast('장면 삭제됨');
+      showToast(L('msgSceneDeleted'));
     });
   });
 }
@@ -8092,9 +8227,9 @@ $('#bulkSyncLinkedBtn').addEventListener('click', bulkSyncLinkedScenes);
 $('#addNewScene').addEventListener('click', () => {
   const type = $('#newSceneType').value;
   const name = $('#newSceneName').value.trim();
-  if (!name) { showToast('배역명을 입력하세요'); return; }
+  if (!name) { showToast(L('msgEnterRole')); return; }
   if (state.scenes.some(s => s.role === name && s.type === type)) {
-    showToast('같은 이름의 장면이 이미 있어요'); return;
+    showToast(L('msgSceneNameExists')); return;
   }
   const newId = nextSceneId();
   state.scenes.push({
@@ -8940,7 +9075,7 @@ function renderPerformers() {
       if (field === 'checkOut' && val) {
         const ci = state.performerCheckins[actor].checkIn;
         if (ci && val < ci) {
-          showToast('체크아웃은 체크인 이후여야 합니다');
+          showToast(L('msgCheckoutAfterCheckin'));
           e.target.value = state.performerCheckins[actor].checkOut || '';
           return;
         }
@@ -8948,7 +9083,7 @@ function renderPerformers() {
       if (field === 'checkIn' && val) {
         const co = state.performerCheckins[actor].checkOut;
         if (co && val > co) {
-          showToast('체크인은 체크아웃 이전이어야 합니다');
+          showToast(L('msgCheckinBeforeCheckout'));
           e.target.value = state.performerCheckins[actor].checkIn || '';
           return;
         }
@@ -9200,7 +9335,7 @@ function ensureXLSX() {
 
 // 사용자용: 전체 회차의 캐스팅 정보를 읽기 전용 엑셀로 내려받기 (회차 × 배역 → 배우)
 async function exportPerformancesExcel() {
-  try { await ensureXLSX(); } catch (_e) { showToast('엑셀 모듈을 불러오지 못했습니다 — 네트워크 확인 후 다시 시도'); return; }
+  try { await ensureXLSX(); } catch (_e) { showToast(L('msgXlsxLoadFailed2')); return; }
   const roleNames = state.characters.map(c => c.name);
   const headers = ['회차', '날짜', '타입', '메모', ...roleNames];
   const numMap = getVisitNumMap();
@@ -9220,7 +9355,7 @@ async function exportPerformancesExcel() {
 }
 
 async function downloadCastingTemplate() {
-  try { await ensureXLSX(); } catch (_e) { showToast('엑셀 모듈을 불러오지 못했습니다 — 네트워크 확인 후 다시 시도'); return; }
+  try { await ensureXLSX(); } catch (_e) { showToast(L('msgXlsxLoadFailed2')); return; }
   const headers = ['date', 'matinee', 'visit_num', 'notes', ...state.characters.map(c => c.name)];
   const chronological = [...state.visits]
     .filter(v => !v.isLegacy)
@@ -9254,11 +9389,11 @@ async function downloadCastingTemplate() {
   XLSX.utils.book_append_sheet(wb, refWs, 'Actor Pool Reference');
 
   XLSX.writeFile(wb, `casting_template_${new Date().toISOString().slice(0,10)}.xlsx`);
-  showToast('캐스팅 템플릿 다운로드 완료');
+  showToast(L('msgCastingTemplateDownloaded'));
 }
 
 async function downloadEncountersTemplate() {
-  try { await ensureXLSX(); } catch (_e) { showToast('엑셀 모듈을 불러오지 못했습니다 — 네트워크 확인 후 다시 시도'); return; }
+  try { await ensureXLSX(); } catch (_e) { showToast(L('msgXlsxLoadFailed2')); return; }
   // Each row = one encounter: date, matinee, visit_num, notes, type, role, actor
   const headers = ['date', 'matinee', 'visit_num', 'notes', 'type', 'role', 'actor'];
   const chronological = [...state.visits]
@@ -9301,7 +9436,7 @@ async function downloadEncountersTemplate() {
   XLSX.utils.book_append_sheet(wb, refWs, 'Scene Reference');
 
   XLSX.writeFile(wb, `encounters_template_${new Date().toISOString().slice(0,10)}.xlsx`);
-  showToast('인카운터 템플릿 다운로드 완료');
+  showToast(L('msgEncounterTemplateDownloaded'));
 }
 
 function parseExcelFile(file) {
@@ -9360,18 +9495,18 @@ function matchImportVisit(date, matinee, perfNum) {
 // Helper: find or create visit by date+num
 
 async function importCasting(file) {
-  try { await ensureXLSX(); } catch (_e) { showToast('엑셀 모듈을 불러오지 못했습니다 — 네트워크 확인 후 다시 시도'); return; }
+  try { await ensureXLSX(); } catch (_e) { showToast(L('msgXlsxLoadFailed2')); return; }
   parseExcelFile(file).then(wb => {
     const sheet = wb.Sheets['Casting'] || wb.Sheets[wb.SheetNames[0]];
-    if (!sheet) { showToast('Casting 시트를 찾을 수 없습니다'); return; }
+    if (!sheet) { showToast(L('msgNoCastingSheet')); return; }
     const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
-    if (rows.length < 2) { showToast('데이터가 없습니다'); return; }
+    if (rows.length < 2) { showToast(L('msgNoData')); return; }
     const headers = rows[0].map(h => String(h).trim());
     const dateIdx = headers.findIndex(h => /^date$/i.test(h));
     const numIdx = headers.findIndex(h => /visit.?num|perf.?num|회차/i.test(h));
     const matIdx = headers.findIndex(h => /matinee|마티네|session|이브닝|time/i.test(h));
     const notesIdx = headers.findIndex(h => /^notes?$/i.test(h));
-    if (dateIdx === -1) { showToast('"date" 컬럼을 찾을 수 없습니다'); return; }
+    if (dateIdx === -1) { showToast(L('msgNoDateCol')); return; }
 
     // character columns start after standard fields
     const charCols = [];
@@ -9411,7 +9546,7 @@ async function importCasting(file) {
       plan.push({ date, matinee, perfNum, notes, casting, existing, ambiguous, rowNum: r + 1 });
     }
 
-    if (plan.length === 0) { showToast('가져올 데이터가 없습니다 (날짜가 비어있거나 캐스팅 정보가 없음)'); return; }
+    if (plan.length === 0) { showToast(L('msgNoDataToImportDetail')); return; }
 
     // Preview
     const newCount = plan.filter(p => !p.existing).length;
@@ -9500,12 +9635,12 @@ async function importCasting(file) {
 }
 
 async function importEncounters(file) {
-  try { await ensureXLSX(); } catch (_e) { showToast('엑셀 모듈을 불러오지 못했습니다 — 네트워크 확인 후 다시 시도'); return; }
+  try { await ensureXLSX(); } catch (_e) { showToast(L('msgXlsxLoadFailed2')); return; }
   parseExcelFile(file).then(wb => {
     const sheet = wb.Sheets['Encounters'] || wb.Sheets[wb.SheetNames[0]];
-    if (!sheet) { showToast('Encounters 시트를 찾을 수 없습니다'); return; }
+    if (!sheet) { showToast(L('msgNoEncountersSheet')); return; }
     const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
-    if (rows.length < 2) { showToast('데이터가 없습니다'); return; }
+    if (rows.length < 2) { showToast(L('msgNoData')); return; }
     const headers = rows[0].map(h => String(h).trim().toLowerCase());
     const dateIdx = headers.findIndex(h => h === 'date');
     const notesIdx = headers.findIndex(h => h === 'notes');
@@ -9515,7 +9650,7 @@ async function importEncounters(file) {
     const matIdx = headers.findIndex(h => /matinee|마티네|session|time/.test(h));
     const numIdx = headers.findIndex(h => /visit.?num|perf.?num|회차/.test(h));
     if (dateIdx === -1 || typeIdx === -1 || roleIdx === -1 || actorIdx === -1) {
-      showToast('필수 컬럼이 없습니다 (date, type, role, actor)'); return;
+      showToast(L('msgMissingColumns')); return;
     }
 
     // Group by precise key: perfNum, else date+matinee, else date (forward-fill blanks)
@@ -9572,7 +9707,7 @@ async function importEncounters(file) {
       plan.push({ date: data.date, matinee: data.matinee, perfNum: data.perfNum, notes: data.notes, validEntries, unknown, existing, ambiguous });
     });
 
-    if (plan.length === 0) { showToast('가져올 데이터가 없습니다'); return; }
+    if (plan.length === 0) { showToast(L('msgNoDataToImport')); return; }
 
     const newCount = plan.filter(p => !p.existing).length;
     const updateCount = plan.filter(p => p.existing).length;
@@ -9708,7 +9843,7 @@ $('#exportJSON').addEventListener('click', () => {
   a.download = `mckithan_backup_${new Date().toISOString().slice(0,10)}.json`;
   a.click();
   URL.revokeObjectURL(url);
-  showToast('백업 다운로드 완료');
+  showToast(L('msgBackupDownloaded'));
 });
 
 // Export only seed data (for admin distribution: no personal isWatched/entries/tags)
@@ -9743,7 +9878,7 @@ function exportSeedOnly() {
   a.download = `mckithan_seed_${new Date().toISOString().slice(0,10)}.json`;
   a.click();
   URL.revokeObjectURL(url);
-  showToast('시드 데이터 다운로드 완료 (관리자 배포용)');
+  showToast(L('msgSeedDownloaded'));
 }
 $('#exportSeedOnly') && $('#exportSeedOnly').addEventListener('click', exportSeedOnly);
 
@@ -9751,9 +9886,9 @@ $('#exportSeedOnly') && $('#exportSeedOnly').addEventListener('click', exportSee
 // date/matinee/casting -> everyone; my encounters/watched stay personal (user_visit_state).
 async function promotePersonalToShared() {
   if (guardGuest()) return;
-  if (!currentUserIsAdmin) { showToast('관리자만 가능합니다'); return; }
+  if (!currentUserIsAdmin) { showToast(L('msgAdminOnly')); return; }
   const targets = state.visits.filter(v => !v.isLegacy && v.userAdded && v.id && !v.id.startsWith('perf_') && v.date);
-  if (!targets.length) { showToast('승격할 개인 회차가 없습니다'); return; }
+  if (!targets.length) { showToast(L('msgNoPersonalToPromote')); return; }
   if (!confirm(`${targets.length}개의 개인 회차를 공유 공연으로 승격할까요?\n\n· 날짜 / 회차 / 캐스팅 → 모두에게 공유\n· 내 인카운터 / 관극 표시 → 내 개인 기록으로 유지\n\n(되돌리려면 상단 UNDO)`)) return;
   snapshotForUndo('개인 회차 → 공유 공연 승격');
   const now = Date.now();
@@ -9817,7 +9952,7 @@ $('#exportCSV').addEventListener('click', () => {
   a.download = `mckithan_export_${new Date().toISOString().slice(0,10)}.csv`;
   a.click();
   URL.revokeObjectURL(url);
-  showToast('CSV 내보내기 완료');
+  showToast(L('msgCsvExported'));
 });
 
 $('#exportLegacyExcel') && $('#exportLegacyExcel').addEventListener('click', exportLegacyExcel);
@@ -9845,7 +9980,7 @@ $('#importFile').addEventListener('change', (e) => {
         if (!imported.scenes) imported.scenes = defaultScenes();
         state = imported;
         saveState(); renderHeader(); renderHistory();
-        showToast('전체 교체 완료');
+        showToast(L('msgReplacedAll'));
       } else {
         // Merge / seed update mode
         mergeFromImport(imported);
@@ -9913,28 +10048,28 @@ function mergeFromImport(imported) {
 }
 
 $('#deleteLegacy').addEventListener('click', () => {
-  if (confirm('Legacy 시드 데이터를 삭제할까요?')) {
+  if (confirm(L('cfmDeleteLegacy'))) {
     state.visits = state.visits.filter(v => !v.isLegacy);
     saveState(); renderHeader(); renderHistory();
-    showToast('Legacy 시드 삭제됨');
+    showToast(L('msgLegacySeedDeleted'));
   }
 });
 
 $('#deleteCache').addEventListener('click', () => {
-  if (confirm('이 기기의 로컬 캐시를 초기화합니다.\n클라우드 계정 데이터는 유지됩니다.\n(로그인 후 다시 불러와집니다)')) {
+  if (confirm(L('cfmResetLocalCache'))) {
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem(STORAGE_KEY + '_delscenes');
     localStorage.removeItem(PUSH_QUEUE_KEY);
     OLD_KEYS.forEach(k => localStorage.removeItem(k));
-    showToast('캐시 초기화 완료 — 페이지를 새로고침하세요');
+    showToast(L('msgCacheCleared'));
     setTimeout(() => location.reload(), 1500);
   }
 });
 
 $('#deleteAccount').addEventListener('click', async () => {
   if (guardGuest()) return;
-  if (!confirm('경고: 내 계정의 모든 기록을 영구 삭제합니다.\n관극 기록·인카운터·메모·태그가 모두 사라집니다.\n시드 공연 데이터(날짜·캐스팅 원본)는 유지됩니다.')) return;
-  if (!confirm('마지막 확인: 정말로 계정 기록을 삭제할까요? 되돌릴 수 없습니다.')) return;
+  if (!confirm(L('cfmDeleteAccount'))) return;
+  if (!confirm(L('cfmDeleteAccountFinal'))) return;
   const uid = currentUser.id;
   try {
     const [r1, r2, r3] = await Promise.all([
@@ -9945,12 +10080,12 @@ $('#deleteAccount').addEventListener('click', async () => {
     const errs = [r1, r2, r3].filter(r => r.error);
     if (errs.length > 0) {
       console.error('Account delete errors', errs.map(r => r.error));
-      showToast('일부 삭제 실패 — 개발자 콘솔 확인');
+      showToast(L('msgSomeDeleteFailed'));
       return;
     }
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem(PUSH_QUEUE_KEY);
-    showToast('계정 기록 삭제 완료');
+    showToast(L('msgAccountDeleted'));
     setTimeout(() => location.reload(), 1500);
   } catch (e) {
     console.error('deleteAccount error', e);
@@ -9959,19 +10094,19 @@ $('#deleteAccount').addEventListener('click', async () => {
 });
 
 $('#resetPool').addEventListener('click', () => {
-  if (confirm('캐스팅 풀을 기본값으로 되돌릴까요? (회차 기록과 색상 태그는 유지)')) {
+  if (confirm(L('cfmResetCastingPool'))) {
     state.characters = defaultCharacters();
     saveState();
-    showToast('캐스팅 풀 복원됨');
+    showToast(L('msgCastingPoolRestored'));
   }
 });
 
 $('#resetScenes').addEventListener('click', () => {
-  if (confirm('장면 풀을 기본값으로 되돌릴까요? (사용자가 추가한 장면은 제거되지만, 회차 기록 자체는 유지)')) {
+  if (confirm(L('cfmResetScenePool'))) {
     try { localStorage.removeItem(STORAGE_KEY + '_delscenes'); } catch (e) {}
     state.scenes = defaultScenes();
     saveState();
-    showToast('장면 풀 복원됨');
+    showToast(L('msgScenePoolRestored'));
   }
 });
 
@@ -10200,7 +10335,7 @@ function renderBWPreview(box, resolved) {
       <button class="btn-clear-all" data-bw-cancel style="padding:10px 20px; font-family:var(--mono); font-size:10px; letter-spacing:0.2em; text-transform:uppercase; cursor:pointer;">취소</button>
     </div>`;
   const ab = box.querySelector('[data-bw-apply]');
-  if (ab) ab.addEventListener('click', () => { if (okVisits === 0) { showToast('반영할 회차가 없습니다'); return; } applyBulkWatch(bulkWatchResolved); });
+  if (ab) ab.addEventListener('click', () => { if (okVisits === 0) { showToast(L('msgNoPerfToApply')); return; } applyBulkWatch(bulkWatchResolved); });
   const cb = box.querySelector('[data-bw-cancel]');
   if (cb) cb.addEventListener('click', () => { box.classList.remove('open'); box.innerHTML = ''; });
 }
@@ -10213,7 +10348,7 @@ function bwSyncVisit(v) {
 
 function applyBulkWatch(resolved) {
   if (guardGuest()) return;
-  if (!resolved || !resolved.length) { showToast('반영할 내용이 없습니다'); return; }
+  if (!resolved || !resolved.length) { showToast(L('msgNothingToApply')); return; }
   snapshotForUndo('대량 관극 기록');
   let watchedN = 0, encN = 0;
   resolved.forEach(it => {
@@ -10422,7 +10557,7 @@ function wireBwList() {
     if (guardGuest()) return;
     const mo = b.dataset.bwMonth;
     const targets = state.visits.filter(v => !v.isLegacy && (v.date || '').slice(0, 7) === mo && !v.isWatched);
-    if (!targets.length) { showToast('이미 모두 관극 표시됨'); return; }
+    if (!targets.length) { showToast(L('msgAllAlreadyWatched')); return; }
     snapshotForUndo('이 달 전체 관극');
     targets.forEach(v => { v.isWatched = true; bwSyncVisit(v); });
     saveState(); renderHeader(); renderBwList();
@@ -10432,7 +10567,7 @@ function wireBwList() {
     if (guardGuest()) return;
     const mo = b.dataset.bwMonthOff;
     const targets = state.visits.filter(v => !v.isLegacy && (v.date || '').slice(0, 7) === mo && v.isWatched);
-    if (!targets.length) { showToast('해제할 관극 표시가 없습니다'); return; }
+    if (!targets.length) { showToast(L('msgNoMarkToRemove')); return; }
     if (!confirm(`${mo} 관극 표시 ${targets.length}건을 모두 해제할까요? (인카운터 기록은 유지됩니다)`)) return;
     snapshotForUndo('이 달 전체 관극 해제');
     targets.forEach(v => { v.isWatched = false; bwSyncVisit(v); });
@@ -10442,7 +10577,7 @@ function wireBwList() {
 }
 
 async function exportBulkWatchExcel() {
-  try { await ensureXLSX(); } catch (_e) { showToast('엑셀 모듈 로드 실패 — 네트워크 확인'); return; }
+  try { await ensureXLSX(); } catch (_e) { showToast(L('msgXlsxLoadFailed')); return; }
   const numMap = getVisitNumMap();
   const term = ($('#bwSearch') ? $('#bwSearch').value : '').toLowerCase().trim();
   const onlyUn = $('#bwOnlyUnwatched') && $('#bwOnlyUnwatched').checked;
@@ -10475,7 +10610,7 @@ async function exportBulkWatchExcel() {
 
 // 레거시 데이터(회차별로 분리되지 않은 누적 관극) → 장면×배우×횟수 엑셀
 async function exportLegacyExcel() {
-  try { await ensureXLSX(); } catch (_e) { showToast('엑셀 모듈 로드 실패 — 네트워크 확인'); return; }
+  try { await ensureXLSX(); } catch (_e) { showToast(L('msgXlsxLoadFailed')); return; }
   const typeOrder = { '1:1': 0, '인터랙션': 1, '워크아웃': 2 };
   const rows = [];
   (state.scenes || []).forEach(s => {
@@ -10484,7 +10619,7 @@ async function exportLegacyExcel() {
       if (cnt && cnt > 0) rows.push({ type: s.type || '', role: s.role || '', actor, cnt: Number(cnt), sortIdx: (typeof s.sortIdx === 'number' ? s.sortIdx : 999) });
     });
   });
-  if (!rows.length) { showToast('레거시 데이터가 없습니다'); return; }
+  if (!rows.length) { showToast(L('msgNoLegacyData')); return; }
   rows.sort((a, b) => (a.sortIdx - b.sortIdx) || (b.cnt - a.cnt) || a.actor.localeCompare(b.actor));
   const sum = rows.reduce((n, r) => n + r.cnt, 0);
   const legacyVisit = (state.visits || []).find(v => v.isLegacy);
@@ -10523,7 +10658,7 @@ function renderBulkWatchExcel() {
 }
 
 async function downloadWatchTemplate() {
-  try { await ensureXLSX(); } catch (_e) { showToast('엑셀 모듈 로드 실패 — 네트워크 확인'); return; }
+  try { await ensureXLSX(); } catch (_e) { showToast(L('msgXlsxLoadFailed')); return; }
   const numMap = getVisitNumMap();
   const visits = state.visits.filter(v => !v.isLegacy).sort(compareVisitsChrono);
   const rows = [['관극', '#', '날짜', '회차', '인카운터 (쉼표로 여러 개)']];
@@ -10539,20 +10674,20 @@ async function downloadWatchTemplate() {
   state.scenes.forEach(s => refRows.push([s.type, s.role]));
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(refRows), '장면목록');
   XLSX.writeFile(wb, `mckithan_관극템플릿_${new Date().toISOString().slice(0, 10)}.xlsx`);
-  showToast('템플릿 다운로드 — 관극 칸에 O 표시 후 업로드');
+  showToast(L('msgTemplateDownloadHint'));
 }
 
 async function importWatchExcel(file) {
-  try { await ensureXLSX(); } catch (_e) { showToast('엑셀 모듈 로드 실패 — 네트워크 확인'); return; }
+  try { await ensureXLSX(); } catch (_e) { showToast(L('msgXlsxLoadFailed')); return; }
   const reader = new FileReader();
   reader.onload = (ev) => {
     let wb;
     try { wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' }); }
-    catch (err) { showToast('엑셀 읽기 실패'); return; }
+    catch (err) { showToast(L('msgXlsxReadFailed')); return; }
     const sheet = wb.Sheets['관극기록'] || wb.Sheets[wb.SheetNames[0]];
-    if (!sheet) { showToast('시트를 찾을 수 없습니다'); return; }
+    if (!sheet) { showToast(L('msgNoSheet')); return; }
     const grid = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
-    if (grid.length < 2) { showToast('데이터가 없습니다'); return; }
+    if (grid.length < 2) { showToast(L('msgNoData')); return; }
     const header = grid[0].map(h => String(h).trim());
     const findCol = (re) => header.findIndex(h => re.test(h));
     const cW = findCol(/관극|watched|봤/);
@@ -10588,11 +10723,11 @@ async function importWatchExcel(file) {
       }) : [];
       resolved.push({ date: visit ? visit.date : '', matinee: visit ? visit.matinee : '', visit, ambiguousDate: false, scenes });
     }
-    if (!resolved.length) { showToast('관극 표시(O)나 인카운터이 있는 줄이 없습니다'); return; }
+    if (!resolved.length) { showToast(L('msgNoWatchedOrEnc')); return; }
     renderBWPreview($('#bulkWatchExcelPreview'), resolved);
-    showToast('미리보기 확인 후 확정하세요');
+    showToast(L('msgConfirmAfterPreview'));
   };
-  reader.onerror = () => showToast('파일 읽기 실패');
+  reader.onerror = () => showToast(L('msgFileReadFailed'));
   reader.readAsArrayBuffer(file);
 }
 
@@ -10803,7 +10938,7 @@ function applyRoleClasses() {
 // Guard: returns true if the action should be blocked (guest = read-only)
 function guardGuest() {
   if (!currentUser) {
-    showToast('열람 전용입니다 — 기록하려면 로그인하세요');
+    showToast(L('msgReadonlyLogin'));
     return true;
   }
   return false;
@@ -11790,7 +11925,7 @@ async function initSession(session) {
     await loadFromSupabase();
   } catch (err) {
     console.error('Supabase load failed', err);
-    showToast('클라우드 동기화 실패 — 로컬 데이터로 계속합니다');
+    showToast(L('msgSyncFailedLocal'));
     _bootedUserId = null; // release the claim so a later same-user SIGNED_IN re-fire can retry the load
   }
   runApp();                                    // Invariant C: runs whether load resolved OR rejected.
@@ -11817,7 +11952,7 @@ async function bootApp() {
     console.error('supabase-js unavailable (global `supabase` undefined) — read-only fallback');
     showAuthOverlay(false);
     updateGuestChip();
-    showToast('로그인 라이브러리를 불러오지 못했습니다 — 네트워크 확인 후 새로고침하세요');
+    showToast(L('msgAuthLibFailed'));
     runApp();
     return;
   }
@@ -12097,7 +12232,7 @@ window.addEventListener('storage', (e) => {
     renderHeader();
     renderHistory();
     renderActive(document.querySelector('.tab.active')?.dataset.page);
-    showToast('다른 탭의 변경사항을 반영했습니다');
+    showToast(L('msgSyncedOtherTab'));
   } catch (err) { console.error('cross-tab reload failed', err); }
 });
 
