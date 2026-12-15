@@ -1113,8 +1113,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <div class="field"><label for="visitMatinee" data-i18n="recMatEve">매티네 / 이브닝</label>
           <select id="visitMatinee">
             <option value="">—</option>
-            <option value="마티네">마티네</option>
-            <option value="이브닝">이브닝</option>
+            <option value="마티네" data-i18n="hMatinee">마티네</option>
+            <option value="이브닝" data-i18n="hEvening">이브닝</option>
           </select>
         </div>
         <div class="field"><label for="visitNotes">Loop / Notes · 관극 메모</label><textarea id="visitNotes" placeholder="3루프, 5층 시작..." data-i18n-ph="phNotes"></textarea></div>
@@ -1173,7 +1173,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <option value="count" data-i18n="sortCount">장면 많은 순</option>
       </select>
       <select id="historyMonth"><option value="all" data-i18n="allPeriod">전체 기간</option></select>
-      <select id="historyTeamDay" title="그 날의 팀 성향(블루/핑크/혼합)으로 필터">
+      <select id="historyTeamDay" data-i18n-title="histTeamDayTitle" title="그 날의 팀 성향(블루/핑크/혼합)으로 필터">
         <option value="all" data-i18n="filterAll">전체</option>
         <option value="blue">BLUE DAY</option>
         <option value="pink">PINK DAY</option>
@@ -1193,8 +1193,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           <label data-i18n="npRound">회차</label>
           <select id="newPerfMatinee">
             <option value="" data-i18n="npSelect">— 선택 —</option>
-            <option value="마티네">마티네</option>
-            <option value="이브닝">이브닝</option>
+            <option value="마티네" data-i18n="hMatinee">마티네</option>
+            <option value="이브닝" data-i18n="hEvening">이브닝</option>
           </select>
         </div>
         <div class="field" style="margin: 0;">
@@ -1791,6 +1791,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p>최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 15</div><div class="update-text"><strong>영어 전환(EN)을 회차 · Visits 탭까지 확장</strong>했습니다 — 회차 카드의 관극·캐스팅·정보 수정 버튼과 배지, 빈 화면 안내, 달력, 캐스팅 편집 화면의 문구를 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 15</div><div class="update-text">일부 배역의 이름 표기와 정렬이 어긋나던 문제를 바로잡았습니다. 배역 순서는 이제 저장된 순번(sort_idx)을 따릅니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 15</div><div class="update-text"><strong>영어 전환(EN) 추가 확장</strong> — 저장·삭제 등의 알림과 확인창, 그리고 주요 팝업(관극 확인 · 등급/팀 적용 시작일 · 등급·팀 이력 편집)을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 15</div><div class="update-text"><strong>사진첩 · Gallery</strong> 탭을 새로 더했습니다. 거주자 · Residents와 떠난 거주자 · Missing Residents의 프로필 사진을 상태별로 모아 봅니다. 배우 이름에 한국어·영문 병기를 추가하고(갤러리·퍼포머 탭), 퍼포머 탭에서는 ‘+N’ 배역을 눌러 전체 배역을 펼쳐볼 수 있습니다.</div></div>
@@ -3683,10 +3684,70 @@ const I18N = {
   insNoneYet: { ko: '아직 없음', en: 'None yet' },
   insRareCast: { ko: '드문 출연 · Rare Cast', en: 'Rare Cast' },
   insRareDetail: { ko: '전체 등장률', en: 'overall rate' },
+
+  // ── 3단계: Visits 탭 ──
+  hSlotSelect: { ko: '— 선택 —', en: '— Select —' },
+  hSlotBlank: { ko: '— 공백 (Empty) —', en: '— Blank (Empty) —' },
+  hRemoveRepl: { ko: '이 교체 제거', en: 'Remove this replacement' },
+  hReplDown: { ko: '↓ 교체', en: '↓ replace' },
+  hAddRepl: { ko: '+ 교체 추가', en: '+ Add replacement' },
+  hNoMatch: { ko: '조건에 맞는 기록이 없습니다.', en: 'No records match your filters.' },
+  hClearFilters: { ko: '필터 해제', en: 'Clear filters' },
+  hOnboardBody: { ko: 'McKITHAN HOTEL에서의 첫 밤을 기록해보세요. 본 장면과 인카운터한 배우, 캐스팅을 남기면 이곳에 차곡차곡 쌓입니다.', en: 'Record your first night at McKITHAN HOTEL. Note the scenes you saw, the performers you encountered, and the casting — it all builds up here.' },
+  hRecordFirst: { ko: '첫 회차 기록하기 →', en: 'Record your first visit →' },
+  hDeletedScene: { ko: '(삭제된 장면)', en: '(Deleted scene)' },
+  hDelItem: { ko: '이 항목 삭제', en: 'Delete this item' },
+  hCastEditMode: { ko: '캐스팅 편집 모드 · {n}개 배역 · 교체 추가 가능', en: 'Casting edit mode · {n} roles · replacements allowed' },
+  hSlotEmpty: { ko: '— 비움 —', en: '— None —' },
+  hCasting: { ko: '캐스팅', en: 'Casting' },
+  hCastInclRepl: { ko: ' ({n}배역, 교체 포함)', en: ' ({n} roles, incl. replacements)' },
+  hReplArrow: { ko: '→ 교체', en: '→ replaced' },
+  hReplIn: { ko: '교체 투입', en: 'replacement in' },
+  hLegacyExcel: { ko: 'Legacy · 엑셀 시드', en: 'Legacy · Excel seed' },
+  hNoDate: { ko: '날짜 없음', en: 'No date' },
+  hWatchedBadge: { ko: '관극', en: 'WATCHED' },
+  hMandViewTitle: { ko: 'The Manderley Experience로 관람', en: 'Viewed as The Manderley Experience' },
+  hEditDone: { ko: '편집 종료', en: 'Done editing' },
+  hEditItems: { ko: '개별 항목 편집', en: 'Edit items' },
+  hDeleteLegacy: { ko: 'Legacy 삭제', en: 'Delete Legacy' },
+  hUnwatch: { ko: '관극 해제', en: 'Unmark visit' },
+  hWatch: { ko: '관극 기록', en: 'Log visit' },
+  hMandOffTitle: { ko: 'The Manderley Experience 관람 표시 해제', en: 'Remove The Manderley Experience mark' },
+  hMeOffBtn: { ko: '⌑ ME 해제', en: '⌑ ME off' },
+  hMandOnTitle: { ko: '이 회차를 The Manderley Experience로 관람 표시', en: 'Mark this visit as The Manderley Experience' },
+  hMeOnBtn: { ko: '⌑ ME 표시', en: '⌑ ME on' },
+  hDone: { ko: '완료', en: 'Done' },
+  hEditCasting: { ko: '캐스팅 편집', en: 'Edit casting' },
+  hSaveMeta: { ko: '메타 저장', en: 'Save info' },
+  hEditInfo: { ko: '정보 수정', en: 'Edit info' },
+  hEditEnc: { ko: '인카운터 편집', en: 'Edit encounters' },
+  hBoardViewTitle: { ko: '이 회차 캐스팅을 보드(사진)로 보기', en: 'View this visit\'s casting on the board (photos)' },
+  hBoardView: { ko: '캐스팅보드 보기', en: 'View casting board' },
+  hDelete: { ko: '삭제', en: 'Delete' },
+  hLblDate: { ko: '날짜', en: 'Date' },
+  hLblMatinee: { ko: '회차 / 매티네·이브닝', en: 'Session / Matinee·Evening' },
+  hMatinee: { ko: '마티네', en: 'Matinee' },
+  hEvening: { ko: '이브닝', en: 'Evening' },
+  hLblPerfNum: { ko: '회차 번호 (선택)', en: 'Visit number (optional)' },
+  hPhPerfNum: { ko: '회차 번호', en: 'Visit number' },
+  hLblNotes: { ko: '메모', en: 'Notes' },
+  hExpand: { ko: '펼치기 ▾', en: 'Expand ▾' },
+  hPrev: { ko: '◀ 이전', en: '◀ Prev' },
+  hNext: { ko: '다음 ▶', en: 'Next ▶' },
+  hPerfNumDup: { ko: '#{n}은 이미 다른 회차({date})에 사용됨', en: '#{n} is already used by another visit ({date})' },
+  type11: { ko: '1:1', en: '1:1' },
+  typeInteraction: { ko: '인터랙션', en: 'Interaction' },
+  typeWalkout: { ko: '워크아웃', en: 'Walkout' },
+  typeEtc: { ko: '기타', en: 'Other' },
+  calWatchedCount: { ko: '관극 {n}', en: '{n} watched' },
+  calOnlyDate: { ko: '이 날짜만 보는 중:', en: 'Showing this date only:' },
+  calClearDay: { ko: '✕ 해제', en: '✕ Clear' },
+  histTeamDayTitle: { ko: '그 날의 팀 성향(블루/핑크/혼합)으로 필터', en: 'Filter by that day\'s team lean (Blue/Pink/Mixed)' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
 function Lf(key, vars){ let t = L(key); for (const k in vars) t = t.split('{' + k + '}').join(vars[k]); return t; }
+function sceneTypeLabel(t) { const m = { '1:1': 'type11', '인터랙션': 'typeInteraction', '워크아웃': 'typeWalkout', '기타': 'typeEtc' }; return m[t] ? L(m[t]) : t; }
 function applyLang() {
   document.documentElement.setAttribute('data-lang', uiLang);
   // 네비 라벨: 'KO · EN' → EN 모드는 영문만, KO 모드는 기존 병기 그대로.
@@ -4050,15 +4111,15 @@ function castingSlotCellHtml(charName, slots, attrPrefix) {
   const rows = list.map((cur, si) => `
         <div style="display:flex; gap:4px; align-items:center; margin-bottom:4px;">
           <select data-${attrPrefix}-char="${escapeHtml(charName)}" data-slot="${si}" style="flex:1; min-width:0;">
-            <option value="">— 선택 —</option>
-            <option value="${escapeHtml(CASTING_EMPTY)}" ${cur === CASTING_EMPTY ? 'selected' : ''}>— 공백 (Empty) —</option>
+            <option value="">${L('hSlotSelect')}</option>
+            <option value="${escapeHtml(CASTING_EMPTY)}" ${cur === CASTING_EMPTY ? 'selected' : ''}>${L('hSlotBlank')}</option>
             ${castingOptionsHtml(charName, cur)}
           </select>
-          ${si > 0 ? `<button type="button" data-${attrPrefix}-remove="${escapeHtml(charName)}" data-slot="${si}" title="이 교체 제거" style="background:none;border:1px solid var(--rule);color:var(--ink-faint);cursor:pointer;font-size:11px;padding:2px 6px;line-height:1;flex:0 0 auto;">×</button>` : ''}
+          ${si > 0 ? `<button type="button" data-${attrPrefix}-remove="${escapeHtml(charName)}" data-slot="${si}" title="${L('hRemoveRepl')}" style="background:none;border:1px solid var(--rule);color:var(--ink-faint);cursor:pointer;font-size:11px;padding:2px 6px;line-height:1;flex:0 0 auto;">×</button>` : ''}
         </div>
-        ${si < list.length - 1 ? '<div style="font-family:var(--mono);font-size:9px;color:var(--blood-bright);letter-spacing:0.15em;text-align:center;margin:2px 0;">↓ 교체</div>' : ''}`).join('');
+        ${si < list.length - 1 ? '<div style="font-family:var(--mono);font-size:9px;color:var(--blood-bright);letter-spacing:0.15em;text-align:center;margin:2px 0;">' + L('hReplDown') + '</div>' : ''}`).join('');
   return `${rows}
-        <button type="button" data-${attrPrefix}-add="${escapeHtml(charName)}" style="background:transparent;border:1px dashed var(--rule);color:var(--ink-faint);font-family:var(--mono);font-size:9px;letter-spacing:0.15em;padding:3px 8px;margin-top:4px;cursor:pointer;width:100%;">+ 교체 추가</button>`;
+        <button type="button" data-${attrPrefix}-add="${escapeHtml(charName)}" style="background:transparent;border:1px dashed var(--rule);color:var(--ink-faint);font-family:var(--mono);font-size:9px;letter-spacing:0.15em;padding:3px 8px;margin-top:4px;cursor:pointer;width:100%;">${L('hAddRepl')}</button>`;
 }
 // Shared wiring for a casting-slot editor (record / new-perf / bulk). Binds change/add/remove
 // handlers for data-<prefix>-char / -add / -remove on slotsObj, re-rendering via rerender()
@@ -4796,7 +4857,7 @@ function renderManderley() {
   if (!list) return;
   if (visits.length === 0) {
     list.innerHTML = term
-      ? `<div style="color: var(--ink-faint); padding: 40px; font-style: italic; text-align: center;">조건에 맞는 기록이 없습니다.</div>`
+      ? `<div style="color: var(--ink-faint); padding: 40px; font-style: italic; text-align: center;">${L('hNoMatch')}</div>`
       : `<div style="color: var(--ink-faint); padding: 48px 24px; font-style: italic; text-align: center;">아직 The Manderley Experience로 관람한 회차가 없습니다.<br>아래에서 관람한 공연 회차를 골라 표시해 보세요.</div>`;
     renderMandPicker();
     return;
@@ -4814,7 +4875,7 @@ function renderManderley() {
             <span class="role">${escapeHtml(roleName)}</span>
             <span class="actor" style="display:flex; align-items:center; gap:6px;">
               <span class="actor-name-display">${getActorDotHtml(ea)}${escapeHtml(ea)}</span>
-              ${isEditing ? `<button class="mand-entry-del" data-vid="${escapeHtml(v.id)}" data-eidx="${idx}" style="background:none; border:1px solid var(--rule); color:var(--ink-faint); cursor:pointer; font-size:12px; padding:2px 7px; line-height:1;" title="이 항목 삭제">×</button>` : ''}
+              ${isEditing ? `<button class="mand-entry-del" data-vid="${escapeHtml(v.id)}" data-eidx="${idx}" style="background:none; border:1px solid var(--rule); color:var(--ink-faint); cursor:pointer; font-size:12px; padding:2px 7px; line-height:1;" title="${L('hDelItem')}">×</button>` : ''}
             </span>
           </div>`;
         }).join('');
@@ -4857,7 +4918,7 @@ function renderManderley() {
     }
 
     const numLabel = v.isLegacy ? '⌖' : '#' + (numMap[v.id] || '?');
-    const dateLabel = (v.date || '날짜 없음') + (v.matinee ? ' · ' + v.matinee : '');
+    const dateLabel = (v.date || L('hNoDate')) + (v.matinee ? ' · ' + v.matinee : '');
     return `
       <div class="visit-card" style="margin-bottom:16px;">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
@@ -5416,11 +5477,11 @@ function renderVisitCalendar() {
   wrap.innerHTML = `
     <div class="cal-head">
       <button class="mini-btn cal-nav" data-cal-nav="-1">◀</button>
-      <div class="cal-title">${y}년 ${m + 1}월 <span class="cal-mcount">· 관극 ${monthCount}</span></div>
+      <div class="cal-title">${uiLang === 'en' ? (m + 1) + '/' + y : y + '년 ' + (m + 1) + '월'} <span class="cal-mcount">· ${Lf('calWatchedCount', { n: monthCount })}</span></div>
       <button class="mini-btn cal-nav" data-cal-nav="1">▶</button>
-      <button class="mini-btn cal-nav" data-cal-nav="today">오늘</button>
+      <button class="mini-btn cal-nav" data-cal-nav="today">${L('calToday')}</button>
     </div>
-    ${calFilterDate ? `<div class="cal-filter-chip">이 날짜만 보는 중: <strong>${calFilterDate}</strong><button data-cal-clear="1">✕ 해제</button></div>` : ''}
+    ${calFilterDate ? `<div class="cal-filter-chip">${L('calOnlyDate')} <strong>${calFilterDate}</strong><button data-cal-clear="1">${L('calClearDay')}</button></div>` : ''}
     <div class="cal-grid cal-weekdays">${wd.map((w, i) => `<div class="cal-wd${i === 0 ? ' cal-sun' : ''}${i === 6 ? ' cal-sat' : ''}">${w}</div>`).join('')}</div>
     <div class="cal-grid">${cells}</div>`;
 
@@ -5462,7 +5523,7 @@ function visitTeamDay(v) {
   if (!pink && !blue) return null;
   if (blue > pink) return { team: 'blue', label: 'BLUE DAY', pink, blue };
   if (pink > blue) return { team: 'pink', label: 'PINK DAY', pink, blue };
-  return { team: 'mixed', label: '혼합 · MIXED', pink, blue };
+  return { team: 'mixed', label: (uiLang === 'en' ? 'MIXED' : '혼합 · MIXED'), pink, blue };
 }
 function teamDayBadgeHtml(v) {
   const d = visitTeamDay(v);
@@ -5542,16 +5603,16 @@ function renderHistory() {
     if (hasFilter) {
       list.innerHTML = `
         <div style="color: var(--ink-faint); padding: 40px; font-style: italic; text-align: center;">
-          조건에 맞는 기록이 없습니다.
-          <br><button class="mini-btn" id="clearHistoryFilters" style="margin-top: 14px;">필터 해제</button>
+          ${L('hNoMatch')}
+          <br><button class="mini-btn" id="clearHistoryFilters" style="margin-top: 14px;">${L('hClearFilters')}</button>
         </div>`;
     } else {
       // True empty — first-time user onboarding
       list.innerHTML = `
         <div class="empty-onboard" style="padding: 56px 24px; text-align: center;">
-          <div style="font-family: var(--serif-display); font-size: 22px; font-style: italic; color: var(--ink-dim); margin-bottom: 12px;">아직 기록된 회차가 없습니다</div>
-          <div style="color: var(--ink-faint); font-size: 13px; line-height: 1.7; max-width: 380px; margin: 0 auto 24px;">McKITHAN HOTEL에서의 첫 밤을 기록해보세요. 본 장면과 인카운터한 배우, 캐스팅을 남기면 이곳에 차곡차곡 쌓입니다.</div>
-          <button class="btn" id="gotoRecordFromEmpty" style="display: inline-block; width: auto; padding: 12px 28px;">첫 회차 기록하기 →</button>
+          <div style="font-family: var(--serif-display); font-size: 22px; font-style: italic; color: var(--ink-dim); margin-bottom: 12px;">${L('insNoRecords')}</div>
+          <div style="color: var(--ink-faint); font-size: 13px; line-height: 1.7; max-width: 380px; margin: 0 auto 24px;">${L('hOnboardBody')}</div>
+          <button class="btn" id="gotoRecordFromEmpty" style="display: inline-block; width: auto; padding: 12px 28px;">${L('hRecordFirst')}</button>
         </div>`;
       const goBtn = document.getElementById('gotoRecordFromEmpty');
       if (goBtn) goBtn.addEventListener('click', () => {
@@ -5590,7 +5651,7 @@ function renderHistory() {
         grouped[scene.type].push({ scene, actor: entryActor(e, v), idx });
       } else {
         if (!grouped['기타']) grouped['기타'] = [];
-        grouped['기타'].push({ scene: { role: '(삭제된 장면)', type: '기타' }, actor: entryActor(e, v), idx });
+        grouped['기타'].push({ scene: { role: L('hDeletedScene'), type: '기타' }, actor: entryActor(e, v), idx });
       }
     });
 
@@ -5599,13 +5660,13 @@ function renderHistory() {
 
     const sections = Object.entries(grouped).filter(([_, items]) => items && items.length > 0).map(([type, items]) => `
       <div class="visit-section">
-        <div class="visit-section-title">${type} · ${items.length}</div>
+        <div class="visit-section-title">${sceneTypeLabel(type)} · ${items.length}</div>
         ${items.map(it => `
           <div class="visit-entry"${isEntryEditable ? ' style="align-items: center;"' : ''}>
             <span class="role">${escapeHtml(it.scene.role)}</span>
             <span class="actor" style="display: flex; align-items: center; gap: 6px;">
               <span class="actor-name-display">${getActorDotHtml(it.actor)}${escapeHtml(it.actor)}</span>
-              ${isEntryEditable ? `<button class="legacy-entry-del" data-vid="${v.id}" data-eidx="${it.idx}" style="background: none; border: 1px solid var(--rule); color: var(--ink-faint); cursor: pointer; font-size: 12px; padding: 2px 7px; line-height: 1;" title="이 항목 삭제">×</button>` : ''}
+              ${isEntryEditable ? `<button class="legacy-entry-del" data-vid="${v.id}" data-eidx="${it.idx}" style="background: none; border: 1px solid var(--rule); color: var(--ink-faint); cursor: pointer; font-size: 12px; padding: 2px 7px; line-height: 1;" title="${L('hDelItem')}">×</button>` : ''}
             </span>
           </div>
         `).join('')}
@@ -5626,7 +5687,7 @@ function renderHistory() {
       });
       castingSection = `
         <div class="visit-section">
-          <div class="visit-section-title">캐스팅 편집 모드 · ${sortedChars.length}개 배역 · 교체 추가 가능</div>
+          <div class="visit-section-title">${Lf('hCastEditMode', { n: sortedChars.length })}</div>
           <div class="casting-grid" style="grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));">
             ${sortedChars.map(char => {
               const charDef = getCharacterByName(char);
@@ -5643,15 +5704,15 @@ function renderHistory() {
                   ${slots.map((s, si) => `
                     <div style="display: flex; gap: 4px; align-items: center; margin-bottom: 4px;">
                       <select data-edit-vid="${v.id}" data-edit-char="${escapeHtml(char)}" data-slot="${si}" style="flex: 1;">
-                        <option value="">— 비움 —</option>
-                        <option value="${escapeHtml(CASTING_EMPTY)}" ${s === CASTING_EMPTY ? 'selected' : ''}>— 공백 (Empty) —</option>
+                        <option value="">${L('hSlotEmpty')}</option>
+                        <option value="${escapeHtml(CASTING_EMPTY)}" ${s === CASTING_EMPTY ? 'selected' : ''}>${L('hSlotBlank')}</option>
                         ${allOpts.map(a => `<option value="${escapeHtml(a)}" ${a === s ? 'selected' : ''}>${escapeHtml(a)}</option>`).join('')}
                       </select>
-                      ${si > 0 ? `<button data-edit-rep-remove data-vid="${v.id}" data-edit-char="${escapeHtml(char)}" data-slot="${si}" style="background: none; border: 1px solid var(--rule); color: var(--ink-faint); cursor: pointer; font-size: 11px; padding: 2px 6px; line-height: 1;" title="이 교체 제거">×</button>` : ''}
+                      ${si > 0 ? `<button data-edit-rep-remove data-vid="${v.id}" data-edit-char="${escapeHtml(char)}" data-slot="${si}" style="background: none; border: 1px solid var(--rule); color: var(--ink-faint); cursor: pointer; font-size: 11px; padding: 2px 6px; line-height: 1;" title="${L('hRemoveRepl')}">×</button>` : ''}
                     </div>
-                    ${si < slots.length - 1 ? '<div style="font-family: var(--mono); font-size: 9px; color: var(--blood-bright); letter-spacing: 0.15em; text-align: center; margin: 2px 0;">↓ 교체</div>' : ''}
+                    ${si < slots.length - 1 ? '<div style="font-family: var(--mono); font-size: 9px; color: var(--blood-bright); letter-spacing: 0.15em; text-align: center; margin: 2px 0;">' + L('hReplDown') + '</div>' : ''}
                   `).join('')}
-                  <button data-edit-rep-add data-vid="${v.id}" data-edit-char="${escapeHtml(char)}" style="background: transparent; border: 1px dashed var(--rule); color: var(--ink-faint); font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; padding: 3px 8px; margin-top: 4px; cursor: pointer; width: 100%;">+ 교체 추가</button>
+                  <button data-edit-rep-add data-vid="${v.id}" data-edit-char="${escapeHtml(char)}" style="background: transparent; border: 1px dashed var(--rule); color: var(--ink-faint); font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; padding: 3px 8px; margin-top: 4px; cursor: pointer; width: 100%;">${L('hAddRepl')}</button>
                 </div>
               `;
             }).join('')}
@@ -5675,8 +5736,8 @@ function renderHistory() {
             let marker;
             if (parts.length === 2) {
               marker = idx === 0
-                ? '<span style="font-family: var(--mono); font-size: 8px; letter-spacing: 0.15em; color: var(--ink-faint); margin-left: 6px;">→ 교체</span>'
-                : '<span style="font-family: var(--mono); font-size: 8px; letter-spacing: 0.15em; color: var(--blood-bright); margin-left: 6px;">교체 투입</span>';
+                ? '<span style="font-family: var(--mono); font-size: 8px; letter-spacing: 0.15em; color: var(--ink-faint); margin-left: 6px;">' + L('hReplArrow') + '</span>'
+                : '<span style="font-family: var(--mono); font-size: 8px; letter-spacing: 0.15em; color: var(--blood-bright); margin-left: 6px;">' + L('hReplIn') + '</span>';
             } else {
               marker = `<span style="font-family: var(--mono); font-size: 8px; letter-spacing: 0.15em; color: ${idx === 0 ? 'var(--ink-faint)' : 'var(--blood-bright)'}; margin-left: 6px;">${idx + 1}/${parts.length}</span>`;
             }
@@ -5688,7 +5749,7 @@ function renderHistory() {
       });
       castingSection = `
         <div class="visit-section">
-          <div class="visit-section-title">캐스팅 · ${expandedRows.length}${expandedRows.length !== sortedEntries.length ? ` (${sortedEntries.length}배역, 교체 포함)` : ''}</div>
+          <div class="visit-section-title">${L('hCasting')} · ${expandedRows.length}${expandedRows.length !== sortedEntries.length ? Lf('hCastInclRepl', { n: sortedEntries.length }) : ''}</div>
           ${expandedRows.map(({char, actor, marker}) => {
             const metaInline = renderActorMetaInlineAt(char, actor, v.date);
             return `
@@ -5708,42 +5769,42 @@ function renderHistory() {
     if (v.isLegacy) numLabel = '⌖';
     else numLabel = '#' + (numMap[v.id] || '?');
 
-    const dateLabel = v.isLegacy ? 'Legacy · 엑셀 시드' : ((v.date || '날짜 없음') + (v.matinee ? ' · ' + v.matinee : ''));
-    const watchedBadge = !v.isLegacy && v.isWatched ? '<span style="font-family: var(--mono); font-size: 9px; color: var(--blood-bright); letter-spacing: 0.2em; margin-left: 8px;">관극</span>' : '';
-    const manderleyBadge = v.watchedAsManderley ? '<span style="font-family: var(--mono); font-size: 9px; color: var(--gold); letter-spacing: 0.18em; margin-left: 8px;" title="The Manderley Experience로 관람">⌑ ME</span>' : '';
+    const dateLabel = v.isLegacy ? L('hLegacyExcel') : ((v.date || L('hNoDate')) + (v.matinee ? ' · ' + v.matinee : ''));
+    const watchedBadge = !v.isLegacy && v.isWatched ? '<span style="font-family: var(--mono); font-size: 9px; color: var(--blood-bright); letter-spacing: 0.2em; margin-left: 8px;">' + L('hWatchedBadge') + '</span>' : '';
+    const manderleyBadge = v.watchedAsManderley ? '<span style="font-family: var(--mono); font-size: 9px; color: var(--gold); letter-spacing: 0.18em; margin-left: 8px;" title="' + L('hMandViewTitle') + '">⌑ ME</span>' : '';
 
     // Actions
     let actions = '';
     if (v.isLegacy) {
       if (legacyEditMode === v.id) {
         actions = `<div class="visit-actions">
-          <button class="mini-btn" data-stop-legacy="${v.id}">편집 종료</button>
+          <button class="mini-btn" data-stop-legacy="${v.id}">${L('hEditDone')}</button>
         </div>`;
       } else {
         actions = `<div class="visit-actions">
-          <button class="mini-btn" data-edit-legacy="${v.id}">개별 항목 편집</button>
-          <button class="mini-btn danger" data-delete-legacy>Legacy 삭제</button>
+          <button class="mini-btn" data-edit-legacy="${v.id}">${L('hEditItems')}</button>
+          <button class="mini-btn danger" data-delete-legacy>${L('hDeleteLegacy')}</button>
         </div>`;
       }
     } else {
       const watchBtn = v.isWatched
-        ? `<button class="mini-btn" data-unwatch="${v.id}">관극 해제</button>`
-        : `<button class="mini-btn" data-watch="${v.id}">관극 기록</button>`;
+        ? `<button class="mini-btn" data-unwatch="${v.id}">${L('hUnwatch')}</button>`
+        : `<button class="mini-btn" data-watch="${v.id}">${L('hWatch')}</button>`;
       const mandBtn = v.watchedAsManderley
-        ? `<button class="mini-btn" data-mand-off="${v.id}" style="border-color:var(--gold-dim); color:var(--gold);" title="The Manderley Experience 관람 표시 해제">⌑ ME 해제</button>`
-        : `<button class="mini-btn" data-mand-on="${v.id}" title="이 회차를 The Manderley Experience로 관람 표시">⌑ ME 표시</button>`;
+        ? `<button class="mini-btn" data-mand-off="${v.id}" style="border-color:var(--gold-dim); color:var(--gold);" title="${L('hMandOffTitle')}">${L('hMeOffBtn')}</button>`
+        : `<button class="mini-btn" data-mand-on="${v.id}" title="${L('hMandOnTitle')}">${L('hMeOnBtn')}</button>`;
       const editBtn = isCastEditable
-        ? `<button class="mini-btn" data-save-edit="${v.id}">완료</button>`
-        : `<button class="mini-btn" data-edit-cast="${v.id}">캐스팅 편집</button>`;
+        ? `<button class="mini-btn" data-save-edit="${v.id}">${L('hDone')}</button>`
+        : `<button class="mini-btn" data-edit-cast="${v.id}">${L('hEditCasting')}</button>`;
       const isMetaEditing = visitMetaEditMode === v.id;
       const metaBtn = isMetaEditing
-        ? `<button class="mini-btn" data-save-meta="${v.id}">메타 저장</button>`
-        : `<button class="mini-btn" data-edit-meta="${v.id}">정보 수정</button>`;
+        ? `<button class="mini-btn" data-save-meta="${v.id}">${L('hSaveMeta')}</button>`
+        : `<button class="mini-btn" data-edit-meta="${v.id}">${L('hEditInfo')}</button>`;
       const entryEditBtn = isEntryEditable
-        ? `<button class="mini-btn" data-stop-legacy="${v.id}">편집 종료</button>`
-        : (v.entries && v.entries.length > 0 ? `<button class="mini-btn" data-edit-legacy="${v.id}">인카운터 편집</button>` : '');
+        ? `<button class="mini-btn" data-stop-legacy="${v.id}">${L('hEditDone')}</button>`
+        : (v.entries && v.entries.length > 0 ? `<button class="mini-btn" data-edit-legacy="${v.id}">${L('hEditEnc')}</button>` : '');
       const boardBtn = castingEntries.length
-        ? `<button class="mini-btn" data-board-view="${v.id}" title="이 회차 캐스팅을 보드(사진)로 보기">캐스팅보드 보기</button>`
+        ? `<button class="mini-btn" data-board-view="${v.id}" title="${L('hBoardViewTitle')}">${L('hBoardView')}</button>`
         : '';
       actions = `<div class="visit-actions">
         ${watchBtn}
@@ -5752,7 +5813,7 @@ function renderHistory() {
         ${editBtn}
         ${metaBtn}
         ${entryEditBtn}
-        <button class="mini-btn danger" data-delete="${v.id}">삭제</button>
+        <button class="mini-btn danger" data-delete="${v.id}">${L('hDelete')}</button>
       </div>`;
     }
 
@@ -5761,19 +5822,19 @@ function renderHistory() {
     if (!v.isLegacy && visitMetaEditMode === v.id) {
       metaEditSection = `
         <div class="visit-section" style="background: rgba(184, 155, 94, 0.06); padding: 14px; border-left: 2px solid var(--gold);">
-          <div class="visit-section-title">정보 수정</div>
+          <div class="visit-section-title">${L('hEditInfo')}</div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px;">
-            <div class="field" style="margin: 0;"><label>날짜</label><input type="date" data-meta-vid="${v.id}" data-meta-field="date" value="${escapeHtml(v.date || '')}"></div>
-            <div class="field" style="margin: 0;"><label>회차 / 매티네·이브닝</label>
+            <div class="field" style="margin: 0;"><label>${L('hLblDate')}</label><input type="date" data-meta-vid="${v.id}" data-meta-field="date" value="${escapeHtml(v.date || '')}"></div>
+            <div class="field" style="margin: 0;"><label>${L('hLblMatinee')}</label>
               <select data-meta-vid="${v.id}" data-meta-field="matinee">
                 <option value="" ${!v.matinee ? 'selected' : ''}>—</option>
-                <option value="마티네" ${v.matinee === '마티네' ? 'selected' : ''}>마티네</option>
-                <option value="이브닝" ${v.matinee === '이브닝' ? 'selected' : ''}>이브닝</option>
+                <option value="마티네" ${v.matinee === '마티네' ? 'selected' : ''}>${L('hMatinee')}</option>
+                <option value="이브닝" ${v.matinee === '이브닝' ? 'selected' : ''}>${L('hEvening')}</option>
               </select>
             </div>
           </div>
-          <div class="field" style="margin: 8px 0 0 0;"><label>회차 번호 (선택)</label><input type="number" data-meta-vid="${v.id}" data-meta-field="perfNum" value="${escapeHtml(String(v.perfNum || ''))}" placeholder="회차 번호"></div>
-          <div class="field" style="margin: 8px 0 0 0;"><label>메모</label><textarea data-meta-vid="${v.id}" data-meta-field="notes" rows="2">${escapeHtml(v.notes || '')}</textarea></div>
+          <div class="field" style="margin: 8px 0 0 0;"><label>${L('hLblPerfNum')}</label><input type="number" data-meta-vid="${v.id}" data-meta-field="perfNum" value="${escapeHtml(String(v.perfNum || ''))}" placeholder="${L('hPhPerfNum')}"></div>
+          <div class="field" style="margin: 8px 0 0 0;"><label>${L('hLblNotes')}</label><textarea data-meta-vid="${v.id}" data-meta-field="notes" rows="2">${escapeHtml(v.notes || '')}</textarea></div>
         </div>
       `;
     }
@@ -5788,7 +5849,7 @@ function renderHistory() {
               <div class="visit-meta">${v.entries.length} encounters${castingEntries.length ? ' · ' + castingEntries.length + ' cast' : ''}${v.isLegacy ? ' · ' + (v.legacyViewCount || 0) + ' visits' : ''}</div>
             </div>
           </div>
-          <span style="color: var(--ink-faint); font-family: var(--mono); font-size: 10px;">펼치기 ▾</span>
+          <span style="color: var(--ink-faint); font-family: var(--mono); font-size: 10px;">${L('hExpand')}</span>
         </div>
         <div class="visit-body" id="vbody-${v.id}">
           ${metaEditSection}
@@ -5817,12 +5878,12 @@ function renderHistory() {
     });
     const navHtml = `
       <div style="display: flex; gap: 6px; justify-content: center; align-items: center; padding: 24px 0; flex-wrap: wrap;">
-        <button class="mini-btn" data-page-go="prev" ${historyPage === 0 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}>◀ 이전</button>
+        <button class="mini-btn" data-page-go="prev" ${historyPage === 0 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}>${L('hPrev')}</button>
         ${pageBtns.map(p => p === '...'
           ? `<span style="color: var(--ink-faint); font-family: var(--mono); font-size: 10px; padding: 0 4px;">…</span>`
           : `<button class="mini-btn" data-page-go="${p}" ${p === historyPage ? 'style="background: var(--gold-dim); color: var(--paper);"' : ''}>${p + 1}</button>`
         ).join('')}
-        <button class="mini-btn" data-page-go="next" ${historyPage >= totalPages - 1 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}>다음 ▶</button>
+        <button class="mini-btn" data-page-go="next" ${historyPage >= totalPages - 1 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}>${L('hNext')}</button>
         <span style="color: var(--ink-faint); font-family: var(--mono); font-size: 10px; margin-left: 12px;">${pageStart + 1}-${Math.min(pageEnd, totalCount)} / ${totalCount}</span>
       </div>
     `;
@@ -5996,7 +6057,7 @@ function renderHistory() {
         if (newNum != null) {
           const dup = state.visits.find(x => x.id !== vid && x.perfNum === newNum && !x.isLegacy);
           if (dup) {
-            showToast(`#${newNum}은 이미 다른 회차(${dup.date})에 사용됨`);
+            showToast(Lf('hPerfNumDup', { n: newNum, date: dup.date }));
             e.target.value = String(v.perfNum || '');
             return;
           }
