@@ -854,6 +854,24 @@ body.app-loading::after { content: '동기화 중 · Loading…'; position: fixe
 .board-portrait-empty { display: flex; align-items: center; justify-content: center; cursor: default; }
 .board-portrait-empty .bp-empty { font-family: var(--serif-display); font-size: 34px; color: var(--rule); }
 .board-portrait-empty:hover { transform: none; border-color: var(--gold-dim); box-shadow: inset 0 0 0 2px rgba(10,8,6,0.85), 0 6px 14px rgba(0,0,0,0.5); }
+/* 사진첩 · Photo Gallery (상태별 프로필 사진) */
+.pg-section { margin: 0 0 26px; }
+.pg-section summary { list-style: none; cursor: pointer; }
+.pg-section summary::-webkit-details-marker { display: none; }
+.pg-head { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+.pg-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.pg-title { font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); }
+.pg-count { font-family: var(--mono); font-size: 11px; color: var(--gold); }
+.pg-sub { font-family: var(--serif-body); font-size: 12px; color: var(--ink-faint); font-style: italic; margin-left: 2px; }
+.pg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 14px; }
+.pg-card { display: block; }
+.pg-name { text-align: center; font-family: var(--serif-body); font-size: 12px; color: var(--ink); margin-top: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 배우명 한/영 병기 보조 이름 */
+.actor-alt { color: var(--ink-faint); font-weight: normal; font-size: 0.82em; font-family: var(--serif-body); white-space: nowrap; }
+.pg-name .actor-alt { display: block; font-size: 0.86em; margin-top: 1px; }
+/* 퍼포머 탭: 더 보기(+N) 배역 토글 */
+.roles-more { background: transparent; border: none; color: var(--gold); font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em; cursor: pointer; padding: 0 2px; }
+.roles-more:hover { text-decoration: underline; }
 
 .board-role-label { margin-top: 8px; font-family: var(--serif-display); font-style: italic; font-size: 14px; color: var(--ink); cursor: pointer; line-height: 1.12; }
 .board-role-label:hover { color: var(--gold); }
@@ -1000,18 +1018,18 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div id="authError" class="auth-error" style="display: none;"></div>
     <form class="auth-form" id="authForm" onsubmit="return false;">
       <div class="field">
-        <label for="authEmail">이메일 · Email</label>
+        <label for="authEmail" data-i18n="authEmail">이메일 · Email</label>
         <input type="email" id="authEmail" autocomplete="email" required>
       </div>
       <div class="field">
-        <label for="authPassword">비밀번호 · Password</label>
+        <label for="authPassword" data-i18n="authPassword">비밀번호 · Password</label>
         <input type="password" id="authPassword" autocomplete="current-password" required minlength="6">
       </div>
-      <button class="auth-btn" id="authSubmit" type="submit">로그인 · Sign In</button>
-      <button class="auth-btn ghost" id="authSwitchBtn" type="button">회원가입으로 전환</button>
-      <button class="auth-btn ghost" id="authCancelBtn" type="button">닫기 · 취소</button>
+      <button class="auth-btn" id="authSubmit" type="submit" data-i18n="authSignIn">로그인 · Sign In</button>
+      <button class="auth-btn ghost" id="authSwitchBtn" type="button" data-i18n="authToSignUp">회원가입으로 전환</button>
+      <button class="auth-btn ghost" id="authCancelBtn" type="button" data-i18n="authCancel">닫기 · 취소</button>
     </form>
-    <div class="auth-info" id="authMode">신규 사용자라면 회원가입 후 로그인하세요.</div>
+    <div class="auth-info" id="authMode" data-i18n="authInfoSignIn">신규 사용자라면 회원가입 후 로그인하세요.</div>
   </div>
 </div>
 
@@ -1066,6 +1084,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <button class="tab tab-hidden" data-page="teams" data-group="casting">팀 관리 · Teams</button>
     <button class="tab tab-hidden" data-page="review" data-group="casting">시즌 결산 · Review</button>
     <button class="tab tab-hidden" data-page="performers" data-group="cast">퍼포머 · Performers</button>
+    <button class="tab tab-hidden" data-page="photos" data-group="cast">사진첩 · Gallery</button>
     <button class="tab tab-hidden" data-page="myfaves" data-group="cast">최애 · Faves</button>
     <button class="tab tab-hidden" data-page="favorites" data-group="cast">색상 · Tags</button>
     <button class="tab tab-hidden" data-page="data" data-group="data">데이터 · Archive</button>
@@ -1082,39 +1101,39 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <div class="sub">Visit Details</div>
         <div class="field"><label>회차 선택 · Visit</label>
           <select id="visitSelector">
-            <option value="__new__">+ 신규 회차로 기록</option>
+            <option value="__new__" data-i18n="recOptNew">+ 신규 회차로 기록</option>
           </select>
           <div class="hint" style="font-size: 11px; margin-top: 4px;">전체 공연 회차에서 선택하면 그 회차에 인카운터이 추가됩니다. "신규 회차"는 시드에 없는 새 공연용.</div>
           <div class="rec-cal-wrap" style="margin-top:8px;">
-            <button type="button" class="mini-btn" id="recCalToggle" style="padding:5px 12px;">📅 캘린더로 고르기</button>
+            <button type="button" class="mini-btn" id="recCalToggle" style="padding:5px 12px;" data-i18n="recCalPick">📅 캘린더로 고르기</button>
           </div>
           <div id="recordCalendar" class="visit-cal rec-cal" style="display:none; margin-top:8px; margin-bottom:0;"></div>
         </div>
         <div class="field"><label for="visitDate">Date · 날짜</label><input type="date" id="visitDate"></div>
-        <div class="field"><label for="visitMatinee">매티네 / 이브닝</label>
+        <div class="field"><label for="visitMatinee" data-i18n="recMatEve">매티네 / 이브닝</label>
           <select id="visitMatinee">
             <option value="">—</option>
             <option value="마티네">마티네</option>
             <option value="이브닝">이브닝</option>
           </select>
         </div>
-        <div class="field"><label for="visitNotes">Loop / Notes · 관극 메모</label><textarea id="visitNotes" placeholder="3루프, 5층 시작..."></textarea></div>
-        <button class="btn" id="saveVisit">기록 보존하기 · Seal Entry</button>
+        <div class="field"><label for="visitNotes">Loop / Notes · 관극 메모</label><textarea id="visitNotes" placeholder="3루프, 5층 시작..." data-i18n-ph="phNotes"></textarea></div>
+        <button class="btn" id="saveVisit" data-i18n="recSave">기록 보존하기 · Seal Entry</button>
         <div id="watchDefaultHint" style="display:none; margin-top:8px; font-family:var(--mono); font-size:10px; letter-spacing:0.04em; color:var(--ink-dim);"></div>
-        <div class="guest-readonly-note">열람 전용 모드입니다. 기록·수정하려면 우측 상단에서 로그인하세요.</div>
-        <button class="btn ghost" id="clearForm" style="margin-top: 8px;">초기화 · Clear</button>
+        <div class="guest-readonly-note" data-i18n="recGuestNote">열람 전용 모드입니다. 기록·수정하려면 우측 상단에서 로그인하세요.</div>
+        <button class="btn ghost" id="clearForm" style="margin-top: 8px;" data-i18n="recClear">초기화 · Clear</button>
       </div>
 
       <div class="scenes-panel">
         <h3>Encounters</h3>
         <div class="sub">Select what unfolded · 인카운터 장면을 체크하세요</div>
         <div class="scene-filter">
-          <input type="text" id="sceneSearch" placeholder="배역명 또는 배우명 검색…">
-          <label class="alias-toggle" title="배역 별칭 표시/검색"><input type="checkbox" id="aliasShowRecord"> 별칭</label>
-          <button class="pill active" data-type="all">전체</button>
+          <input type="text" id="sceneSearch" placeholder="배역명 또는 배우명 검색…" data-i18n-ph="phSceneSearch">
+          <label class="alias-toggle" title="배역 별칭 표시/검색"><input type="checkbox" id="aliasShowRecord"> <span data-i18n="recAlias">별칭</span></label>
+          <button class="pill active" data-type="all" data-i18n="filterAll">전체</button>
           <button class="pill" data-type="1:1">1:1</button>
-          <button class="pill" data-type="인터랙션">인터랙션</button>
-          <button class="pill" data-type="워크아웃">워크아웃</button>
+          <button class="pill" data-type="인터랙션" data-i18n="filterInter">인터랙션</button>
+          <button class="pill" data-type="워크아웃" data-i18n="filterWalkout">워크아웃</button>
         </div>
         <div class="selected-drawer">
           <h4>선택된 장면 · Selected Encounters (<span id="selectedCount">0</span>)</h4>
@@ -1126,9 +1145,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           <div class="hint">이 회차의 캐스팅을 함께 기록해두면, 캐스팅 변천사와 페어링 분석이 자동으로 쌓입니다.</div>
           <div class="team-bulk-bar" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
             <span style="font-family:var(--mono); font-size:9px; letter-spacing:0.15em; color:var(--ink-faint); text-transform:uppercase;">팀 일괄 채우기</span>
-            <button type="button" id="bulkPink" class="team-bulk-btn team-bulk-pink">Pink팀 적용</button>
-            <button type="button" id="bulkBlue" class="team-bulk-btn team-bulk-blue">Blue팀 적용</button>
-            <button type="button" id="bulkClear" class="team-bulk-btn">전체 비우기</button>
+            <button type="button" id="bulkPink" class="team-bulk-btn team-bulk-pink" data-i18n="teamPink">Pink팀 적용</button>
+            <button type="button" id="bulkBlue" class="team-bulk-btn team-bulk-blue" data-i18n="teamBlue">Blue팀 적용</button>
+            <button type="button" id="bulkClear" class="team-bulk-btn" data-i18n="teamClear">전체 비우기</button>
             <span id="castingProgress" style="margin-left:auto; font-family:var(--mono); font-size:11px; letter-spacing:0.1em; color:var(--gold);">0 / 0</span>
           </div>
           <div class="casting-grid" id="castingInputs"></div>
@@ -1142,72 +1161,73 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
 
     <div class="casting-mode-toggle" id="historyScopeToggle">
-      <button class="active" data-scope="watched">내 관극</button>
-      <button data-scope="all">전체 공연</button>
+      <button class="active" data-scope="watched" data-i18n="scopeMine">내 관극</button>
+      <button data-scope="all" data-i18n="scopeAll">전체 공연</button>
     </div>
 
     <div class="history-controls">
-      <input type="text" id="historySearch" placeholder="배우·배역·메모 검색 — 또는 ‘Fate Witch = Haley Sung’ 페어 검색" style="flex: 1; min-width: 240px;">
+      <input type="text" id="historySearch" placeholder="배우·배역·메모 검색 — 또는 ‘Fate Witch = Haley Sung’ 페어 검색" style="flex: 1; min-width: 240px;" data-i18n-ph="phHistSearch">
       <select id="historySort">
-        <option value="desc">최신순</option>
-        <option value="asc">오래된순</option>
-        <option value="count">장면 많은 순</option>
+        <option value="desc" data-i18n="sortDesc">최신순</option>
+        <option value="asc" data-i18n="sortAsc">오래된순</option>
+        <option value="count" data-i18n="sortCount">장면 많은 순</option>
       </select>
-      <select id="historyMonth"><option value="all">전체 기간</option></select>
+      <select id="historyMonth"><option value="all" data-i18n="allPeriod">전체 기간</option></select>
       <select id="historyTeamDay" title="그 날의 팀 성향(블루/핑크/혼합)으로 필터">
-        <option value="all">전체</option>
+        <option value="all" data-i18n="filterAll">전체</option>
         <option value="blue">BLUE DAY</option>
         <option value="pink">PINK DAY</option>
-        <option value="mixed">혼합 · MIXED</option>
+        <option value="mixed" data-i18n="tdMixed">혼합 · MIXED</option>
       </select>
-      <button class="mini-btn" id="addNewPerf" style="padding: 8px 16px;">+ 새 공연 회차</button>
+      <button class="mini-btn" id="addNewPerf" style="padding: 8px 16px;" data-i18n="addNewPerf">+ 새 공연 회차</button>
     </div>
 
     <div id="newPerfForm" style="display: none; background: var(--paper-raised); border: 1px solid var(--gold-dim); padding: 20px; margin-bottom: 20px;">
-      <h4 style="font-family: var(--serif-display); font-size: 18px; font-style: italic; margin-bottom: 12px;">새 공연 회차 추가</h4>
+      <h4 style="font-family: var(--serif-display); font-size: 18px; font-style: italic; margin-bottom: 12px;" data-i18n="npTitle">새 공연 회차 추가</h4>
       <div class="np-grid">
         <div class="field" style="margin: 0;">
-          <label>날짜</label>
+          <label data-i18n="npDate">날짜</label>
           <input type="date" id="newPerfDate">
         </div>
         <div class="field" style="margin: 0;">
-          <label>회차</label>
+          <label data-i18n="npRound">회차</label>
           <select id="newPerfMatinee">
-            <option value="">— 선택 —</option>
+            <option value="" data-i18n="npSelect">— 선택 —</option>
             <option value="마티네">마티네</option>
             <option value="이브닝">이브닝</option>
           </select>
         </div>
         <div class="field" style="margin: 0;">
-          <label>관극 여부</label>
+          <label data-i18n="npWatched">관극 여부</label>
           <select id="newPerfWatched">
-            <option value="false">미관극 (전체 공연 시드)</option>
-            <option value="true">내가 본 공연</option>
+            <option value="false" data-i18n="npUnwatched">미관극 (전체 공연 시드)</option>
+            <option value="true" data-i18n="npWatchedYes">내가 본 공연</option>
           </select>
         </div>
       </div>
       <div class="field" style="margin-bottom: 16px;">
-        <label>메모 (선택)</label>
-        <input type="text" id="newPerfNotes" placeholder="할로윈파티, 100회 공연 기념...">
+        <label data-i18n="npNoteLabel">메모 (선택)</label>
+        <input type="text" id="newPerfNotes" placeholder="할로윈파티, 100회 공연 기념..." data-i18n-ph="phNpNotes">
       </div>
       <div>
-        <label style="display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 8px;">캐스팅 (선택, 나중에 편집 가능)</label>
+        <label style="display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 8px;" data-i18n="npCastLabel">캐스팅 (선택, 나중에 편집 가능)</label>
         <div class="team-bulk-bar" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
           <span style="font-family:var(--mono); font-size:9px; letter-spacing:0.15em; color:var(--ink-faint); text-transform:uppercase;">팀 일괄 채우기</span>
-          <button type="button" id="newPerfTeamPink" class="team-bulk-btn team-bulk-pink">Pink팀 적용</button>
-          <button type="button" id="newPerfTeamBlue" class="team-bulk-btn team-bulk-blue">Blue팀 적용</button>
-          <button type="button" id="newPerfTeamClear" class="team-bulk-btn">전체 비우기</button>
+          <button type="button" id="newPerfTeamPink" class="team-bulk-btn team-bulk-pink" data-i18n="teamPink">Pink팀 적용</button>
+          <button type="button" id="newPerfTeamBlue" class="team-bulk-btn team-bulk-blue" data-i18n="teamBlue">Blue팀 적용</button>
+          <button type="button" id="newPerfTeamClear" class="team-bulk-btn" data-i18n="teamClear">전체 비우기</button>
         </div>
         <div class="casting-grid" id="newPerfCasting"></div>
       </div>
       <div style="display: flex; gap: 10px; margin-top: 16px;">
-        <button class="btn-save" id="confirmNewPerf">회차 추가</button>
-        <button class="btn-clear-all" id="cancelNewPerf">취소</button>
+        <button class="btn-save" id="confirmNewPerf" data-i18n="npConfirm">회차 추가</button>
+        <button class="btn-clear-all" id="cancelNewPerf" data-i18n="cancel">취소</button>
       </div>
     </div>
 
-    <div class="cal-wrap" style="margin-bottom: 8px;">
-      <button class="mini-btn" id="calToggle" style="padding: 6px 14px;">📅 캘린더 보기</button>
+    <div class="cal-wrap" style="margin-bottom: 8px; display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="mini-btn" id="calToggle" style="padding: 6px 14px;" data-i18n="calView">📅 캘린더 보기</button>
+      <button class="mini-btn" id="dlPerfExcel" style="padding: 6px 14px;" title="전체 회차의 캐스팅 정보를 엑셀 파일로 내려받습니다" data-i18n="dlPerfExcel">📥 회차정보 엑셀 · Download</button>
     </div>
     <div id="visitCalendar" class="visit-cal" style="display:none;"></div>
     <div id="historyList"></div>
@@ -1216,7 +1236,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   <div class="page" id="page-manderley">
     <h2 class="section-title">The Manderley Experience</h2>
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
-    <div class="casting-intro" style="margin-bottom: 20px;">
+    <div class="casting-intro" style="margin-bottom: 20px;" data-i18n-html="introManderley">
       The Manderley Experience는 별도 공연이 아니라, 본 공연의 <strong>3rd 루프에 맨덜리바에서 진행되는 스핀오프 입장 형태</strong>입니다 (2026년 6월 4일 시작).
       이 화면은 <strong>The Manderley Experience로 관람한 회차만 모아 보는 필터 뷰</strong>입니다. 가능한 인카운터은 <strong>맨덜리바 술 시중</strong>과 <strong>맨덜리바 3:1</strong>이며, 두 장면은 일반 관객도 만날 수 있습니다.
     </div>
@@ -1363,7 +1383,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     </div>
 
     <div id="casting-view-mode">
-      <div class="casting-intro">각 회차마다 누가 어떤 캐릭터를 했는지 기록하면 여기에 자동으로 변천사가 쌓입니다. "캐스팅 풀 편집"에서 새 배우를 추가할 수 있습니다.</div>
+      <div class="casting-intro" data-i18n-html="introHistoryTab">각 회차마다 누가 어떤 캐릭터를 했는지 기록하면 여기에 자동으로 변천사가 쌓입니다. "캐스팅 풀 편집"에서 새 배우를 추가할 수 있습니다.</div>
       <div class="history-controls">
         <input type="text" id="castingSearch" placeholder="배역 또는 배우 검색…" style="flex: 1; min-width: 240px;">
         <label class="alias-toggle" title="배역 별칭 표시/검색"><input type="checkbox" id="aliasShowCasting"> 별칭</label>
@@ -1387,7 +1407,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     </div>
 
     <div id="casting-bulk-mode" style="display: none;">
-      <div class="casting-intro">과거 회차를 선택하고 그 날의 캐스팅을 한꺼번에 입력하세요. 이미 입력된 회차를 선택하면 기존 정보가 불러와집니다.</div>
+      <div class="casting-intro" data-i18n-html="introBulk">과거 회차를 선택하고 그 날의 캐스팅을 한꺼번에 입력하세요. 이미 입력된 회차를 선택하면 기존 정보가 불러와집니다.</div>
       <div class="bulk-editor">
         <div class="bulk-header">
           <select id="bulkVisitSelect"><option value="">— 회차 선택 —</option></select>
@@ -1407,7 +1427,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     </div>
 
     <div id="casting-pool-mode" style="display: none;">
-      <div class="casting-intro">캐스팅 풀에 새 배우를 추가하거나 Regular/Swing 상태·부속 이름을 수정할 수 있습니다. 풀에서 빼도 이미 기록된 캐스팅은 보존됩니다.</div>
+      <div class="casting-intro" data-i18n-html="introPool">캐스팅 풀에 새 배우를 추가하거나 Regular/Swing 상태·부속 이름을 수정할 수 있습니다. 풀에서 빼도 이미 기록된 캐스팅은 보존됩니다.</div>
       <div class="pool-editor-list" id="poolEditorList"></div>
     </div>
   </div>
@@ -1415,7 +1435,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   <div class="page" id="page-teams">
     <h2 class="section-title">Teams</h2>
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
-    <div class="casting-intro">시즌과 기준일을 고르면 그 날짜 시점의 Pink·Blue 팀 편성과 스윙 풀을 봅니다. 배우를 클릭하면 등급·팀 이력을 편집합니다.</div>
+    <div class="casting-intro" data-i18n-html="introTeams">시즌과 기준일을 고르면 그 날짜 시점의 Pink·Blue 팀 편성과 스윙 풀을 봅니다. 배우를 클릭하면 등급·팀 이력을 편집합니다.</div>
 
     <div class="history-controls" style="gap:8px; flex-wrap:wrap; align-items:center;">
       <label style="font-family:var(--mono); font-size:10px; letter-spacing:0.12em; color:var(--ink-faint); text-transform:uppercase;">시즌</label>
@@ -1455,7 +1475,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   <div class="page" id="page-review">
     <h2 class="section-title">Season Review</h2>
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
-    <div class="casting-intro">시즌을 고르면, 그 시즌 동안 <b>한 번이라도</b> 각 배역의 팀별 Regular였던 배우 전체를 봅니다. 시즌 중 팀을 옮긴 배우는 양쪽 팀에 모두 표시됩니다. 배우를 클릭하면 등급·팀 이력을 편집합니다.</div>
+    <div class="casting-intro" data-i18n-html="introReview">시즌을 고르면, 그 시즌 동안 <b>한 번이라도</b> 각 배역의 팀별 Regular였던 배우 전체를 봅니다. 시즌 중 팀을 옮긴 배우는 양쪽 팀에 모두 표시됩니다. 배우를 클릭하면 등급·팀 이력을 편집합니다.</div>
 
     <div class="history-controls" style="gap:8px; flex-wrap:wrap; align-items:center;">
       <label style="font-family:var(--mono); font-size:10px; letter-spacing:0.12em; color:var(--ink-faint); text-transform:uppercase;">시즌</label>
@@ -1474,7 +1494,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <h2 class="section-title">Scene Pools</h2>
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
 
-    <div class="casting-intro">
+    <div class="casting-intro" data-i18n-html="introScenes">
       1:1, 인터랙션, 워크아웃 장면을 추가하거나 편집할 수 있습니다. 새 장면은 기록 페이지의 카드 목록에도 자동으로 나타납니다.
       삭제하더라도 이미 그 장면에 기록된 회차 데이터는 보존됩니다 (단, 해당 카드는 더 이상 표시되지 않음).
     </div>
@@ -1538,12 +1558,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   <div class="page" id="page-performers">
     <h2 class="section-title">Performers</h2>
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
-    <div class="casting-intro">
+    <div class="casting-intro" data-i18n-html="introPerformers">
       각 배우의 체크인·체크아웃 날짜와 상태를 기록합니다. 한 배우가 여러 배역을 맡아도 정보는 통일 관리됩니다.
       호텔에 머무는 배우는 <strong>현 거주자 · Residents</strong>, 체크아웃해 떠난 배우는 <strong>Missing Residents · 떠난 거주자</strong>로 표시됩니다.
     </div>
     <div class="history-controls">
-      <input type="text" id="performerSearch" placeholder="배우명 검색…" style="flex: 1; min-width: 240px;">
+      <input type="text" id="performerSearch" placeholder="배우명 검색…" style="flex: 1; min-width: 240px;" data-i18n-ph="phPerfSearch">
       <select id="performerStatusFilter">
         <option value="all">전체 · All</option>
         <option value="active">현 거주자 · Residents</option>
@@ -1553,6 +1573,18 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       </select>
     </div>
     <div id="performersList" class="pool-editor-list"></div>
+  </div>
+
+  <div class="page" id="page-photos">
+    <h2 class="section-title">Photo Gallery</h2>
+    <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
+    <div class="casting-intro" data-i18n-html="introPhotos">
+      현 거주자 · <strong>Residents</strong>와 체크아웃해 떠난 · <strong>Missing Residents</strong>의 프로필 사진을 상태별로 모아 봅니다. 사진을 누르면 배우 상세가 열립니다.
+    </div>
+    <div class="history-controls">
+      <input type="text" id="photosSearch" placeholder="배우명 검색…" style="flex:1; min-width:240px;" data-i18n-ph="phPerfSearch">
+    </div>
+    <div id="photosGallery"></div>
   </div>
 
   <div class="page" id="page-favorites">
@@ -1578,7 +1610,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   <div class="page" id="page-myfaves">
     <h2 class="section-title">My Favorites</h2>
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
-    <div class="casting-intro">
+    <div class="casting-intro" data-i18n-html="introFaves">
       배역마다 나의 최애를 지정합니다. 한 배역에 여러 명(순위 ★)을 고를 수 있고, 다른 배역에 같은 배우를 또 골라도 됩니다. 체크아웃한 배우도 후보에 포함됩니다.
     </div>
     <div class="history-controls">
@@ -1591,7 +1623,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   <div class="page" id="page-board">
     <h2 class="section-title">Casting Board</h2>
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
-    <div class="casting-intro">회차를 고르면 그 날의 캐스팅이 배역별 초상 사진으로 펼쳐집니다. 사진을 누르면 배우, 배역명을 누르면 배역 상세가 열립니다.</div>
+    <div class="casting-intro" data-i18n-html="introBoard">회차를 고르면 그 날의 캐스팅이 배역별 초상 사진으로 펼쳐집니다. 사진을 누르면 배우, 배역명을 누르면 배역 상세가 열립니다.</div>
     <div class="board-controls">
       <div id="boardCalendar" class="board-calendar"></div>
       <div class="board-meta" id="boardMeta"></div>
@@ -1759,6 +1791,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p>최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 15</div><div class="update-text"><strong>사진첩 · Gallery</strong> 탭을 새로 더했습니다. 거주자 · Residents와 떠난 거주자 · Missing Residents의 프로필 사진을 상태별로 모아 봅니다. 배우 이름에 한국어·영문 병기를 추가하고(갤러리·퍼포머 탭), 퍼포머 탭에서는 ‘+N’ 배역을 눌러 전체 배역을 펼쳐볼 수 있습니다.</div></div>
+      <div class="update-row"><div class="update-date">2026 · 12 · 15</div><div class="update-text"><strong>회차 정보 엑셀 내려받기</strong>를 더했습니다. 회차 탭에서 전체 회차의 배역별 캐스팅을 엑셀 파일로 받아볼 수 있습니다.</div></div>
+      <div class="update-row"><div class="update-date">2026 · 12 · 15</div><div class="update-text"><strong>영어 전환(EN)</strong>을 크게 확장했습니다. 주요 메뉴·버튼·입력 폼에 더해 각 탭 설명문, 로그인 화면, 상단 상태 표시(자동 저장 · 로그인 · 계정 만들기)까지 영어로 전환됩니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 14</div><div class="update-text"><strong>소개(About)</strong> 영역 신설: 개요 · 업데이트 · 자주 묻는 질문. <strong>100회 공연 기념 배지</strong>, 배우 사진 저작권 표기, 한국어·영어 전환을 더했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 14</div><div class="update-text">휴대폰 홈 화면 앱(PWA)에서 클라우드 기록이 동기화되지 않던 문제를 바로잡았습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 10</div><div class="update-text">로그인 없이도 기록이 클라우드에 저장되는 <strong>익명 저장</strong>을 공개했습니다. 막공(442회 · 12/31)까지 세어 주는 <strong>폐막 카운트다운</strong> 배너와 공지를 더했습니다.</div></div>
@@ -2453,7 +2488,7 @@ function updateSaveIndicator() {
   const hh = String(t.getHours()).padStart(2, '0');
   const mm = String(t.getMinutes()).padStart(2, '0');
   const ss = String(t.getSeconds()).padStart(2, '0');
-  ind.textContent = `저장됨 ${hh}:${mm}:${ss}`;
+  ind.textContent = `${L('saveSaved')} ${hh}:${mm}:${ss}`;
   ind.style.opacity = '1';
   clearTimeout(window._saveIndTimer);
   window._saveIndTimer = setTimeout(() => { ind.style.opacity = '0.5'; }, 2000);
@@ -3375,6 +3410,116 @@ const I18N = {
   hideDay:     { ko: '하루간 보지 않기',      en: 'Hide for a day' },
   hideWeek:    { ko: '일주일간 보지 않기',    en: 'Hide for a week' },
   hideForever: { ko: '다시 보지 않기',        en: "Don't show again" },
+  // ── 1단계 핵심 UI 뼈대(정적 컨트롤) ──────────────────────────────
+  cancel:         { ko: '취소',                      en: 'Cancel' },
+  // Record 탭
+  recSave:        { ko: '기록 보존하기 · Seal Entry', en: 'Seal Entry' },
+  recClear:       { ko: '초기화 · Clear',            en: 'Clear' },
+  recOptNew:      { ko: '+ 신규 회차로 기록',         en: '+ Log as new visit' },
+  recCalPick:     { ko: '📅 캘린더로 고르기',         en: '📅 Pick by calendar' },
+  recMatEve:      { ko: '매티네 / 이브닝',            en: 'Matinee / Evening' },
+  recGuestNote:   { ko: '열람 전용 모드입니다. 기록·수정하려면 우측 상단에서 로그인하세요.', en: 'Read-only mode. Log in (top right) to record or edit.' },
+  recAlias:       { ko: '별칭',                      en: 'Alias' },
+  filterAll:      { ko: '전체',                      en: 'All' },
+  filterInter:    { ko: '인터랙션',                  en: 'Interaction' },
+  filterWalkout:  { ko: '워크아웃',                  en: 'Walkout' },
+  teamFill:       { ko: '팀 일괄 채우기',            en: 'Fill by team' },
+  teamPink:       { ko: 'Pink팀 적용',               en: 'Apply Pink' },
+  teamBlue:       { ko: 'Blue팀 적용',               en: 'Apply Blue' },
+  teamClear:      { ko: '전체 비우기',               en: 'Clear all' },
+  phNotes:        { ko: '3루프, 5층 시작...',         en: 'Loop 3, start on 5F...' },
+  phSceneSearch:  { ko: '배역명 또는 배우명 검색…',   en: 'Search role or performer…' },
+  // Visits(History) 탭
+  scopeMine:      { ko: '내 관극',                   en: 'My Visits' },
+  scopeAll:       { ko: '전체 공연',                 en: 'All Shows' },
+  sortDesc:       { ko: '최신순',                    en: 'Newest' },
+  sortAsc:        { ko: '오래된순',                  en: 'Oldest' },
+  sortCount:      { ko: '장면 많은 순',              en: 'Most scenes' },
+  allPeriod:      { ko: '전체 기간',                 en: 'All time' },
+  tdMixed:        { ko: '혼합 · MIXED',              en: 'Mixed' },
+  addNewPerf:     { ko: '+ 새 공연 회차',            en: '+ New performance' },
+  calView:        { ko: '📅 캘린더 보기',            en: '📅 Calendar' },
+  dlPerfExcel:    { ko: '📥 회차정보 엑셀 · Download', en: '📥 Download performances (Excel)' },
+  phHistSearch:   { ko: '배우·배역·메모 검색 — 또는 ‘Fate Witch = Haley Sung’ 페어 검색', en: 'Search performer · role · note — or ‘Fate Witch = Haley Sung’ pair' },
+  // 새 회차 폼
+  npTitle:        { ko: '새 공연 회차 추가',          en: 'Add a new performance' },
+  npDate:         { ko: '날짜',                      en: 'Date' },
+  npRound:        { ko: '회차',                      en: 'Round' },
+  npWatched:      { ko: '관극 여부',                 en: 'Watched?' },
+  npSelect:       { ko: '— 선택 —',                  en: '— Select —' },
+  npUnwatched:    { ko: '미관극 (전체 공연 시드)',    en: 'Not watched (schedule seed)' },
+  npWatchedYes:   { ko: '내가 본 공연',              en: 'I watched this' },
+  npNoteLabel:    { ko: '메모 (선택)',               en: 'Note (optional)' },
+  npCastLabel:    { ko: '캐스팅 (선택, 나중에 편집 가능)', en: 'Casting (optional, editable later)' },
+  npConfirm:      { ko: '회차 추가',                 en: 'Add performance' },
+  phNpNotes:      { ko: '할로윈파티, 100회 공연 기념...', en: 'Halloween party, 100th-show...' },
+  // 공용 검색 placeholder
+  phPerfSearch:   { ko: '배우명 검색…',              en: 'Search performer…' },
+  // ── 탭 설명문(리치 텍스트, data-i18n-html) ──────────────────────
+  introManderley: {
+    ko: 'The Manderley Experience는 별도 공연이 아니라, 본 공연의 <strong>3rd 루프에 맨덜리바에서 진행되는 스핀오프 입장 형태</strong>입니다 (2026년 6월 4일 시작). 이 화면은 <strong>The Manderley Experience로 관람한 회차만 모아 보는 필터 뷰</strong>입니다. 가능한 인카운터은 <strong>맨덜리바 술 시중</strong>과 <strong>맨덜리바 3:1</strong>이며, 두 장면은 일반 관객도 만날 수 있습니다.',
+    en: 'The Manderley Experience is not a separate show but a <strong>spin-off entry held at the Manderley Bar during the 3rd loop</strong> (began June 4, 2026). This screen is a <strong>filtered view of only the visits you watched via The Manderley Experience</strong>. The possible encounters are <strong>Manderley Bar drink service</strong> and <strong>Manderley Bar 3:1</strong>, both of which regular audiences can also meet.'
+  },
+  introHistoryTab: {
+    ko: '각 회차마다 누가 어떤 캐릭터를 했는지 기록하면 여기에 자동으로 변천사가 쌓입니다. "캐스팅 풀 편집"에서 새 배우를 추가할 수 있습니다.',
+    en: 'Record who played which character each performance and the history builds up here automatically. Add new performers under "Edit Casting Pool".'
+  },
+  introBulk: {
+    ko: '과거 회차를 선택하고 그 날의 캐스팅을 한꺼번에 입력하세요. 이미 입력된 회차를 선택하면 기존 정보가 불러와집니다.',
+    en: 'Pick a past performance and enter that day\'s casting all at once. Selecting an already-filled performance loads its existing data.'
+  },
+  introPool: {
+    ko: '캐스팅 풀에 새 배우를 추가하거나 Regular/Swing 상태·부속 이름을 수정할 수 있습니다. 풀에서 빼도 이미 기록된 캐스팅은 보존됩니다.',
+    en: 'Add new performers to the casting pool, or edit Regular/Swing status and sub-names. Removing someone from the pool keeps casting already recorded.'
+  },
+  introTeams: {
+    ko: '시즌과 기준일을 고르면 그 날짜 시점의 Pink·Blue 팀 편성과 스윙 풀을 봅니다. 배우를 클릭하면 등급·팀 이력을 편집합니다.',
+    en: 'Pick a season and a reference date to see the Pink/Blue team line-up and swing pool as of that date. Click a performer to edit their grade and team history.'
+  },
+  introReview: {
+    ko: '시즌을 고르면, 그 시즌 동안 <b>한 번이라도</b> 각 배역의 팀별 Regular였던 배우 전체를 봅니다. 시즌 중 팀을 옮긴 배우는 양쪽 팀에 모두 표시됩니다. 배우를 클릭하면 등급·팀 이력을 편집합니다.',
+    en: 'Pick a season to see every performer who was a team Regular for each role <b>at any point</b> that season. Performers who switched teams mid-season appear on both. Click a performer to edit their grade and team history.'
+  },
+  introScenes: {
+    ko: '1:1, 인터랙션, 워크아웃 장면을 추가하거나 편집할 수 있습니다. 새 장면은 기록 페이지의 카드 목록에도 자동으로 나타납니다. 삭제하더라도 이미 그 장면에 기록된 회차 데이터는 보존됩니다 (단, 해당 카드는 더 이상 표시되지 않음).',
+    en: 'Add or edit 1:1, interaction, and walkout scenes. New scenes also appear automatically in the card list on the Record page. Even if you delete one, visit data already recorded for that scene is preserved (the card simply stops showing).'
+  },
+  introPerformers: {
+    ko: '각 배우의 체크인·체크아웃 날짜와 상태를 기록합니다. 한 배우가 여러 배역을 맡아도 정보는 통일 관리됩니다. 호텔에 머무는 배우는 <strong>현 거주자 · Residents</strong>, 체크아웃해 떠난 배우는 <strong>Missing Residents · 떠난 거주자</strong>로 표시됩니다.',
+    en: 'Record each performer\'s check-in / check-out dates and status. Even when one performer takes several roles, their info is managed as one. Performers staying at the hotel show as <strong>Residents</strong>; those who checked out and left show as <strong>Missing Residents</strong>.'
+  },
+  introPhotos: {
+    ko: '현 거주자 · <strong>Residents</strong>와 체크아웃해 떠난 · <strong>Missing Residents</strong>의 프로필 사진을 상태별로 모아 봅니다. 사진을 누르면 배우 상세가 열립니다.',
+    en: 'Browse profile photos of <strong>Residents</strong> and <strong>Missing Residents</strong> grouped by status. Tap a photo to open the performer\'s details.'
+  },
+  introFaves: {
+    ko: '배역마다 나의 최애를 지정합니다. 한 배역에 여러 명(순위 ★)을 고를 수 있고, 다른 배역에 같은 배우를 또 골라도 됩니다. 체크아웃한 배우도 후보에 포함됩니다.',
+    en: 'Pick your favorites for each role. You can choose several per role (ranked ★), and the same performer can be picked for other roles too. Checked-out performers are included as candidates.'
+  },
+  introBoard: {
+    ko: '회차를 고르면 그 날의 캐스팅이 배역별 초상 사진으로 펼쳐집니다. 사진을 누르면 배우, 배역명을 누르면 배역 상세가 열립니다.',
+    en: 'Pick a performance to see that day\'s casting laid out as portrait photos by role. Tap a photo for the performer, or a role name for role details.'
+  },
+  // ── 로그인(auth) UI ─────────────────────────────────────────────
+  authEmail:      { ko: '이메일 · Email',        en: 'Email' },
+  authPassword:   { ko: '비밀번호 · Password',   en: 'Password' },
+  authCancel:     { ko: '닫기 · 취소',           en: 'Close' },
+  authSignIn:     { ko: '로그인 · Sign In',      en: 'Sign In' },
+  authSignUp:     { ko: '회원가입 · Sign Up',    en: 'Sign Up' },
+  authToSignUp:   { ko: '회원가입으로 전환',      en: 'Switch to Sign Up' },
+  authToSignIn:   { ko: '로그인으로 전환',        en: 'Switch to Sign In' },
+  authInfoSignIn: { ko: '신규 사용자라면 회원가입 후 로그인하세요.', en: 'New here? Sign up first, then sign in.' },
+  authInfoSignUp: { ko: '가입 후 자동으로 로그인됩니다. 본인의 관극 기록은 클라우드에 안전하게 저장됩니다.', en: 'You\'ll be signed in automatically after signing up. Your visit records are stored securely in the cloud.' },
+  // ── 상단 헤더 칩 / 저장 표시(동적 생성) ────────────────────────
+  chipAutoSaved:    { ko: '자동 저장됨',       en: 'Auto-saved' },
+  chipSignIn:       { ko: '로그인',            en: 'Sign In' },
+  chipSignInTitle:  { ko: '다른 기기에서 쓰던 계정으로 로그인하면 그 기록이 이 기기에도 나타납니다', en: 'Sign in with an account you already use on another device to bring its records here' },
+  chipCreateAccount:{ ko: '계정 만들기',       en: 'Create account' },
+  chipLogout:       { ko: '로그아웃',          en: 'Sign Out' },
+  chipReadonly:     { ko: '열람 전용',         en: 'Read-only' },
+  chipSignInRecord: { ko: '로그인 · 기록하기', en: 'Sign in to record' },
+  saveSaved:        { ko: '저장됨',            en: 'Saved' },
+  saveCloudSaved:   { ko: '클라우드 저장됨',   en: 'Cloud-saved' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
@@ -3392,6 +3537,15 @@ function applyLang() {
   });
   // 정적 DOM의 data-i18n 요소.
   $$('[data-i18n]').forEach(el => { const e = I18N[el.dataset.i18n]; if (e) el.textContent = (uiLang === 'en' ? e.en : e.ko); });
+  // 속성 번역: placeholder / title (data-i18n-ph, data-i18n-title). — 1단계 추가
+  $$('[data-i18n-ph]').forEach(el => { const e = I18N[el.dataset.i18nPh]; if (e) el.setAttribute('placeholder', uiLang === 'en' ? e.en : e.ko); });
+  $$('[data-i18n-title]').forEach(el => { const e = I18N[el.dataset.i18nTitle]; if (e) el.setAttribute('title', uiLang === 'en' ? e.en : e.ko); });
+  // 리치 텍스트(설명문·HTML 포함) 번역: data-i18n-html → innerHTML 교체. — 설명문 영문화
+  $$('[data-i18n-html]').forEach(el => { const e = I18N[el.dataset.i18nHtml]; if (e) el.innerHTML = (uiLang === 'en' ? e.en : e.ko); });
+  // 로그인 오버레이가 열려 있으면 모드 의존 문구를 현재 언어로 갱신(초기 부팅 TDZ 대비 try/catch).
+  try { const ov = document.getElementById('authOverlay'); if (ov && ov.style.display === 'flex' && typeof setAuthMode === 'function') setAuthMode(authMode); } catch (e) {}
+  // 상단 유저/게스트 칩(자동저장·로그인·계정만들기 등)은 동적 생성이라 언어 토글 시 다시 그려 재번역.
+  try { const _c = document.getElementById('userChip'); if (_c && _c.childElementCount > 0) { (currentUser ? updateUserChip : updateGuestChip)(); } } catch (e) {}
   // 토글 활성 표시.
   $$('#langToggle .lang-seg').forEach(b => b.classList.toggle('active', b.dataset.lang === uiLang));
 }
@@ -8142,6 +8296,63 @@ function performerAvatarInner(actor) {
   if (p) return `<img src="${p}" alt="${escapeHtml(actor)}" loading="lazy">`;
   return `<div class="avatar-fill">${escapeHtml(initialsOf(actor))}</div>`;
 }
+// 배우 한/영 이름 병기 맵 (출처: 이름.xlsx, 48명). 주 이름→병기할 보조 이름. 갤러리·퍼포머 탭 표시용.
+const ACTOR_NAME_ALT = {
+  "김도현": "KIM DO HYUN",
+  "김수정": "KIM SOO JUNG",
+  "김영은": "KIM YOUNG EUN",
+  "김예슬": "KIM YE SEUL",
+  "김태양": "KIM TAE YANG",
+  "박상하": "PARK SANG HA",
+  "손대민": "SOHN DEA MINN",
+  "신상미": "SHIN SANG MI",
+  "이선재": "LEE SUN JAE",
+  "이소진": "LEE SO JIN",
+  "이형진": "LEE HYUNG JIN",
+  "장준혁": "JANG JUNE HYUK",
+  "정정록": "JEONG JUNG ROK",
+  "정필균": "JEONG PIL GYUN",
+  "총명주": "TSUNG MING JOU",
+  "표혜인": "PYO HYE IN",
+  "하태이": "HA TEI",
+  "한세인": "HAN SE IN",
+  "허준환": "HEO JUN HWAN",
+  "Allie Graham": "앨리 그레이엄",
+  "Ally Clarke": "앨리 클라크",
+  "Andrea Carrucciu": "안드레아 카루치우",
+  "Asia Rizzi": "아지아 리치",
+  "Audrey Rachelle": "오드리 라셀",
+  "Carl Harrison": "칼 해리슨",
+  "Chris-Pascal Englund Braun": "크리스 파스칼 잉글룬드 브라운",
+  "David Rafael Botana": "데이비드 라파엘 보타나",
+  "Eleni Loving": "엘레니 러빙",
+  "Fern Grimbley": "펀 그림블리",
+  "Gabrielle Nankivell": "가브리엘 난키벨",
+  "Haley Sung": "헤일리 성",
+  "Hannah Klinkman": "한나 클링크만",
+  "Jackson Fisch": "잭슨 피쉬",
+  "Jessica Hern": "제시카 헌",
+  "Joey Barton": "조이 바튼",
+  "Jordan Ajadi": "조던 아자디",
+  "Jude Monk McGowan": "주드 몽크 맥고완",
+  "Matt Sandiford": "매트 샌디포드",
+  "Maya Tatanka Millet": "마야 타탄카 밀렛",
+  "Nicholas Bruder": "니콜라스 브루더",
+  "Nova Valkenhoff": "노바 발켄호프",
+  "Omar Gordon": "오마 고든",
+  "Sam Booth": "샘 부스",
+  "Sean Langford": "션 랭포드",
+  "Sharol Mackenzie": "샤롤 매켄지",
+  "Shaun Johnston": "숀 존스턴",
+  "Steven James Apicello": "스티븐 제임스 아피첼로",
+  "Viola Iida": "비올라 이다",
+};
+// 배우명 한/영 병기 표시 (ACTOR_NAME_ALT에 있을 때만 보조 이름을 작게 덧붙임). 데이터는 주 이름 그대로 유지.
+function actorAltName(a) { return (ACTOR_NAME_ALT && ACTOR_NAME_ALT[String(a == null ? '' : a).trim()]) || ''; }
+function actorNameHtml(a) {
+  const alt = actorAltName(a);
+  return escapeHtml(a) + (alt ? ` <span class="actor-alt">${escapeHtml(alt)}</span>` : '');
+}
 // 배역을 맡은 배우 후보 (풀 + 캐스팅 이력 — 체크아웃/퇴단 배우 포함)
 // 실존하지 않는/제외 대상 배우 — 최애 후보에서 제외 (유저 요청 2026-11-04)
 const FAVES_EXCLUDE = new Set(['Brendan Hanson', 'Carl Harrison', 'Qian Tingting', 'Sophia van Gent', 'Zhao Yanpeng']);
@@ -8670,7 +8881,7 @@ function renderPerformers() {
     return `
       <div class="pool-card" data-perf-actor="${escapeHtml(a)}">
         <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
-          <div class="pool-char-name">${dotHtml}${escapeHtml(a)}${manualBadge}${showBadge ? `<span style="margin-left:6px;">${showBadge}</span>` : ''}</div>
+          <div class="pool-char-name">${dotHtml}${actorNameHtml(a)}${manualBadge}${showBadge ? `<span style="margin-left:6px;">${showBadge}</span>` : ''}</div>
           <div style="display:flex; align-items:center; gap:8px; flex:none;">
             <span style="font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em;">${statusLabel}</span>
             ${currentUserIsAdmin && manualOnly ? `<button type="button" data-remove-manual="${escapeHtml(a)}" title="명단에서 제거 (풀·기록에 없는 수동 등록 배우)" style="background:transparent; border:1px solid var(--rule); color:var(--ink-faint); font-family:var(--mono); font-size:9px; letter-spacing:0.1em; padding:2px 7px; cursor:pointer; white-space:nowrap;">제거</button>` : ''}
@@ -8679,7 +8890,7 @@ function renderPerformers() {
             ${currentUserIsAdmin ? `<button type="button" data-hide-perf="${escapeHtml(a)}" title="목록에서 숨김 (기록·통계는 보존)" style="background:transparent; border:1px solid var(--rule); color:var(--ink-faint); font-family:var(--mono); font-size:9px; letter-spacing:0.1em; padding:2px 7px; cursor:pointer; white-space:nowrap;">숨김</button>` : ''}
           </div>
         </div>
-        <div class="pool-char-meta">${roles.length > 0 ? '배역: ' + roles.slice(0, 4).map(r => escapeHtml(r)).join(', ') + (roles.length > 4 ? ` +${roles.length - 4}` : '') : (manualOnly ? '수동 등록 (풀·기록 없음)' : '풀에 없음')}</div>
+        <div class="pool-char-meta">${roles.length > 0 ? '배역: ' + roles.slice(0, 4).map(r => escapeHtml(r)).join(', ') + (roles.length > 4 ? ` <button type="button" class="roles-more" data-roles-all="${escapeHtml(roles.join(', '))}" title="전체 배역 보기">+${roles.length - 4}</button>` : '') : (manualOnly ? '수동 등록 (풀·기록 없음)' : '풀에 없음')}</div>
         ${currentUserIsAdmin ? `
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px;">
           <div class="field" style="margin: 0;"><label style="font-size: 9px;">체크인 · IN</label>
@@ -8711,6 +8922,12 @@ function renderPerformers() {
   }).join('');
   wrap.innerHTML = hiddenBanner + wrap.innerHTML;
   wireHiddenControls();
+
+  // +N 클릭 시 해당 배우의 전체 배역 펼치기
+  $$('.roles-more').forEach(btn => btn.addEventListener('click', () => {
+    const meta = btn.closest('.pool-char-meta');
+    if (meta) meta.textContent = '배역: ' + btn.dataset.rolesAll;
+  }));
 
   $$('[data-perf-field]').forEach(el => {
     const evt = el.tagName === 'SELECT' ? 'change' : (el.type === 'date' ? 'change' : 'input');
@@ -8749,8 +8966,49 @@ function renderPerformers() {
 }
 
 $('#performerSearch') && $('#performerSearch').addEventListener('input', debounce(renderPerformers, 180));
+$('#photosSearch') && $('#photosSearch').addEventListener('input', debounce(renderPhotosGallery, 180));
 $('#myFavesSearch') && $('#myFavesSearch').addEventListener('input', debounce(renderMyFaves, 180));
 $('#performerStatusFilter') && $('#performerStatusFilter').addEventListener('change', renderPerformers);
+
+// ============ 사진첩 · Photo Gallery (상태별 프로필 사진 — 표시 전용, 저장 데이터 무변경) ============
+function renderPhotosGallery() {
+  const wrap = $('#photosGallery');
+  if (!wrap) return;
+  const term = (($('#photosSearch') && $('#photosSearch').value) || '').toLowerCase().trim();
+  let actors = getAllActors();
+  if (term) actors = actors.filter(a => a.toLowerCase().includes(term));
+
+  const buckets = { active: [], inactive: [], 'active-director': [], unset: [] };
+  actors.forEach(a => { (buckets[performerStatusComputed(a)] || buckets.unset).push(a); });
+
+  const cardHtml = a => `
+    <div class="pg-card" data-actor="${escapeHtml(a)}" title="${escapeHtml(a)}" style="cursor:pointer;">
+      <span class="board-portrait" style="border-radius:3px;">${performerAvatarInner(a)}</span>
+      <div class="pg-name">${actorNameHtml(a)}</div>
+    </div>`;
+
+  const section = (label, sub, color, list, collapsed) => {
+    if (!list.length) return '';
+    const head = `<div class="pg-head"><span class="pg-dot" style="background:${color};"></span>` +
+      `<span class="pg-title">${label}</span><span class="pg-count">${list.length}</span><span class="pg-sub">${sub}</span></div>`;
+    const grid = `<div class="pg-grid">${list.map(cardHtml).join('')}</div>`;
+    return collapsed
+      ? `<details class="pg-section"><summary>${head}</summary>${grid}</details>`
+      : `<section class="pg-section">${head}${grid}</section>`;
+  };
+
+  const html =
+    section('RESIDENT', '거주자', 'var(--gold)', buckets.active, false) +
+    section('MISSING', '떠난 거주자', 'var(--blood-bright)', buckets.inactive, false) +
+    section('DIRECTOR', '디렉터', 'var(--gold)', buckets['active-director'], false) +
+    section('UNSET', '미지정', 'var(--ink-faint)', buckets.unset, true);
+
+  wrap.innerHTML = html || '<div class="casting-intro" style="opacity:.7;">표시할 배우가 없습니다.</div>';
+  wrap.onclick = (e) => {
+    const card = e.target.closest('.pg-card');
+    if (card && card.dataset.actor && typeof openActorModal === 'function') openActorModal(card.dataset.actor);
+  };
+}
 
 // ============ MODAL ============
 function openModal(title, sub, content) {
@@ -8939,6 +9197,27 @@ function ensureXLSX() {
 (window.requestIdleCallback || function (f) { return setTimeout(f, 2500); })(function () { ensureXLSX().catch(function () {}); });
 
 // ============ EXCEL TEMPLATES & IMPORT ============
+
+// 사용자용: 전체 회차의 캐스팅 정보를 읽기 전용 엑셀로 내려받기 (회차 × 배역 → 배우)
+async function exportPerformancesExcel() {
+  try { await ensureXLSX(); } catch (_e) { showToast('엑셀 모듈을 불러오지 못했습니다 — 네트워크 확인 후 다시 시도'); return; }
+  const roleNames = state.characters.map(c => c.name);
+  const headers = ['회차', '날짜', '타입', '메모', ...roleNames];
+  const numMap = getVisitNumMap();
+  const chronological = [...state.visits].filter(v => !v.isLegacy).sort(compareVisitsChrono);
+  const rows = [headers];
+  chronological.forEach(v => {
+    const row = [numMap[v.id] || '', v.date || '', v.matinee || '', v.notes || ''];
+    roleNames.forEach(name => { row.push((v.casting && v.casting[name]) ? v.casting[name] : ''); });
+    rows.push(row);
+  });
+  const ws = XLSX.utils.aoa_to_sheet(rows);
+  ws['!cols'] = [{ wch: 6 }, { wch: 12 }, { wch: 8 }, { wch: 22 }, ...roleNames.map(() => ({ wch: 16 }))];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, '회차 캐스팅');
+  XLSX.writeFile(wb, `SNM0702_회차정보_${new Date().toISOString().slice(0, 10)}.xlsx`);
+  showToast(`회차정보 엑셀 다운로드 완료 · ${chronological.length}개 회차`);
+}
 
 async function downloadCastingTemplate() {
   try { await ensureXLSX(); } catch (_e) { showToast('엑셀 모듈을 불러오지 못했습니다 — 네트워크 확인 후 다시 시도'); return; }
@@ -9410,6 +9689,7 @@ async function importEncounters(file) {
 
 $('#dlCastingTemplate').addEventListener('click', downloadCastingTemplate);
 $('#dlEncountersTemplate').addEventListener('click', downloadEncountersTemplate);
+$('#dlPerfExcel') && $('#dlPerfExcel').addEventListener('click', exportPerformancesExcel);
 $('#uploadCasting').addEventListener('click', () => $('#castingFile').click());
 $('#uploadEncounters').addEventListener('click', () => $('#encountersFile').click());
 $('#castingFile').addEventListener('change', (e) => {
@@ -10426,6 +10706,7 @@ const PAGE_RENDERERS = {
   scenes: () => renderScenePool(),
   pairing: () => populatePairingDropdowns(),
   performers: () => renderPerformers(),
+  photos: () => renderPhotosGallery(),
   favorites: () => renderActorTags(),
   myfaves: () => renderMyFaves(),
   board: () => renderCastingBoard(),
@@ -10452,11 +10733,9 @@ function showAuthError(msg) {
 let authMode = 'signin'; // or 'signup'
 function setAuthMode(m) {
   authMode = m;
-  $('#authSubmit').textContent = m === 'signin' ? '로그인 · Sign In' : '회원가입 · Sign Up';
-  $('#authSwitchBtn').textContent = m === 'signin' ? '회원가입으로 전환' : '로그인으로 전환';
-  $('#authMode').textContent = m === 'signin'
-    ? '신규 사용자라면 회원가입 후 로그인하세요.'
-    : '가입 후 자동으로 로그인됩니다. 본인의 관극 기록은 클라우드에 안전하게 저장됩니다.';
+  $('#authSubmit').textContent = L(m === 'signin' ? 'authSignIn' : 'authSignUp');
+  $('#authSwitchBtn').textContent = L(m === 'signin' ? 'authToSignUp' : 'authToSignIn');
+  $('#authMode').textContent = L(m === 'signin' ? 'authInfoSignIn' : 'authInfoSignUp');
   showAuthError(null);
 }
 
@@ -10546,9 +10825,9 @@ function updateUserChip() {
     //     updateUser so the auto-saved data carries over (see handleAuthSubmit's updateUser branch).
     chip.style.display = 'inline-flex';
     chip.innerHTML = `
-      <span style="color: var(--ink-faint); font-size: 9px; letter-spacing: 0.15em;">자동 저장됨</span>
-      <button id="guestSigninBtn" type="button" style="color: var(--ink); border-color: var(--ink-dim);" title="다른 기기에서 쓰던 계정으로 로그인하면 그 기록이 이 기기에도 나타납니다">로그인</button>
-      <button id="guestUpgradeBtn" type="button">계정 만들기</button>
+      <span style="color: var(--ink-faint); font-size: 9px; letter-spacing: 0.15em;">${L('chipAutoSaved')}</span>
+      <button id="guestSigninBtn" type="button" style="color: var(--ink); border-color: var(--ink-dim);" title="${L('chipSignInTitle')}">${L('chipSignIn')}</button>
+      <button id="guestUpgradeBtn" type="button">${L('chipCreateAccount')}</button>
     `;
     document.getElementById('guestSigninBtn')?.addEventListener('click', () => {
       setAuthMode('signin');
@@ -10567,7 +10846,7 @@ function updateUserChip() {
     chip.innerHTML = `
       <span id="userEmail">${currentUser.email || ''}</span>
       ${currentUserIsAdmin ? '<span class="badge-admin">ADMIN</span>' : ''}
-      <button id="logoutBtn" type="button">로그아웃</button>
+      <button id="logoutBtn" type="button">${L('chipLogout')}</button>
     `;
     document.getElementById('logoutBtn')?.addEventListener('click', handleLogout);
   } else {
@@ -10581,8 +10860,8 @@ function updateGuestChip() {
   if (!chip) return;
   chip.style.display = 'inline-flex';
   chip.innerHTML = `
-    <span style="color: var(--ink-faint); font-size: 9px; letter-spacing: 0.15em;">열람 전용</span>
-    <button id="guestLoginBtn" type="button">로그인 · 기록하기</button>
+    <span style="color: var(--ink-faint); font-size: 9px; letter-spacing: 0.15em;">${L('chipReadonly')}</span>
+    <button id="guestLoginBtn" type="button">${L('chipSignInRecord')}</button>
   `;
   document.getElementById('guestLoginBtn')?.addEventListener('click', () => {
     showAuthOverlay(true);
@@ -10887,7 +11166,7 @@ async function flushPushQueue() {
     const ind = document.getElementById('saveIndicator');
     if (ind) {
       const t = new Date();
-      ind.textContent = `클라우드 저장됨 ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`;
+      ind.textContent = `${L('saveCloudSaved')} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`;
       ind.style.color = 'var(--ink-faint)';
       ind.style.opacity = '1';
       clearTimeout(window._saveIndTimer);
