@@ -3660,6 +3660,29 @@ const I18N = {
   wdHintPre: { ko: '이번 세션 저장 기본값:', en: 'This session\'s save default:' },
   wdHintPost: { ko: '팝업 없이 저장', en: 'save without the popup' },
   wdReset: { ko: '해제', en: 'Reset' },
+
+  // ── 3단계: Record 탭 ──
+  scBadgeComposed: { ko: '조합', en: 'Composed' },
+  scBadgeFreeCombo: { ko: '자유조합', en: 'Free combo' },
+  scBadgeUserAdded: { ko: '사용자 추가', en: 'User-added' },
+  scNoResults: { ko: '검색 결과 없음', en: 'No results' },
+  scDupAdded: { ko: '{role} 추가 ({n}번째 · 같은 장면 중복)', en: '{role} added ({n}× · same scene)' },
+  scNoneSelected: { ko: '아직 선택된 장면이 없습니다. 위 카드를 클릭하세요.', en: 'No scenes selected yet. Click a card above.' },
+  slotWord: { ko: '슬롯', en: 'Slot' },
+  watchedMark: { ko: '관극✓', en: 'Watched ✓' },
+  recPickVisit: { ko: '회차 선택', en: 'Pick a visit' },
+  calToday: { ko: '오늘', en: 'Today' },
+  calMonthCount: { ko: '회차 {n}', en: '{n} visits' },
+  insNoRecords: { ko: '아직 기록된 회차가 없습니다', en: 'No performances recorded yet' },
+  insOnboard: { ko: '위에서 장면·캐스팅을 고르고 <strong style="color: var(--gold);">기록 보존하기</strong>를 누르면 첫 회차가 저장됩니다.<br>사용법은 우측 상단 <strong style="color: var(--gold);">? 도움말</strong>을 참고하세요.', en: 'Pick scenes and casting above, then press <strong style="color: var(--gold);">Seal Entry</strong> to save your first visit.<br>See <strong style="color: var(--gold);">? Help</strong> at the top right for how to use it.' },
+  insVisits: { ko: '관극 · Visits', en: 'Visits' },
+  insVisitsDetail: { ko: '전체 관극 회차', en: 'Total visits' },
+  insEncountered: { ko: '인카운터 배우 · Encountered', en: 'Encountered' },
+  insEncDetail: { ko: '{n}회 인카운터', en: '{n} encounters' },
+  insMostEnc: { ko: '최다 인카운터 · Most Encountered', en: 'Most Encountered' },
+  insNoneYet: { ko: '아직 없음', en: 'None yet' },
+  insRareCast: { ko: '드문 출연 · Rare Cast', en: 'Rare Cast' },
+  insRareDetail: { ko: '전체 등장률', en: 'overall rate' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
@@ -3719,16 +3742,16 @@ function renderScenes() {
     if (composed) count = s.composedOf.length + ' chars';
     else if (freecombo) count = s.freeCombo.pools.length + ' pools';
     else count = s.actors.length + ' cast';
-    const badges = (composed ? ' · <span style="color: var(--blood-bright);">조합</span>' : '') +
-                   (freecombo ? ' · <span style="color: var(--blood-bright);">자유조합</span>' : '') +
-                   (s.userAdded && currentUserIsAdmin ? ' · <span style="color: var(--blood-bright);">사용자 추가</span>' : '');
+    const badges = (composed ? ' · <span style="color: var(--blood-bright);">' + L('scBadgeComposed') + '</span>' : '') +
+                   (freecombo ? ' · <span style="color: var(--blood-bright);">' + L('scBadgeFreeCombo') + '</span>' : '') +
+                   (s.userAdded && currentUserIsAdmin ? ' · <span style="color: var(--blood-bright);">' + L('scBadgeUserAdded') + '</span>' : '');
     return `
     <div class="scene-card" data-id="${s.id}">
       <div class="type-tag">${s.type} · ${count}${badges}</div>
       <div class="role-name">${escapeHtml(s.role)}</div>
       ${aliasNoteHtml(s.linkedChar || s.role, state.aliasShow.record)}
     </div>
-  `;}).join('') || '<div style="color: var(--ink-faint); padding: 20px; font-style: italic;">검색 결과 없음</div>';
+  `;}).join('') || '<div style="color: var(--ink-faint); padding: 20px; font-style: italic;">' + L('scNoResults') + '</div>';
 
   $$('.scene-card', list).forEach(card => {
     card.addEventListener('click', () => addSelectedScene(card.dataset.id));
@@ -3838,7 +3861,7 @@ function addSelectedScene(sceneId) {
   if (!scene) return;
   // 같은 장면을 하루에 두 번 볼 수 있음(3루프) → 중복 추가 허용. 이미 있으면 안내만 하고 계속 진행.
   const dupCount = selectedScenes.filter(s => s.sceneId === sceneId).length;
-  if (dupCount > 0) showToast(`${scene.role} 추가 (${dupCount + 1}번째 · 같은 장면 중복)`);
+  if (dupCount > 0) showToast(Lf('scDupAdded', { role: scene.role, n: dupCount + 1 }));
   // 인카운터를 추가하면, 목록 최상단 배우가 아니라 '지금 선택된 회차에 그 배역으로 캐스팅된 배우'를
   // 기본값으로 채운다. currentCasting = record 탭에서 로드된 회차의 캐스팅.
   const visitForAuto = { casting: currentCasting || {} };
@@ -3875,7 +3898,7 @@ function renderSelected() {
   const wrap = $('#selectedList');
   $('#selectedCount').textContent = selectedScenes.length;
   if (selectedScenes.length === 0) {
-    wrap.innerHTML = '<div class="empty-selected">아직 선택된 장면이 없습니다. 위 카드를 클릭하세요.</div>';
+    wrap.innerHTML = '<div class="empty-selected">' + L('scNoneSelected') + '</div>';
     return;
   }
   wrap.innerHTML = selectedScenes.map((sel, i) => {
@@ -3887,7 +3910,7 @@ function renderSelected() {
       const slots = sel.freeComboActors || [];
       const slotRows = slots.map((cur, si) => `
         <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
-          <span style="font-family: var(--mono); font-size: 10px; color: var(--gold); min-width: 60px; letter-spacing: 0.1em;">슬롯 ${si + 1}</span>
+          <span style="font-family: var(--mono); font-size: 10px; color: var(--gold); min-width: 60px; letter-spacing: 0.1em;">${L('slotWord')} ${si + 1}</span>
           <select data-freecombo-idx="${i}" data-slot-idx="${si}" style="flex: 1; background: var(--paper); border: 1px solid var(--rule); color: var(--ink); font-family: var(--serif-body); padding: 5px 8px; font-size: 12px;">
             <option value="">— 선택 —</option>
             ${pool.map(a => `<option value="${escapeHtml(a)}" ${a === cur ? 'selected' : ''}>${escapeHtml(a)}</option>`).join('')}
@@ -4406,9 +4429,9 @@ function populateVisitSelector() {
   const sorted = [...state.visits]
     .filter(v => !v.isLegacy)
     .sort(compareVisitsChronoDesc);
-  const opts = ['<option value="__new__">+ 신규 회차로 기록</option>'];
+  const opts = ['<option value="__new__">' + L('recOptNew') + '</option>'];
   sorted.forEach(v => {
-    const label = `#${numMap[v.id]} · ${v.date}${v.matinee ? ' ' + v.matinee : ''}${v.isWatched ? ' · 관극✓' : ''}`;
+    const label = `#${numMap[v.id]} · ${v.date}${v.matinee ? ' ' + v.matinee : ''}${v.isWatched ? ' · ' + L('watchedMark') : ''}`;
     opts.push(`<option value="${escapeHtml(v.id)}">${escapeHtml(label)}</option>`);
   });
   sel.innerHTML = opts.join('');
@@ -5294,12 +5317,12 @@ function renderRecordCalendar() {
     cells += `<div class="${cls.join(' ')}"${c > 0 ? ` data-rec-day="${ds}" style="cursor:pointer;"` : ''}>`
       + `<span class="cal-dnum">${day}</span>${c > 0 ? `<span class="cal-dot">${c}</span>` : ''}</div>`;
   }
-  const wd = ['일', '월', '화', '수', '목', '금', '토'];
+  const wd = uiLang === 'en' ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['일', '월', '화', '수', '목', '금', '토'];
 
   let chipRow = '';
   if (recCalPickDate && byDate[recCalPickDate] && byDate[recCalPickDate].length > 1) {
     const list = [...byDate[recCalPickDate]].sort(compareVisitsChrono);
-    chipRow = `<div class="rec-cal-chips"><span class="rec-cal-chips-label">${recCalPickDate} · 회차 선택</span>`
+    chipRow = `<div class="rec-cal-chips"><span class="rec-cal-chips-label">${recCalPickDate} · ${L('recPickVisit')}</span>`
       + list.map(v => {
           const active = v.id === curVid ? ' active' : '';
           const label = `#${numMap[v.id] || '?'}${v.matinee ? ' ' + v.matinee : ''}${v.isWatched ? ' ✓' : ''}`;
@@ -5311,9 +5334,9 @@ function renderRecordCalendar() {
   wrap.innerHTML = `
     <div class="cal-head">
       <button class="mini-btn cal-nav" data-rec-nav="-1">◀</button>
-      <div class="cal-title">${y}년 ${m + 1}월 <span class="cal-mcount">· 회차 ${monthCount}</span></div>
+      <div class="cal-title">${uiLang === 'en' ? (m + 1) + '/' + y : y + '년 ' + (m + 1) + '월'} <span class="cal-mcount">· ${Lf('calMonthCount', { n: monthCount })}</span></div>
       <button class="mini-btn cal-nav" data-rec-nav="1">▶</button>
-      <button class="mini-btn cal-nav" data-rec-nav="today">오늘</button>
+      <button class="mini-btn cal-nav" data-rec-nav="today">${L('calToday')}</button>
     </div>
     <div class="cal-grid cal-weekdays">${wd.map((w, i) => `<div class="cal-wd${i === 0 ? ' cal-sun' : ''}${i === 6 ? ' cal-sat' : ''}">${w}</div>`).join('')}</div>
     <div class="cal-grid">${cells}</div>
@@ -5389,7 +5412,7 @@ function renderVisitCalendar() {
     cells += `<div class="${cls.join(' ')}" data-cal-day="${ds}"${c > 0 ? ' style="cursor:pointer;"' : ''}>`
       + `<span class="cal-dnum">${day}</span>${c > 0 ? `<span class="cal-dot">${c}</span>` : ''}</div>`;
   }
-  const wd = ['일', '월', '화', '수', '목', '금', '토'];
+  const wd = uiLang === 'en' ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['일', '월', '화', '수', '목', '금', '토'];
   wrap.innerHTML = `
     <div class="cal-head">
       <button class="mini-btn cal-nav" data-cal-nav="-1">◀</button>
@@ -8742,7 +8765,7 @@ function renderBoardCalendar() {
     cells += `<div class="${cls.join(' ')}"${c > 0 ? ` data-board-day="${ds}" style="cursor:pointer;"` : ''}>`
       + `<span class="cal-dnum">${day}</span>${c > 0 ? `<span class="cal-dot">${c}</span>` : ''}</div>`;
   }
-  const wd = ['일', '월', '화', '수', '목', '금', '토'];
+  const wd = uiLang === 'en' ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['일', '월', '화', '수', '목', '금', '토'];
 
   let chipRow = '';
   if (boardCalPickDate && byDate[boardCalPickDate] && byDate[boardCalPickDate].length > 1) {
@@ -8759,7 +8782,7 @@ function renderBoardCalendar() {
   wrap.innerHTML = `
     <div class="cal-head">
       <button class="mini-btn cal-nav" data-board-nav="-1">◀</button>
-      <div class="cal-title">${y}년 ${m + 1}월 <span class="cal-mcount">· 회차 ${monthCount}</span></div>
+      <div class="cal-title">${uiLang === 'en' ? (m + 1) + '/' + y : y + '년 ' + (m + 1) + '월'} <span class="cal-mcount">· ${Lf('calMonthCount', { n: monthCount })}</span></div>
       <button class="mini-btn cal-nav" data-board-nav="1">▶</button>
       <button class="mini-btn cal-nav" data-board-nav="today">오늘</button>
     </div>
@@ -10780,8 +10803,8 @@ function renderInsights() {
     el.style.display = '';
     el.innerHTML = `
       <div class="empty-onboard" style="padding: 40px 24px; text-align: center;">
-        <div style="font-family: var(--serif-display); font-size: 22px; font-style: italic; color: var(--ink-dim); margin-bottom: 10px;">아직 기록된 회차가 없습니다</div>
-        <div style="color: var(--ink-faint); font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em; line-height: 1.8;">위에서 장면·캐스팅을 고르고 <strong style="color: var(--gold);">기록 보존하기</strong>를 누르면 첫 회차가 저장됩니다.<br>사용법은 우측 상단 <strong style="color: var(--gold);">? 도움말</strong>을 참고하세요.</div>
+        <div style="font-family: var(--serif-display); font-size: 22px; font-style: italic; color: var(--ink-dim); margin-bottom: 10px;">${L('insNoRecords')}</div>
+        <div style="color: var(--ink-faint); font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em; line-height: 1.8;">${L('insOnboard')}</div>
       </div>`;
     return;
   }
@@ -10820,10 +10843,10 @@ function renderInsights() {
   el.innerHTML = `
     <div class="section-rule" style="margin: 0 0 18px;"><div class="line"></div><div class="ornament">\u2726</div><div class="line"></div></div>
     <div class="stats-grid" style="margin-bottom: 36px;">
-      ${card(watched, '\uad00\uadf9 \u00b7 Visits', '\uc804\uccb4 \uad00\uadf9 \ud68c\ucc28')}
-      ${card(uniqueMet, '인카운터 배우 · Encountered', totalEnc + '회 인카운터')}
-      ${card(topMet ? '×' + topMet[1] : '—', '최다 인카운터 · Most Encountered', topMet ? escapeHtml(topMet[0]) : '아직 없음')}
-      ${card(rare ? (rareP * 100).toFixed(1) + '%' : '—', '드문 출연 · Rare Cast', rare ? escapeHtml(rare) + ' · 전체 등장률' : '—')}
+      ${card(watched, L('insVisits'), L('insVisitsDetail'))}
+      ${card(uniqueMet, L('insEncountered'), Lf('insEncDetail', { n: totalEnc }))}
+      ${card(topMet ? '×' + topMet[1] : '—', L('insMostEnc'), topMet ? escapeHtml(topMet[0]) : L('insNoneYet'))}
+      ${card(rare ? (rareP * 100).toFixed(1) + '%' : '—', L('insRareCast'), rare ? escapeHtml(rare) + ' · ' + L('insRareDetail') : '—')}
     </div>`;
 }
 
