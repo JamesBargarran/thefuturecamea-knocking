@@ -1438,29 +1438,29 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="casting-intro" data-i18n-html="introTeams">시즌과 기준일을 고르면 그 날짜 시점의 Pink·Blue 팀 편성과 스윙 풀을 봅니다. 배우를 클릭하면 등급·팀 이력을 편집합니다.</div>
 
     <div class="history-controls" style="gap:8px; flex-wrap:wrap; align-items:center;">
-      <label style="font-family:var(--mono); font-size:10px; letter-spacing:0.12em; color:var(--ink-faint); text-transform:uppercase;">시즌</label>
+      <label style="font-family:var(--mono); font-size:10px; letter-spacing:0.12em; color:var(--ink-faint); text-transform:uppercase;" data-i18n="teamsLblSeason">시즌</label>
       <select id="teamsSeason" style="min-width:90px;"></select>
-      <label style="font-family:var(--mono); font-size:10px; letter-spacing:0.12em; color:var(--ink-faint); text-transform:uppercase;">기준일</label>
+      <label style="font-family:var(--mono); font-size:10px; letter-spacing:0.12em; color:var(--ink-faint); text-transform:uppercase;" data-i18n="teamsLblDate">기준일</label>
       <select id="teamsDate" style="min-width:150px;"></select>
     </div>
 
     <div class="scene-pool-add admin-only" style="margin:8px 0 16px;">
-      <div class="hint">새 시즌을 추가하려면 시즌명과 시작일을 입력하세요. (시작일부터 다음 시즌 전날까지가 그 시즌 범위)</div>
+      <div class="hint" data-i18n="teamsNewSeasonHint">새 시즌을 추가하려면 시즌명과 시작일을 입력하세요. (시작일부터 다음 시즌 전날까지가 그 시즌 범위)</div>
       <div class="pool-add-row" style="gap:8px; align-items:center;">
-        <input type="text" id="newSeasonName" placeholder="시즌명 (예: C3)" style="max-width:140px;">
+        <input type="text" id="newSeasonName" placeholder="시즌명 (예: C3)" data-i18n-ph="teamsSeasonNamePh" style="max-width:140px;">
         <input type="date" id="newSeasonStart" style="max-width:170px;">
-        <button id="addNewSeason" type="button">시즌 추가</button>
-        <button id="delLastSeason" type="button" class="mini-btn">마지막 시즌 삭제</button>
+        <button id="addNewSeason" type="button" data-i18n="teamsAddSeason">시즌 추가</button>
+        <button id="delLastSeason" type="button" class="mini-btn" data-i18n="teamsDelLastSeason">마지막 시즌 삭제</button>
       </div>
     </div>
 
     <div class="casting-mode-toggle" id="teamsModeToggle">
-      <button class="active" data-tmode="roster">팀 로스터</button>
-      <button data-tmode="byrole">배역별</button>
+      <button class="active" data-tmode="roster" data-i18n="teamsRosterMode">팀 로스터</button>
+      <button data-tmode="byrole" data-i18n="teamsByRoleMode">배역별</button>
     </div>
 
     <div class="history-controls">
-      <input type="text" id="teamsSearch" placeholder="배역 또는 배우 검색…" style="flex: 1; min-width: 240px;">
+      <input type="text" id="teamsSearch" placeholder="배역 또는 배우 검색…" data-i18n-ph="teamsSearchPh" style="flex: 1; min-width: 240px;">
     </div>
 
     <div id="teams-roster-mode">
@@ -1478,13 +1478,13 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="casting-intro" data-i18n-html="introReview">시즌을 고르면, 그 시즌 동안 <b>한 번이라도</b> 각 배역의 팀별 Regular였던 배우 전체를 봅니다. 시즌 중 팀을 옮긴 배우는 양쪽 팀에 모두 표시됩니다. 배우를 클릭하면 등급·팀 이력을 편집합니다.</div>
 
     <div class="history-controls" style="gap:8px; flex-wrap:wrap; align-items:center;">
-      <label style="font-family:var(--mono); font-size:10px; letter-spacing:0.12em; color:var(--ink-faint); text-transform:uppercase;">시즌</label>
+      <label style="font-family:var(--mono); font-size:10px; letter-spacing:0.12em; color:var(--ink-faint); text-transform:uppercase;" data-i18n="teamsLblSeason">시즌</label>
       <select id="reviewSeason" style="min-width:90px;"></select>
-      <button id="finalizeSeasonRoster" type="button" class="admin-only mini-btn" style="margin-left:auto;">이 시즌 로스터 확정</button>
+      <button id="finalizeSeasonRoster" type="button" class="admin-only mini-btn" style="margin-left:auto;" data-i18n="reviewFinalizeBtn">이 시즌 로스터 확정</button>
     </div>
 
     <div class="history-controls">
-      <input type="text" id="reviewSearch" placeholder="배역 또는 배우 검색…" style="flex: 1; min-width: 240px;">
+      <input type="text" id="reviewSearch" placeholder="배역 또는 배우 검색…" data-i18n-ph="teamsSearchPh" style="flex: 1; min-width: 240px;">
     </div>
 
     <div class="teams-roster-board" id="reviewBoard"></div>
@@ -1791,6 +1791,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p>최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 15</div><div class="update-text"><strong>영어 전환(EN)을 팀 · Teams와 시즌 결산 · Season Review 탭까지 확장</strong>했습니다 — 팀 로스터 · 배역별 보기, 스윙 풀, 시즌 추가/삭제 컨트롤, 검색창, 빈 화면 안내를 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 15</div><div class="update-text"><strong>영어 전환(EN)을 회차 · Visits 탭까지 확장</strong>했습니다 — 회차 카드의 관극·캐스팅·정보 수정 버튼과 배지, 빈 화면 안내, 달력, 캐스팅 편집 화면의 문구를 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 15</div><div class="update-text">일부 배역의 이름 표기와 정렬이 어긋나던 문제를 바로잡았습니다. 배역 순서는 이제 저장된 순번(sort_idx)을 따릅니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 15</div><div class="update-text"><strong>영어 전환(EN) 추가 확장</strong> — 저장·삭제 등의 알림과 확인창, 그리고 주요 팝업(관극 확인 · 등급/팀 적용 시작일 · 등급·팀 이력 편집)을 영어로 전환했습니다.</div></div>
@@ -3743,6 +3744,31 @@ const I18N = {
   calOnlyDate: { ko: '이 날짜만 보는 중:', en: 'Showing this date only:' },
   calClearDay: { ko: '✕ 해제', en: '✕ Clear' },
   histTeamDayTitle: { ko: '그 날의 팀 성향(블루/핑크/혼합)으로 필터', en: 'Filter by that day\'s team lean (Blue/Pink/Mixed)' },
+  teamsLblSeason: { ko: '시즌', en: 'Season' },
+  teamsLblDate: { ko: '기준일', en: 'As of' },
+  teamsNewSeasonHint: { ko: '새 시즌을 추가하려면 시즌명과 시작일을 입력하세요. (시작일부터 다음 시즌 전날까지가 그 시즌 범위)', en: 'To add a season, enter its name and start date. (A season spans from its start date to the day before the next season.)' },
+  teamsSeasonNamePh: { ko: '시즌명 (예: C3)', en: 'Season name (e.g. C3)' },
+  teamsAddSeason: { ko: '시즌 추가', en: 'Add season' },
+  teamsDelLastSeason: { ko: '마지막 시즌 삭제', en: 'Delete last season' },
+  teamsRosterMode: { ko: '팀 로스터', en: 'Team roster' },
+  teamsByRoleMode: { ko: '배역별', en: 'By role' },
+  teamsSearchPh: { ko: '배역 또는 배우 검색…', en: 'Search role or performer…' },
+  teamsTodayRoster: { ko: '오늘(현재 로스터)', en: 'Today (current roster)' },
+  teamsNoPerfRecords: { ko: '— 공연 기록 없음 —', en: '— No performances —' },
+  teamsNoSeasonPerf: { ko: '이 시즌에는 공연 기록이 없습니다.', en: 'No performance records for this season.' },
+  teamsAssignBtn: { ko: '+ 배치', en: '+ Assign' },
+  wordRegular: { ko: '레귤러', en: 'Regulars' },
+  teamsSwingPool: { ko: '스윙 풀', en: 'Swing Pool' },
+  teamsNoSwingForDate: { ko: '이 날짜 기준 지정된 스윙 없음', en: 'No swings assigned as of this date' },
+  teamsUngraded: { ko: '무등급', en: 'Ungraded' },
+  cntPeople: { ko: '{n}명', en: '{n}' },
+  msgSeasonAdded: { ko: '시즌 추가됨 — {name}', en: 'Season added — {name}' },
+  cfmDeleteSeason: { ko: '시즌 "{name}" ({start}~) 를 삭제할까요?', en: 'Delete season "{name}" ({start}~)?' },
+  msgSeasonDeleted: { ko: '시즌 삭제됨 — {name}', en: 'Season deleted — {name}' },
+  reviewNoSeason: { ko: '시즌이 없습니다.', en: 'No seasons.' },
+  reviewNoTeamLabel: { ko: '무팀 레귤러 · No Team', en: 'No-team Regulars' },
+  reviewSwingLabel: { ko: '그 시즌 스윙 · Swing', en: 'Season swings' },
+  reviewFinalizeBtn: { ko: '이 시즌 로스터 확정', en: 'Confirm this season roster' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
@@ -7382,9 +7408,9 @@ function populateTeamsDateSelect() {
   const seasonOpenNow = !!range && range[1] === null && today >= normalizeDateStr(range[0]);
   const showToday = seasonOpenNow && !dates.includes(today);
   const opts = [];
-  if (showToday) opts.push(`<option value="${today}">${today} · 오늘(현재 로스터)</option>`);
+  if (showToday) opts.push(`<option value="${today}">${today} · ${L('teamsTodayRoster')}</option>`);
   opts.push(...dates.map(d => `<option value="${d}">${d}</option>`));
-  sel.innerHTML = opts.length ? opts.join('') : '<option value="">— 공연 기록 없음 —</option>';
+  sel.innerHTML = opts.length ? opts.join('') : '<option value="">' + L('teamsNoPerfRecords') + '</option>';
   const valid = showToday ? [today, ...dates] : dates;
   // 기본값: 열린 시즌=오늘, 닫힌 시즌=그 시즌 최신 공연일 (기존 동작 유지)
   if (!valid.includes(teamsDate)) teamsDate = seasonOpenNow ? today : (dates.length ? dates[dates.length - 1] : '');
@@ -7409,7 +7435,7 @@ function renderTeams() {
   // 시즌에 공연 날짜가 없으면 스냅샷 기준이 없음 → 빈 상태
   if (!date) {
     const target = mode === 'roster' ? $('#teamsRosterBoard') : $('#teamsRoleGrid');
-    target.innerHTML = emptyMsg('이 시즌에는 공연 기록이 없습니다.');
+    target.innerHTML = emptyMsg(L('teamsNoSeasonPerf'));
     return;
   }
 
@@ -7428,7 +7454,7 @@ function renderTeams() {
   if (mode === 'roster') {
     const board = $('#teamsRosterBoard');
     if (chars.length === 0) {
-      board.innerHTML = emptyMsg('검색 결과 없음');
+      board.innerHTML = emptyMsg(L('scNoResults'));
     } else {
       const teams = [['Pink', 'pink'], ['Blue', 'blue']];
       const cols = teams.map(([team, cls]) => {
@@ -7442,11 +7468,11 @@ function renderTeams() {
           const chipHtml = regs.length
             ? `<div class="team-role-actors">${regs.map(a => teamsChipHtml(c.name, a, meta[a], { status: 'Regular', team, hideCO: true })).join('')}</div>`
             : '<span class="team-empty">—</span>';
-          const addBtn = `<button type="button" class="team-assign-btn admin-only" data-assign-char="${escapeHtml(c.name)}" data-assign-team="${team}">+ 배치</button>`;
+          const addBtn = `<button type="button" class="team-assign-btn admin-only" data-assign-char="${escapeHtml(c.name)}" data-assign-team="${team}">${L('teamsAssignBtn')}</button>`;
           return `<div class="team-role-row"><span class="team-role-name">${escapeHtml(c.name)}</span>${chipHtml}${addBtn}</div>`;
         }).join('');
         return `<div class="team-col ${cls}">
-          <div class="team-col-head"><span>${team} 팀</span><span class="tc-count">레귤러 ${total}</span></div>
+          <div class="team-col-head"><span>${team} ${L('wordTeam')}</span><span class="tc-count">${L('wordRegular')} ${total}</span></div>
           ${rows}
         </div>`;
       }).join('');
@@ -7462,8 +7488,8 @@ function renderTeams() {
         return `<div class="team-role-row"><span class="team-role-name">${escapeHtml(c.name)}</span><div class="team-role-actors">${swings.map(a => teamsChipHtml(c.name, a, meta[a], { status: 'Swing', team: teamForDate(c.name, a, date), hideCO: true })).join('')}</div></div>`;
       }).join('');
       const swingSection = `<div class="teams-swing-section"><div class="team-col">
-        <div class="team-col-head"><span>스윙 풀 · Swing</span><span class="tc-count">${swingTotal}명</span></div>
-        ${swingRows || '<div style="padding: 12px 0; color: var(--ink-faint); font-style: italic;">이 날짜 기준 지정된 스윙 없음</div>'}
+        <div class="team-col-head"><span>${L('teamsSwingPool')} · Swing</span><span class="tc-count">${Lf('cntPeople', {n: swingTotal})}</span></div>
+        ${swingRows || '<div style="padding: 12px 0; color: var(--ink-faint); font-style: italic;">' + L('teamsNoSwingForDate') + '</div>'}
       </div></div>`;
 
       board.innerHTML = cols + swingSection;
@@ -7494,18 +7520,18 @@ function renderTeams() {
       const totalShown = Object.values(groups).reduce((n, g) => n + g.length, 0);
       if (totalShown === 0) return '';
       const body = Object.entries(groups).filter(([, arr]) => arr.length).map(([label, arr]) =>
-        `<div class="teams-role-group-label">${label} · ${arr.length}</div>
+        `<div class="teams-role-group-label">${label === '무등급' ? L('teamsUngraded') : label} · ${arr.length}</div>
          <div class="teams-role-group">${sortBucket(arr).map(a => teamsChipHtml(c.name, a, meta[a], { status: resolved[a].st, team: resolved[a].tm, hideCO: true })).join('')}</div>`
       ).join('');
       return `<div class="character-card">
         <div class="char-header">
           <div><div class="char-name">${escapeHtml(c.name)}</div>${aliasNoteHtml(c.name, false)}</div>
-          <div class="char-stat">${totalShown}명</div>
+          <div class="char-stat">${Lf('cntPeople', {n: totalShown})}</div>
         </div>
         ${body}
       </div>`;
     }).filter(Boolean).join('');
-    grid.innerHTML = cards || emptyMsg('검색 결과 없음');
+    grid.innerHTML = cards || emptyMsg(L('scNoResults'));
   }
 
   // 배우 칩 클릭 → 기존 편집기 (게스트 차단은 manageStatusHistory 내부 guardGuest)
@@ -7539,20 +7565,20 @@ function addSeasonFromUI() {
   teamsSeasonId = id; teamsDate = null;
   $('#newSeasonName').value = ''; $('#newSeasonStart').value = '';
   renderTeams();
-  showToast(`시즌 추가됨 — ${name}`);
+  showToast(Lf('msgSeasonAdded', { name }));
 }
 function deleteLastSeason() {
   if (!currentUserIsAdmin) { showToast(L('msgAdminOnlyDelete')); return; }
   const ss = sortedSeasons();
   if (ss.length <= 1) { showToast(L('msgKeepOneSeason')); return; }
   const last = ss[ss.length - 1];
-  if (!confirm(`시즌 "${last.name}" (${last.start}~) 를 삭제할까요?`)) return;
+  if (!confirm(Lf('cfmDeleteSeason', { name: last.name, start: last.start }))) return;
   state.seasons = state.seasons.filter(s => s.id !== last.id);
   saveState();
   queueSeasonsPush();
   if (teamsSeasonId === last.id) { teamsSeasonId = null; teamsDate = null; }
   renderTeams();
-  showToast(`시즌 삭제됨 — ${last.name}`);
+  showToast(Lf('msgSeasonDeleted', { name: last.name }));
 }
 
 // 모드 토글 (로스터 | 배역별)
@@ -7586,7 +7612,7 @@ function renderReview() {
   populateReviewSeasonSelect();
   const board = $('#reviewBoard'); if (!board) return;
   const emptyMsg = (msg) => `<div style="padding:40px; text-align:center; color:var(--ink-faint); font-style:italic; grid-column:1 / -1;">${msg}</div>`;
-  if (!reviewSeasonId) { board.innerHTML = emptyMsg('시즌이 없습니다.'); return; }
+  if (!reviewSeasonId) { board.innerHTML = emptyMsg(L('reviewNoSeason')); return; }
 
   const term = ($('#reviewSearch') && $('#reviewSearch').value || '').toLowerCase().trim();
   const charMatches = (c) => !term
@@ -7598,7 +7624,7 @@ function renderReview() {
   const actorMatches = (charHit, actor) => !term || charHit || actor.toLowerCase().includes(term);
 
   const chars = sortedCharacters().filter(charMatches);
-  if (chars.length === 0) { board.innerHTML = emptyMsg('검색 결과 없음'); return; }
+  if (chars.length === 0) { board.innerHTML = emptyMsg(L('scNoResults')); return; }
 
   // 배역당 한 번만 계산해 캐시 (Pink/Blue/NoTeam/SwingEver 컬럼이 재사용)
   const bucketsByChar = new Map(chars.map(c => [c.name, seasonRegularsByTeam(c.name, reviewSeasonId)]));
@@ -7614,11 +7640,11 @@ function renderReview() {
       const chipHtml = regs.length
         ? `<div class="team-role-actors">${regs.map(a => teamsChipHtml(c.name, a, meta[a], { status: 'Regular', team, hideCO: true })).join('')}</div>`
         : '<span class="team-empty">—</span>';
-      const addBtn = `<button type="button" class="team-assign-btn admin-only" data-assign-char="${escapeHtml(c.name)}" data-assign-team="${team}">+ 배치</button>`;
+      const addBtn = `<button type="button" class="team-assign-btn admin-only" data-assign-char="${escapeHtml(c.name)}" data-assign-team="${team}">${L('teamsAssignBtn')}</button>`;
       return `<div class="team-role-row"><span class="team-role-name">${escapeHtml(c.name)}</span>${chipHtml}${addBtn}</div>`;
     }).join('');
     return `<div class="team-col ${cls}">
-      <div class="team-col-head"><span>${team} 팀</span><span class="tc-count">레귤러 ${total}</span></div>
+      <div class="team-col-head"><span>${team} ${L('wordTeam')}</span><span class="tc-count">${L('wordRegular')} ${total}</span></div>
       ${rows}
     </div>`;
   }).join('');
@@ -7636,14 +7662,14 @@ function renderReview() {
     }).join('');
     if (!n) return '';
     return `<div class="teams-swing-section"><div class="team-col">
-      <div class="team-col-head"><span>${label}</span><span class="tc-count">${n}명</span></div>
+      <div class="team-col-head"><span>${label}</span><span class="tc-count">${Lf('cntPeople', {n: n})}</span></div>
       ${rows}
     </div></div>`;
   };
 
   board.innerHTML = cols
-    + extraSection('NoTeam', '무팀 레귤러 · No Team', 'Regular')
-    + extraSection('SwingEver', '그 시즌 스윙 · Swing', 'Swing');
+    + extraSection('NoTeam', L('reviewNoTeamLabel'), 'Regular')
+    + extraSection('SwingEver', L('reviewSwingLabel'), 'Swing');
 
   // 배우 칩 클릭 → 기존 편집기 (#page-review 스코프 별도 바인딩 필요)
   $$('#page-review .team-chip').forEach(el => {
