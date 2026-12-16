@@ -1565,11 +1565,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="history-controls">
       <input type="text" id="performerSearch" placeholder="배우명 검색…" style="flex: 1; min-width: 240px;" data-i18n-ph="phPerfSearch">
       <select id="performerStatusFilter">
-        <option value="all">전체 · All</option>
-        <option value="active">현 거주자 · Residents</option>
-        <option value="inactive">Missing Residents · 떠난 거주자</option>
-        <option value="active-director">연출 · Director</option>
-        <option value="unset">— 미지정 · Unset —</option>
+        <option value="all" data-i18n="statusFilterAll">전체 · All</option>
+        <option value="active" data-i18n="statusFilterResidents">현 거주자 · Residents</option>
+        <option value="inactive" data-i18n="statusFilterMissing">Missing Residents · 떠난 거주자</option>
+        <option value="active-director" data-i18n="statusFilterDirector">연출 · Director</option>
+        <option value="unset" data-i18n="statusFilterUnset">— 미지정 · Unset —</option>
       </select>
     </div>
     <div id="performersList" class="pool-editor-list"></div>
@@ -1791,6 +1791,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p>최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 퍼포머 · Performers 탭까지 확장</strong>했습니다 — 상태 필터(현 거주자·떠난 거주자·연출), 배우 카드의 체크인·체크아웃·상태·메모 라벨, 관리자 전용 추가·숨김·제거·사진 버튼과 안내 문구를 영어로 전환했습니다. 배우·배역명은 원문을 유지합니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 통계 · Cast와 인터랙션 통계 · Interactions 탭까지 확장</strong>했습니다 — 월별 관극·인카운터 유형 차트, 퍼포머/인카운터 표의 열 제목(색·출연·출연률·횟수·확률)과 1회성 배지, 인터랙션 통계의 유형·요약·빈 화면 안내를 영어로 전환했습니다. 배우·배역 등 고유명사는 원문을 유지합니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 15</div><div class="update-text"><strong>영어 전환(EN)을 팀 · Teams와 시즌 결산 · Season Review 탭까지 확장</strong>했습니다 — 팀 로스터 · 배역별 보기, 스윙 풀, 시즌 추가/삭제 컨트롤, 검색창, 빈 화면 안내를 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 15</div><div class="update-text"><strong>영어 전환(EN)을 회차 · Visits 탭까지 확장</strong>했습니다 — 회차 카드의 관극·캐스팅·정보 수정 버튼과 배지, 빈 화면 안내, 달력, 캐스팅 편집 화면의 문구를 영어로 전환했습니다.</div></div>
@@ -3804,6 +3805,46 @@ const I18N = {
   ixDateUnknown: { ko: '(날짜 미상)', en: '(date unknown)' },
   ixNoneWithActor: { ko: '{actor}와의 기록된 인터랙션이 없습니다', en: 'No recorded interactions with {actor}' },
   ixNoneRecorded: { ko: '기록된 인터랙션이 없습니다', en: 'No recorded interactions' },
+  statusFilterAll: { ko: '전체 · All', en: 'All' },
+  statusFilterResidents: { ko: '현 거주자 · Residents', en: 'Residents' },
+  statusFilterMissing: { ko: 'Missing Residents · 떠난 거주자', en: 'Missing Residents' },
+  statusFilterDirector: { ko: '연출 · Director', en: 'Director' },
+  statusFilterUnset: { ko: '— 미지정 · Unset —', en: '— Unset —' },
+  perfAddLabel: { ko: '배우 직접 추가', en: 'Add performer' },
+  perfAddPh: { ko: '배우명 입력 후 Enter', en: 'Enter a name, then Enter' },
+  wordAdd: { ko: '추가', en: 'Add' },
+  perfAddHint: { ko: '풀·기록에 없어도 명단에 유지됩니다', en: 'Kept on the list even without a pool/record entry' },
+  perfHiddenCount: { ko: '숨긴 배우 {n}명', en: '{n} hidden' },
+  ttlRestore: { ko: '복원', en: 'Restore' },
+  msgPerfRestored: { ko: '{actor} 복원됨', en: '{actor} restored' },
+  msgPerfHidden: { ko: '{actor} 숨김 (복원 가능)', en: '{actor} hidden (restorable)' },
+  cfmPerfRemove: { ko: '\'{actor}\'를 명단에서 제거할까요?\n(이 배우는 풀·기록에 없어 제거하면 목록에서 사라집니다)', en: 'Remove \'{actor}\' from the list?\n(Not in any pool/record — removing makes it disappear from the list)' },
+  msgPerfRemoved: { ko: '{actor} 제거됨', en: '{actor} removed' },
+  msgPerfAdded: { ko: '{name} 추가됨', en: '{name} added' },
+  perfNoResults: { ko: '결과 없음', en: 'No results' },
+  ttlResidentCur: { ko: '현 거주자 · Resident', en: 'Current resident' },
+  ttlCheckedOut: { ko: '체크아웃 · 떠난 거주자', en: 'Checked out · former resident' },
+  wordManual: { ko: '수동', en: 'Manual' },
+  wordRemove: { ko: '제거', en: 'Remove' },
+  ttlRemoveManual: { ko: '명단에서 제거 (풀·기록에 없는 수동 등록 배우)', en: 'Remove from list (manual entry, not in pool/record)' },
+  ttlPhotoAddChange: { ko: '사진 추가·변경 (공유)', en: 'Add/change photo (shared)' },
+  perfPhotoYes: { ko: '사진 ✓', en: 'Photo ✓' },
+  wordPhoto: { ko: '사진', en: 'Photo' },
+  perfPhotoDel: { ko: '✕사진', en: '✕Photo' },
+  ttlPhotoDel: { ko: '추가한 사진 삭제', en: 'Delete added photo' },
+  wordHide: { ko: '숨김', en: 'Hide' },
+  ttlHidePerf: { ko: '목록에서 숨김 (기록·통계는 보존)', en: 'Hide from list (records/stats kept)' },
+  perfRolesPrefix: { ko: '배역: ', en: 'Roles: ' },
+  ttlShowAllRoles: { ko: '전체 배역 보기', en: 'Show all roles' },
+  perfManualNoPool: { ko: '수동 등록 (풀·기록 없음)', en: 'Manual entry (no pool/record)' },
+  perfNotInPool: { ko: '풀에 없음', en: 'Not in pool' },
+  lblCheckIn: { ko: '체크인 · IN', en: 'Check-in · IN' },
+  lblCheckOut: { ko: '체크아웃 · OUT', en: 'Check-out · OUT' },
+  wordStatus: { ko: '상태', en: 'Status' },
+  optUnset: { ko: '— 미지정 —', en: '— Unset —' },
+  wordMemo: { ko: '메모', en: 'Memo' },
+  perfPeriodPrefix: { ko: '기간: ', en: 'Period: ' },
+  perfMemoPrefix: { ko: '메모: ', en: 'Memo: ' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
@@ -9093,15 +9134,15 @@ function renderPerformers() {
   // 관리자 배너: 배우 직접 추가 입력 + 숨긴 배우 목록. (풀·기록에 없는 배우도 명단에 등록·유지 가능)
   const addRow = currentUserIsAdmin ? `
       <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-        <span style="font-family:var(--mono); font-size:10px; letter-spacing:0.18em; color:var(--gold); text-transform:uppercase;">배우 직접 추가</span>
-        <input type="text" id="manualPerfInput" placeholder="배우명 입력 후 Enter" style="background:var(--paper); border:1px solid var(--rule); color:var(--ink); font-family:var(--serif-body); font-size:13px; padding:4px 8px; min-width:180px;">
-        <button type="button" id="manualPerfAdd" style="background:transparent; border:1px solid var(--gold-dim); color:var(--gold); font-family:var(--mono); font-size:10px; letter-spacing:0.1em; padding:4px 12px; cursor:pointer;">추가</button>
-        <span style="font-size:11px; color:var(--ink-faint); font-style:italic;">풀·기록에 없어도 명단에 유지됩니다</span>
+        <span style="font-family:var(--mono); font-size:10px; letter-spacing:0.18em; color:var(--gold); text-transform:uppercase;">${L('perfAddLabel')}</span>
+        <input type="text" id="manualPerfInput" placeholder="${L('perfAddPh')}" style="background:var(--paper); border:1px solid var(--rule); color:var(--ink); font-family:var(--serif-body); font-size:13px; padding:4px 8px; min-width:180px;">
+        <button type="button" id="manualPerfAdd" style="background:transparent; border:1px solid var(--gold-dim); color:var(--gold); font-family:var(--mono); font-size:10px; letter-spacing:0.1em; padding:4px 12px; cursor:pointer;">${L('wordAdd')}</button>
+        <span style="font-size:11px; color:var(--ink-faint); font-style:italic;">${L('perfAddHint')}</span>
       </div>` : '';
   const hiddenRow = (currentUserIsAdmin && hiddenList.length) ? `
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; ${''}">
-        <span style="font-family:var(--mono); font-size:10px; letter-spacing:0.18em; color:var(--gold); text-transform:uppercase;">숨긴 배우 ${hiddenList.length}명</span>
-        ${hiddenList.map(a => `<span style="display:inline-flex; align-items:center; gap:5px; background:var(--paper-deep); border:1px solid var(--rule); padding:3px 8px; font-size:12px; color:var(--ink-dim);">${escapeHtml(a)}<button type="button" data-unhide-perf="${escapeHtml(a)}" title="복원" style="background:transparent; border:none; color:var(--gold); cursor:pointer; font-size:14px; line-height:1; padding:0;">↺</button></span>`).join('')}
+        <span style="font-family:var(--mono); font-size:10px; letter-spacing:0.18em; color:var(--gold); text-transform:uppercase;">${Lf('perfHiddenCount', { n: hiddenList.length })}</span>
+        ${hiddenList.map(a => `<span style="display:inline-flex; align-items:center; gap:5px; background:var(--paper-deep); border:1px solid var(--rule); padding:3px 8px; font-size:12px; color:var(--ink-dim);">${escapeHtml(a)}<button type="button" data-unhide-perf="${escapeHtml(a)}" title="${L('ttlRestore')}" style="background:transparent; border:none; color:var(--gold); cursor:pointer; font-size:14px; line-height:1; padding:0;">↺</button></span>`).join('')}
       </div>` : '';
   const hiddenBanner = (addRow || hiddenRow) ? `
     <div style="grid-column:1/-1; padding:10px 14px; background:var(--paper-raised); border:1px solid var(--rule); display:flex; flex-direction:column; gap:10px; margin-bottom:4px;">
@@ -9111,26 +9152,26 @@ function renderPerformers() {
     $$('[data-photo-actor]').forEach(btn => btn.addEventListener('click', () => openPerfPhotoPicker(btn.dataset.photoActor)));
     $$('[data-photo-del]').forEach(btn => btn.addEventListener('click', () => deletePerfPhoto(btn.dataset.photoDel)));
     $$('[data-unhide-perf]').forEach(btn => btn.addEventListener('click', () => {
-      const actor = btn.dataset.unhidePerf; unhidePerformer(actor); showToast(`${actor} 복원됨`); renderPerformers();
+      const actor = btn.dataset.unhidePerf; unhidePerformer(actor); showToast(Lf('msgPerfRestored', { actor })); renderPerformers();
     }));
     $$('[data-hide-perf]').forEach(btn => btn.addEventListener('click', () => {
-      const actor = btn.dataset.hidePerf; hidePerformer(actor); showToast(`${actor} 숨김 (복원 가능)`); renderPerformers();
+      const actor = btn.dataset.hidePerf; hidePerformer(actor); showToast(Lf('msgPerfHidden', { actor })); renderPerformers();
     }));
     $$('[data-remove-manual]').forEach(btn => btn.addEventListener('click', () => {
       const actor = btn.dataset.removeManual;
-      if (!confirm(`'${actor}'를 명단에서 제거할까요?\n(이 배우는 풀·기록에 없어 제거하면 목록에서 사라집니다)`)) return;
-      removeManualPerformer(actor); showToast(`${actor} 제거됨`); renderPerformers();
+      if (!confirm(Lf('cfmPerfRemove', { actor }))) return;
+      removeManualPerformer(actor); showToast(Lf('msgPerfRemoved', { actor })); renderPerformers();
     }));
     const addBtn = $('#manualPerfAdd'), inp = $('#manualPerfInput');
     function doAdd() {
       const name = (inp?.value || '').trim();
-      if (addManualPerformer(name)) { showToast(`${name} 추가됨`); renderPerformers(); }
+      if (addManualPerformer(name)) { showToast(Lf('msgPerfAdded', { name })); renderPerformers(); }
     }
     if (addBtn) addBtn.addEventListener('click', doAdd);
     if (inp) inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); doAdd(); } });
   }
   if (actors.length === 0) {
-    wrap.innerHTML = hiddenBanner + '<div style="padding: 40px; text-align: center; color: var(--ink-faint); font-style: italic; grid-column: 1 / -1;">결과 없음</div>';
+    wrap.innerHTML = hiddenBanner + '<div style="padding: 40px; text-align: center; color: var(--ink-faint); font-style: italic; grid-column: 1 / -1;">' + L('perfNoResults') + '</div>';
     wireHiddenControls();
     return;
   }
@@ -9151,16 +9192,16 @@ function renderPerformers() {
     const shows = showCounts[a] || 0;
     const showBadge = milestoneBadgeHtml(shows); // 글로우는 배우 탭에서 제외(배지만), 글로우는 배우 상세 창에만
     const statusLabel = {
-      'active': '<span style="color: var(--gold);" title="현 거주자 · Resident">RESIDENT</span>',
-      'inactive': '<span style="color: var(--blood-bright);" title="체크아웃 · 떠난 거주자">MISSING</span>',
-      'active-director': '<span style="color: var(--gold);" title="연출 · Director">DIRECTOR</span>',
+      'active': '<span style="color: var(--gold);" title="' + L('ttlResidentCur') + '">RESIDENT</span>',
+      'inactive': '<span style="color: var(--blood-bright);" title="' + L('ttlCheckedOut') + '">MISSING</span>',
+      'active-director': '<span style="color: var(--gold);" title="' + L('statusFilterDirector') + '">DIRECTOR</span>',
       'unset': '<span style="color: var(--ink-faint);">—</span>'
     }[status] || '';
     const roles = actorRoles[a] || [];
     const tag = state.actorTags[a];
     const dotHtml = tag ? `<span class="color-dot" style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: ${COLOR_VARS[tag]}; margin-right: 4px; vertical-align: middle;"></span>` : '';
     const manualOnly = isManualOnlyPerformer(a);
-    const manualBadge = manualOnly ? `<span style="font-family:var(--mono); font-size:8px; letter-spacing:0.12em; color:var(--gold); border:1px solid var(--gold-dim); border-radius:2px; padding:1px 5px; margin-left:6px; vertical-align:middle;">수동</span>` : '';
+    const manualBadge = manualOnly ? `<span style="font-family:var(--mono); font-size:8px; letter-spacing:0.12em; color:var(--gold); border:1px solid var(--gold-dim); border-radius:2px; padding:1px 5px; margin-left:6px; vertical-align:middle;">${L('wordManual')}</span>` : '';
     const hasDynPhoto = !!(state.performerPhotos && state.performerPhotos[a]);
     const hasAnyPhoto = !!performerPhoto(a);
 
@@ -9170,37 +9211,37 @@ function renderPerformers() {
           <div class="pool-char-name">${dotHtml}${actorNameHtml(a)}${manualBadge}${showBadge ? `<span style="margin-left:6px;">${showBadge}</span>` : ''}</div>
           <div style="display:flex; align-items:center; gap:8px; flex:none;">
             <span style="font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em;">${statusLabel}</span>
-            ${currentUserIsAdmin && manualOnly ? `<button type="button" data-remove-manual="${escapeHtml(a)}" title="명단에서 제거 (풀·기록에 없는 수동 등록 배우)" style="background:transparent; border:1px solid var(--rule); color:var(--ink-faint); font-family:var(--mono); font-size:9px; letter-spacing:0.1em; padding:2px 7px; cursor:pointer; white-space:nowrap;">제거</button>` : ''}
-            ${currentUserIsAdmin ? `<button type="button" data-photo-actor="${escapeHtml(a)}" title="사진 추가·변경 (공유)" style="background:${hasAnyPhoto ? 'var(--gold-dim)' : 'transparent'}; border:1px solid var(--gold-dim); color:${hasAnyPhoto ? '#1a140a' : 'var(--gold)'}; font-family:var(--mono); font-size:9px; letter-spacing:0.1em; padding:2px 7px; cursor:pointer; white-space:nowrap;">${hasAnyPhoto ? '사진 ✓' : '사진'}</button>` : ''}
-            ${currentUserIsAdmin && hasDynPhoto ? `<button type="button" data-photo-del="${escapeHtml(a)}" title="추가한 사진 삭제" style="background:transparent; border:1px solid var(--rule); color:var(--ink-faint); font-family:var(--mono); font-size:9px; letter-spacing:0.1em; padding:2px 7px; cursor:pointer; white-space:nowrap;">✕사진</button>` : ''}
-            ${currentUserIsAdmin ? `<button type="button" data-hide-perf="${escapeHtml(a)}" title="목록에서 숨김 (기록·통계는 보존)" style="background:transparent; border:1px solid var(--rule); color:var(--ink-faint); font-family:var(--mono); font-size:9px; letter-spacing:0.1em; padding:2px 7px; cursor:pointer; white-space:nowrap;">숨김</button>` : ''}
+            ${currentUserIsAdmin && manualOnly ? `<button type="button" data-remove-manual="${escapeHtml(a)}" title="${L('ttlRemoveManual')}" style="background:transparent; border:1px solid var(--rule); color:var(--ink-faint); font-family:var(--mono); font-size:9px; letter-spacing:0.1em; padding:2px 7px; cursor:pointer; white-space:nowrap;">${L('wordRemove')}</button>` : ''}
+            ${currentUserIsAdmin ? `<button type="button" data-photo-actor="${escapeHtml(a)}" title="${L('ttlPhotoAddChange')}" style="background:${hasAnyPhoto ? 'var(--gold-dim)' : 'transparent'}; border:1px solid var(--gold-dim); color:${hasAnyPhoto ? '#1a140a' : 'var(--gold)'}; font-family:var(--mono); font-size:9px; letter-spacing:0.1em; padding:2px 7px; cursor:pointer; white-space:nowrap;">${hasAnyPhoto ? L('perfPhotoYes') : L('wordPhoto')}</button>` : ''}
+            ${currentUserIsAdmin && hasDynPhoto ? `<button type="button" data-photo-del="${escapeHtml(a)}" title="${L('ttlPhotoDel')}" style="background:transparent; border:1px solid var(--rule); color:var(--ink-faint); font-family:var(--mono); font-size:9px; letter-spacing:0.1em; padding:2px 7px; cursor:pointer; white-space:nowrap;">${L('perfPhotoDel')}</button>` : ''}
+            ${currentUserIsAdmin ? `<button type="button" data-hide-perf="${escapeHtml(a)}" title="${L('ttlHidePerf')}" style="background:transparent; border:1px solid var(--rule); color:var(--ink-faint); font-family:var(--mono); font-size:9px; letter-spacing:0.1em; padding:2px 7px; cursor:pointer; white-space:nowrap;">${L('wordHide')}</button>` : ''}
           </div>
         </div>
-        <div class="pool-char-meta">${roles.length > 0 ? '배역: ' + roles.slice(0, 4).map(r => escapeHtml(r)).join(', ') + (roles.length > 4 ? ` <button type="button" class="roles-more" data-roles-all="${escapeHtml(roles.join(', '))}" title="전체 배역 보기">+${roles.length - 4}</button>` : '') : (manualOnly ? '수동 등록 (풀·기록 없음)' : '풀에 없음')}</div>
+        <div class="pool-char-meta">${roles.length > 0 ? L('perfRolesPrefix') + roles.slice(0, 4).map(r => escapeHtml(r)).join(', ') + (roles.length > 4 ? ` <button type="button" class="roles-more" data-roles-all="${escapeHtml(roles.join(', '))}" title="${L('ttlShowAllRoles')}">+${roles.length - 4}</button>` : '') : (manualOnly ? L('perfManualNoPool') : L('perfNotInPool'))}</div>
         ${currentUserIsAdmin ? `
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px;">
-          <div class="field" style="margin: 0;"><label style="font-size: 9px;">체크인 · IN</label>
+          <div class="field" style="margin: 0;"><label style="font-size: 9px;">${L('lblCheckIn')}</label>
             <input type="date" data-perf-field="checkIn" data-perf-actor="${escapeHtml(a)}" value="${escapeHtml(c.checkIn || '')}">
           </div>
-          <div class="field" style="margin: 0;"><label style="font-size: 9px;">체크아웃 · OUT</label>
+          <div class="field" style="margin: 0;"><label style="font-size: 9px;">${L('lblCheckOut')}</label>
             <input type="date" data-perf-field="checkOut" data-perf-actor="${escapeHtml(a)}" value="${escapeHtml(c.checkOut || '')}">
           </div>
         </div>
-        <div class="field" style="margin: 8px 0 0 0;"><label style="font-size: 9px;">상태</label>
+        <div class="field" style="margin: 8px 0 0 0;"><label style="font-size: 9px;">${L('wordStatus')}</label>
           <select data-perf-field="status" data-perf-actor="${escapeHtml(a)}">
-            <option value="" ${!c.status ? 'selected' : ''}>— 미지정 —</option>
+            <option value="" ${!c.status ? 'selected' : ''}>${L('optUnset')}</option>
             <option value="active" ${c.status === 'active' ? 'selected' : ''}>ACTIVE</option>
             <option value="inactive" ${c.status === 'inactive' ? 'selected' : ''}>INACTIVE</option>
             <option value="active-director" ${c.status === 'active-director' ? 'selected' : ''}>ACTIVE (Director)</option>
           </select>
         </div>
-        <div class="field" style="margin: 8px 0 0 0;"><label style="font-size: 9px;">메모</label>
+        <div class="field" style="margin: 8px 0 0 0;"><label style="font-size: 9px;">${L('wordMemo')}</label>
           <input type="text" data-perf-field="notes" data-perf-actor="${escapeHtml(a)}" value="${escapeHtml(c.notes || '')}">
         </div>
         ` : `
         ${(c.checkIn || c.checkOut || c.notes) ? `<div style="margin-top:8px; font-family:var(--mono); font-size:10px; color:var(--ink-dim); display:flex; flex-direction:column; gap:2px;">
-          ${(c.checkIn || c.checkOut) ? `<div>기간: ${escapeHtml(c.checkIn || '?')} ~ ${escapeHtml(c.checkOut || '')}</div>` : ''}
-          ${c.notes ? `<div>메모: ${escapeHtml(c.notes)}</div>` : ''}
+          ${(c.checkIn || c.checkOut) ? `<div>${L('perfPeriodPrefix')}${escapeHtml(c.checkIn || '?')} ~ ${escapeHtml(c.checkOut || '')}</div>` : ''}
+          ${c.notes ? `<div>${L('perfMemoPrefix')}${escapeHtml(c.notes)}</div>` : ''}
         </div>` : ''}
         `}
       </div>
@@ -9212,7 +9253,7 @@ function renderPerformers() {
   // +N 클릭 시 해당 배우의 전체 배역 펼치기
   $$('.roles-more').forEach(btn => btn.addEventListener('click', () => {
     const meta = btn.closest('.pool-char-meta');
-    if (meta) meta.textContent = '배역: ' + btn.dataset.rolesAll;
+    if (meta) meta.textContent = L('perfRolesPrefix') + btn.dataset.rolesAll;
   }));
 
   $$('[data-perf-field]').forEach(el => {
