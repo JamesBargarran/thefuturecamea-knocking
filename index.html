@@ -1144,7 +1144,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           <h4>오늘의 캐스팅 · Today's Cast (선택사항)</h4>
           <div class="hint">이 회차의 캐스팅을 함께 기록해두면, 캐스팅 변천사와 페어링 분석이 자동으로 쌓입니다.</div>
           <div class="team-bulk-bar" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
-            <span style="font-family:var(--mono); font-size:9px; letter-spacing:0.15em; color:var(--ink-faint); text-transform:uppercase;">팀 일괄 채우기</span>
+            <span style="font-family:var(--mono); font-size:9px; letter-spacing:0.15em; color:var(--ink-faint); text-transform:uppercase;" data-i18n="teamFill">팀 일괄 채우기</span>
             <button type="button" id="bulkPink" class="team-bulk-btn team-bulk-pink" data-i18n="teamPink">Pink팀 적용</button>
             <button type="button" id="bulkBlue" class="team-bulk-btn team-bulk-blue" data-i18n="teamBlue">Blue팀 적용</button>
             <button type="button" id="bulkClear" class="team-bulk-btn" data-i18n="teamClear">전체 비우기</button>
@@ -1212,7 +1212,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <div>
         <label style="display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 8px;" data-i18n="npCastLabel">캐스팅 (선택, 나중에 편집 가능)</label>
         <div class="team-bulk-bar" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
-          <span style="font-family:var(--mono); font-size:9px; letter-spacing:0.15em; color:var(--ink-faint); text-transform:uppercase;">팀 일괄 채우기</span>
+          <span style="font-family:var(--mono); font-size:9px; letter-spacing:0.15em; color:var(--ink-faint); text-transform:uppercase;" data-i18n="teamFill">팀 일괄 채우기</span>
           <button type="button" id="newPerfTeamPink" class="team-bulk-btn team-bulk-pink" data-i18n="teamPink">Pink팀 적용</button>
           <button type="button" id="newPerfTeamBlue" class="team-bulk-btn team-bulk-blue" data-i18n="teamBlue">Blue팀 적용</button>
           <button type="button" id="newPerfTeamClear" class="team-bulk-btn" data-i18n="teamClear">전체 비우기</button>
@@ -1377,21 +1377,21 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
 
     <div class="casting-mode-toggle">
-      <button class="active" data-mode="view">변천사 보기</button>
-      <button data-mode="bulk">일괄 입력</button>
-      <button data-mode="pool">캐스팅 풀 편집</button>
+      <button class="active" data-mode="view" data-i18n="castModeView">변천사 보기</button>
+      <button data-mode="bulk" data-i18n="castModeBulk">일괄 입력</button>
+      <button data-mode="pool" data-i18n="castModePool">캐스팅 풀 편집</button>
     </div>
 
     <div id="casting-view-mode">
       <div class="casting-intro" data-i18n-html="introHistoryTab">각 회차마다 누가 어떤 캐릭터를 했는지 기록하면 여기에 자동으로 변천사가 쌓입니다. "캐스팅 풀 편집"에서 새 배우를 추가할 수 있습니다.</div>
       <div class="history-controls">
-        <input type="text" id="castingSearch" placeholder="배역 또는 배우 검색…" style="flex: 1; min-width: 240px;">
-        <label class="alias-toggle" title="배역 별칭 표시/검색"><input type="checkbox" id="aliasShowCasting"> 별칭</label>
+        <input type="text" id="castingSearch" placeholder="배역 또는 배우 검색…" data-i18n-ph="teamsSearchPh" style="flex: 1; min-width: 240px;">
+        <label class="alias-toggle" title="배역 별칭 표시/검색" data-i18n-title="ttlAliasRoles"><input type="checkbox" id="aliasShowCasting"> <span data-i18n="wordAlias">별칭</span></label>
         <select id="castingSort">
-          <option value="order">배역 순서</option>
-          <option value="changes">변화 많은 순</option>
-          <option value="recent">최근 기록순</option>
-          <option value="name">배역명순</option>
+          <option value="order" data-i18n="sortRoleOrder">배역 순서</option>
+          <option value="changes" data-i18n="sortMostChanges">변화 많은 순</option>
+          <option value="recent" data-i18n="sortRecent">최근 기록순</option>
+          <option value="name" data-i18n="sortRoleName">배역명순</option>
         </select>
       </div>
       <div class="period-ctl" id="castingPeriodCtl">
@@ -1410,18 +1410,18 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <div class="casting-intro" data-i18n-html="introBulk">과거 회차를 선택하고 그 날의 캐스팅을 한꺼번에 입력하세요. 이미 입력된 회차를 선택하면 기존 정보가 불러와집니다.</div>
       <div class="bulk-editor">
         <div class="bulk-header">
-          <select id="bulkVisitSelect"><option value="">— 회차 선택 —</option></select>
+          <select id="bulkVisitSelect"><option value="" data-i18n="optSelectVisit">— 회차 선택 —</option></select>
           <div class="bulk-info" id="bulkVisitInfo"></div>
         </div>
         <div class="team-bulk-bar" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
-          <span style="font-family:var(--mono); font-size:9px; letter-spacing:0.15em; color:var(--ink-faint); text-transform:uppercase;">팀 일괄 채우기</span>
-          <button type="button" id="bulkTeamPink" class="team-bulk-btn team-bulk-pink">Pink팀 적용</button>
-          <button type="button" id="bulkTeamBlue" class="team-bulk-btn team-bulk-blue">Blue팀 적용</button>
+          <span style="font-family:var(--mono); font-size:9px; letter-spacing:0.15em; color:var(--ink-faint); text-transform:uppercase;" data-i18n="teamFill">팀 일괄 채우기</span>
+          <button type="button" id="bulkTeamPink" class="team-bulk-btn team-bulk-pink" data-i18n="teamPink">Pink팀 적용</button>
+          <button type="button" id="bulkTeamBlue" class="team-bulk-btn team-bulk-blue" data-i18n="teamBlue">Blue팀 적용</button>
         </div>
         <div class="casting-grid" id="bulkCastingInputs"></div>
         <div class="bulk-actions">
-          <button class="btn-save" id="bulkSave">저장</button>
-          <button class="btn-clear-all" id="bulkClearAll">전체 비우기</button>
+          <button class="btn-save" id="bulkSave" data-i18n="saveShort">저장</button>
+          <button class="btn-clear-all" id="bulkClearAll" data-i18n="castClearAll">전체 비우기</button>
         </div>
       </div>
     </div>
@@ -1791,6 +1791,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p>최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 캐스팅 · Casting 탭까지 확장</strong>했습니다 — 변천사 보기·일괄 입력·풀 편집 모드, 정렬·검색, 캐스팅 변천사 타임라인, 풀 편집(등급·팀·활동상태·이력·별칭)과 확인창을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 색상 · Tags 탭과 배우·배역 상세 팝업까지 확장</strong>했습니다 — 색상 의미 라벨, 배우 팝업(맡은 캐릭터·데뷔/최근·총 인카운터·만날 확률), 배역 팝업(배우별 받은 횟수·인카운터 이력)을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 배역 · Roles 탭을 ‘인카운터 · Encounters’로 이름 변경</strong>하고, 퍼포머 탭의 상태 표기 ‘연출’을 ‘디렉터’로 바로잡았습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 페어링 · Pairing 탭까지 확장</strong>했습니다 — 단일 질의와 페어링 매트릭스의 안내문·입력 라벨·결과 문구(함께한 배역, 조합 횟수, 빈 결과)를 영어로 전환했습니다.</div></div>
@@ -3965,6 +3966,45 @@ const I18N = {
   modalExPool: { ko: '구 풀', en: 'Ex-pool' },
   modalEncHistory: { ko: '인카운터 이력 (시간순)', en: 'Encounter history (chronological)' },
   modalNotReceived: { ko: '아직 받지 못함', en: 'Not received yet' },
+  castModeView: { ko: '변천사 보기', en: 'History view' },
+  castModeBulk: { ko: '일괄 입력', en: 'Bulk entry' },
+  castModePool: { ko: '캐스팅 풀 편집', en: 'Edit casting pool' },
+  sortRoleOrder: { ko: '배역 순서', en: 'Role order' },
+  sortMostChanges: { ko: '변화 많은 순', en: 'Most changes' },
+  sortRecent: { ko: '최근 기록순', en: 'Most recent' },
+  sortRoleName: { ko: '배역명순', en: 'Role name' },
+  optSelectVisit: { ko: '— 회차 선택 —', en: '— Select performance —' },
+  castClearAll: { ko: '전체 비우기', en: 'Clear all' },
+  wordCheckedOut: { ko: '체크아웃', en: 'Checked out' },
+  ttlRoleDebut: { ko: '이 배역 데뷔일', en: 'Debut date for this role' },
+  ttlNotInPool: { ko: '현재 풀에 없음', en: 'Not currently in pool' },
+  castTimeline: { ko: '캐스팅 변천사', en: 'Casting history' },
+  castNoRecordAll: { ko: '아직 기록된 캐스팅 없음', en: 'No casting recorded yet' },
+  castNoRecordPeriod: { ko: '이 기간에 기록된 캐스팅 없음', en: 'No casting recorded in this period' },
+  castStatCount: { ko: '{total}회 · {actors}명', en: '{total}× · {actors} performers' },
+  cfmRosterHead: { ko: '시즌 "{name}" 로스터 확정\n', en: 'Confirm season "{name}" roster\n' },
+  cfmRosterApply: { ko: '{n}건을 시즌 시작일 기준으로 소급 적용합니다.', en: 'Applying {n} assignments retroactively as of the season start date.' },
+  cfmRosterMovers: { ko: '\n팀 이동자 {n}명은 제외됩니다(칩에서 직접 편집).', en: '\n{n} team movers are excluded (edit on the chip directly).' },
+  cfmRosterSkipped: { ko: '\n시즌 밖 체크인 {n}명 제외.', en: '\n{n} out-of-season check-ins excluded.' },
+  cfmRosterTail: { ko: '\n(이미 반영된 배우는 변화 없음) 진행할까요?', en: '\n(Already-applied performers unchanged.) Proceed?' },
+  msgRosterDone: { ko: '로스터 확정 완료 — {n}건 처리', en: 'Roster confirmed — {n} processed' },
+  msgRosterSkip: { ko: ', {n}명 건너뜀', en: ', {n} skipped' },
+  castCountEntered: { ko: '{n}개 입력됨', en: '{n} entered' },
+  castSelectFirst: { ko: '먼저 회차를 선택하세요.', en: 'Select a performance first.' },
+  undoBulkSave: { ko: '#{n} 일괄 캐스팅 저장', en: '#{n} bulk casting save' },
+  msgBulkSaved: { ko: '#{n} 캐스팅 저장됨', en: '#{n} casting saved' },
+  poolAliasLabel: { ko: '별칭(표기 통합)', en: 'Aliases (merge spellings)' },
+  phAliasInput: { ko: '쉼표 구분 (예: 뱅코, Banquo)', en: 'Comma-separated (e.g. 뱅코, Banquo)' },
+  phSubName: { ko: '별명 (옵션)', en: 'Nickname (optional)' },
+  ttlRemoveFromPool: { ko: '풀에서 제거', en: 'Remove from pool' },
+  optGradeDash: { ko: '등급 —', en: 'Grade —' },
+  optTeamDash: { ko: '팀 —', en: 'Team —' },
+  ttlAvailability: { ko: '활동 상태', en: 'Availability' },
+  ttlGradeTeamHist: { ko: '등급·팀 시기별 이력 보기·수정', en: 'View/edit grade·team history by date' },
+  wordHistory: { ko: '이력', en: 'History' },
+  optNoStatus: { ko: '상태 없음', en: 'No status' },
+  msgAliasConflict: { ko: '별칭 "{p}"는 다른 배역과 충돌 — 무시됨', en: 'Alias "{p}" conflicts with another role — ignored' },
+  cfmRemoveFromPool: { ko: '{name}의 풀에서 {actor}를 제거할까요?\n(이미 기록된 캐스팅은 그대로 보존됩니다)', en: 'Remove {actor} from {name}\'s pool?\n(Already-recorded casting is kept.)' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
@@ -7445,7 +7485,7 @@ function renderCastingTracker() {
 
   const list = $('#castingTrackerList');
   if (entries.length === 0) {
-    list.innerHTML = '<div style="padding: 40px; text-align: center; color: var(--ink-faint); font-style: italic; grid-column: 1 / -1;">검색 결과 없음</div>';
+    list.innerHTML = '<div style="padding: 40px; text-align: center; color: var(--ink-faint); font-style: italic; grid-column: 1 / -1;">' + L('scNoResults') + '</div>';
     return;
   }
 
@@ -7501,17 +7541,17 @@ function renderCastingTracker() {
       const statusBadge = meta.status ? `<span class="status-badge ${statusBadgeClass(meta.status)}">${escapeHtml(meta.status)}</span>` : '';
       const teamBadge = meta.team ? `<span class="team-${meta.team.toLowerCase()}">${escapeHtml(meta.team)}</span>` : '';
       const availMark = (meta.availability === 'Checked Out')
-        ? `<span class="avail-mark avail-checkedout" title="체크아웃">✱ Checked Out</span>`
+        ? `<span class="avail-mark avail-checkedout" title="${L('wordCheckedOut')}">✱ Checked Out</span>`
         : '';
       const isInactive = (meta.availability === 'Checked Out');
       const debut = (d.actorDebut && d.actorDebut[actor]) ? d.actorDebut[actor] : null;
       const debutHtml = debut
-        ? `<span class="actor-debut" style="font-size: 10px; color: var(--ink-faint); font-family: var(--mono); margin-left: 6px;" title="이 배역 데뷔일">⊳ ${escapeHtml(debut.date)}${debut.num ? ` #${debut.num}` : ''}</span>`
+        ? `<span class="actor-debut" style="font-size: 10px; color: var(--ink-faint); font-family: var(--mono); margin-left: 6px;" title="${L('ttlRoleDebut')}">⊳ ${escapeHtml(debut.date)}${debut.num ? ` #${debut.num}` : ''}</span>`
         : '';
       return `
         <div class="dist-block${isInactive ? ' is-inactive' : ''}">
           <div class="dist-row">
-            <span class="actor-name" style="${count === 0 ? 'color: var(--ink-faint);' : ''}">${getActorDotHtml(actor)}${escapeHtml(actor)} ${subName} ${statusBadge}${teamBadge}${availMark}${debutHtml}${!inPool ? ' <span style="font-size:10px;color:var(--blood-bright);" title="현재 풀에 없음">●</span>' : ''}</span>
+            <span class="actor-name" style="${count === 0 ? 'color: var(--ink-faint);' : ''}">${getActorDotHtml(actor)}${escapeHtml(actor)} ${subName} ${statusBadge}${teamBadge}${availMark}${debutHtml}${!inPool ? ' <span style="font-size:10px;color:var(--blood-bright);" title="' + L('ttlNotInPool') + '">●</span>' : ''}</span>
             <span class="actor-stat">${count > 0 ? count + ' · ' + pct + '%' : '—'}</span>
           </div>
           <div class="dist-bar"><div class="dist-bar-fill" style="transform: scaleX(${barPct/100}); background: ${barColor};"></div></div>
@@ -7523,7 +7563,7 @@ function renderCastingTracker() {
     const shownTimeline = [...d.timeline].reverse();
     const timelineHtml = shownTimeline.length > 0 ? `
       <div class="timeline">
-        <div class="timeline-title">캐스팅 변천사 · ${escapeHtml(periodBadge(castingPeriod) || '전체')} (${shownTimeline.length})</div>
+        <div class="timeline-title">${L('castTimeline')} · ${escapeHtml(periodBadge(castingPeriod) || L('wordAll'))} (${shownTimeline.length})</div>
         <div class="timeline-list">
           ${shownTimeline.map(t => {
             const meta = d.meta[t.actor] || {};
@@ -7540,7 +7580,7 @@ function renderCastingTracker() {
           }).join('')}
         </div>
       </div>
-    ` : `<div class="timeline"><div class="timeline-title" style="color: var(--ink-faint);">${periodIsAll(castingPeriod) ? '아직 기록된 캐스팅 없음' : '이 기간에 기록된 캐스팅 없음'}</div></div>`;
+    ` : `<div class="timeline"><div class="timeline-title" style="color: var(--ink-faint);">${periodIsAll(castingPeriod) ? L('castNoRecordAll') : L('castNoRecordPeriod')}</div></div>`;
 
     return `
       <div class="character-card">
@@ -7549,7 +7589,7 @@ function renderCastingTracker() {
             <div class="char-name">${escapeHtml(char)}</div>
             ${aliasNoteHtml(char, state.aliasShow.casting)}
           </div>
-          <div class="char-stat">${total > 0 ? total + '회 · ' + uniqueActors + '명' : '미기록'}</div>
+          <div class="char-stat">${total > 0 ? Lf('castStatCount', { total, actors: uniqueActors }) : L('boardUnrecorded')}</div>
         </div>
         <div class="actor-distribution">${distribution}</div>
         ${timelineHtml}
@@ -7911,16 +7951,16 @@ function finalizeSeasonRoster(seasonId) {
   });
 
   if (!jobs.length && !movers) { showToast(L('msgNoRosterToConfirm')); return; }
-  const msg = `시즌 "${season ? season.name : seasonId}" 로스터 확정\n`
-    + `${jobs.length}건을 시즌 시작일 기준으로 소급 적용합니다.`
-    + (movers ? `\n팀 이동자 ${movers}명은 제외됩니다(칩에서 직접 편집).` : '')
-    + (skippedLate ? `\n시즌 밖 체크인 ${skippedLate}명 제외.` : '')
-    + `\n(이미 반영된 배우는 변화 없음) 진행할까요?`;
+  const msg = Lf('cfmRosterHead', { name: season ? season.name : seasonId })
+    + Lf('cfmRosterApply', { n: jobs.length })
+    + (movers ? Lf('cfmRosterMovers', { n: movers }) : '')
+    + (skippedLate ? Lf('cfmRosterSkipped', { n: skippedLate }) : '')
+    + L('cfmRosterTail');
   if (!confirm(msg)) return;
 
   jobs.forEach(j => assignRegularTeam(j.char, j.actor, j.team, j.from));
   renderReview();
-  showToast(`로스터 확정 완료 — ${jobs.length}건 처리${movers ? `, ${movers}명 건너뜀` : ''}`);
+  showToast(Lf('msgRosterDone', { n: jobs.length }) + (movers ? Lf('msgRosterSkip', { n: movers }) : ''));
 }
 
 $('#reviewSeason') && $('#reviewSeason').addEventListener('change', (e) => { reviewSeasonId = e.target.value; renderReview(); });
@@ -7938,16 +7978,16 @@ function renderBulkEditor() {
     .filter(v => !v.isLegacy)
     .sort(compareVisitsChronoDesc);
   const numMap = getVisitNumMap();
-  sel.innerHTML = '<option value="">— 회차 선택 —</option>' + chronological.map(v => {
+  sel.innerHTML = '<option value="">' + L('optSelectVisit') + '</option>' + chronological.map(v => {
     const castCount = Object.keys(v.casting || {}).length;
-    return `<option value="${v.id}">#${numMap[v.id]} · ${v.date || '날짜 없음'}${castCount ? ' · ' + castCount + '개 입력됨' : ''}</option>`;
+    return `<option value="${v.id}">#${numMap[v.id]} · ${v.date || L('hNoDate')}${castCount ? ' · ' + Lf('castCountEntered', { n: castCount }) : ''}</option>`;
   }).join('');
 
   if (bulkCurrentVisitId) {
     sel.value = bulkCurrentVisitId;
     loadBulkVisit(bulkCurrentVisitId);
   } else {
-    $('#bulkCastingInputs').innerHTML = '<div style="color: var(--ink-faint); padding: 20px; font-style: italic; grid-column: 1 / -1;">먼저 회차를 선택하세요.</div>';
+    $('#bulkCastingInputs').innerHTML = '<div style="color: var(--ink-faint); padding: 20px; font-style: italic; grid-column: 1 / -1;">' + L('castSelectFirst') + '</div>';
     $('#bulkVisitInfo').textContent = '';
   }
 }
@@ -7960,7 +8000,7 @@ function loadBulkVisit(visitId) {
   bulkCastingSlots = {};
   Object.keys(bulkCurrentCasting).forEach(ch => { bulkCastingSlots[ch] = valueToSlots(bulkCurrentCasting[ch]); });
   const numMap = getVisitNumMap();
-  $('#bulkVisitInfo').textContent = `#${numMap[visitId]} · ${v.date || '날짜 없음'} · ${v.entries.length} encounters`;
+  $('#bulkVisitInfo').textContent = `#${numMap[visitId]} · ${v.date || L('hNoDate')} · ${v.entries.length} encounters`;
   renderBulkInputs();
 }
 
@@ -7998,7 +8038,7 @@ $('#bulkVisitSelect').addEventListener('change', (e) => {
     bulkCurrentVisitId = null;
     bulkCurrentCasting = {};
     bulkCastingSlots = {};
-    $('#bulkCastingInputs').innerHTML = '<div style="color: var(--ink-faint); padding: 20px; font-style: italic; grid-column: 1 / -1;">먼저 회차를 선택하세요.</div>';
+    $('#bulkCastingInputs').innerHTML = '<div style="color: var(--ink-faint); padding: 20px; font-style: italic; grid-column: 1 / -1;">' + L('castSelectFirst') + '</div>';
     $('#bulkVisitInfo').textContent = '';
   }
 });
@@ -8008,7 +8048,7 @@ $('#bulkSave').addEventListener('click', () => {
   if (!bulkCurrentVisitId) { showToast(L('msgSelectPerf')); return; }
   const v = state.visits.find(x => x.id === bulkCurrentVisitId);
   if (!v) return;
-  snapshotForUndo(`#${getVisitNumMap()[bulkCurrentVisitId] || ''} 일괄 캐스팅 저장`);
+  snapshotForUndo(Lf('undoBulkSave', { n: getVisitNumMap()[bulkCurrentVisitId] || '' }));
   const isSeedPerf = v.id && v.id.startsWith('perf_') && !v.userAdded;
   if (isSeedPerf && !currentUserIsAdmin) {
     // Regular user editing a seed performance -> keep official casting, store only changed roles as personal override
@@ -8033,7 +8073,7 @@ $('#bulkSave').addEventListener('click', () => {
   } else {
     queueVisitStatePush(v.id);
   }
-  showToast(`#${getVisitNumMap()[bulkCurrentVisitId]} 캐스팅 저장됨`);
+  showToast(Lf('msgBulkSaved', { n: getVisitNumMap()[bulkCurrentVisitId] }));
   renderBulkEditor();
 });
 
@@ -8063,8 +8103,8 @@ function renderPoolEditor() {
         <div class="pool-char-name">${escapeHtml(c.name)}</div>
         <div class="pool-char-meta">${c.actors.length} actors in pool</div>
         <div class="pool-char-aliases">
-          <label>별칭(표기 통합)
-            <input type="text" data-alias-input placeholder="쉼표 구분 (예: 뱅코, Banquo)" value="${escapeHtml((c.aliases || []).join(', '))}">
+          <label>${L('poolAliasLabel')}
+            <input type="text" data-alias-input placeholder="${L('phAliasInput')}" value="${escapeHtml((c.aliases || []).join(', '))}">
           </label>
         </div>
         <div class="pool-actor-list">
@@ -8075,59 +8115,59 @@ function renderPoolEditor() {
                 <div class="pa-top">
                   <span class="pa-name">
                     <span>${escapeHtml(a)}</span>
-                    <input type="text" placeholder="별명 (옵션)" value="${escapeHtml(m.subName || '')}" data-meta-field="subName" data-actor="${escapeHtml(a)}">
+                    <input type="text" placeholder="${L('phSubName')}" value="${escapeHtml(m.subName || '')}" data-meta-field="subName" data-actor="${escapeHtml(a)}">
                   </span>
-                  <button class="pa-remove" data-action="remove" data-actor="${escapeHtml(a)}" title="풀에서 제거">×</button>
+                  <button class="pa-remove" data-action="remove" data-actor="${escapeHtml(a)}" title="${L('ttlRemoveFromPool')}">×</button>
                 </div>
                 <div class="pa-controls">
                   <select data-meta-field="status" data-actor="${escapeHtml(a)}">
-                    <option value="" ${!m.status ? 'selected' : ''}>등급 —</option>
+                    <option value="" ${!m.status ? 'selected' : ''}>${L('optGradeDash')}</option>
                     <option value="Regular" ${m.status === 'Regular' ? 'selected' : ''}>Regular</option>
                     <option value="Swing" ${m.status === 'Swing' ? 'selected' : ''}>Swing</option>
                   </select>
-                  <select data-meta-field="team" data-actor="${escapeHtml(a)}" title="팀">
-                    <option value="" ${!m.team ? 'selected' : ''}>팀 —</option>
+                  <select data-meta-field="team" data-actor="${escapeHtml(a)}" title="${L('wordTeam')}">
+                    <option value="" ${!m.team ? 'selected' : ''}>${L('optTeamDash')}</option>
                     <option value="Pink" ${m.team === 'Pink' ? 'selected' : ''}>Pink</option>
                     <option value="Blue" ${m.team === 'Blue' ? 'selected' : ''}>Blue</option>
                   </select>
-                  <select data-meta-field="availability" data-actor="${escapeHtml(a)}" title="활동 상태">
+                  <select data-meta-field="availability" data-actor="${escapeHtml(a)}" title="${L('ttlAvailability')}">
                     <option value="" ${!m.availability || m.availability === 'Active' ? 'selected' : ''}>Active</option>
                     <option value="Checked Out" ${m.availability === 'Checked Out' ? 'selected' : ''}>Checked Out</option>
                   </select>
-                  <button type="button" class="pa-hist-btn" data-hist-actor="${escapeHtml(a)}" title="등급·팀 시기별 이력 보기·수정">이력${(() => { const n = ((m.statusLog || []).filter(e => e.from !== '0000-01-01').length) + ((m.teamLog || []).filter(e => e.from !== '0000-01-01').length); return n ? ` ·${n}` : ''; })()}</button>
+                  <button type="button" class="pa-hist-btn" data-hist-actor="${escapeHtml(a)}" title="${L('ttlGradeTeamHist')}">${L('wordHistory')}${(() => { const n = ((m.statusLog || []).filter(e => e.from !== '0000-01-01').length) + ((m.teamLog || []).filter(e => e.from !== '0000-01-01').length); return n ? ` ·${n}` : ''; })()}</button>
                 </div>
               </div>
             `;
           }).join('')}
         </div>
         <div class="add-mode-toggle">
-          <button class="${addMode === 'manual' ? 'active' : ''}" data-add-mode="manual">신규 입력</button>
-          <button class="${addMode === 'dropdown' ? 'active' : ''}" data-add-mode="dropdown">기존 배우</button>
+          <button class="${addMode === 'manual' ? 'active' : ''}" data-add-mode="manual">${L('spNewEntry')}</button>
+          <button class="${addMode === 'dropdown' ? 'active' : ''}" data-add-mode="dropdown">${L('spExisting')}</button>
         </div>
         ${addMode === 'manual' ? `
           <div class="pool-add-row">
-            <input type="text" placeholder="배우명 추가" data-add-name>
-            <input type="text" placeholder="별명 (옵션)" data-add-sub class="narrow">
+            <input type="text" placeholder="${L('phAddActorName')}" data-add-name>
+            <input type="text" placeholder="${L('phSubName')}" data-add-sub class="narrow">
             <select data-add-status class="status-sel">
-              <option value="">상태 없음</option>
+              <option value="">${L('optNoStatus')}</option>
               <option value="Regular">Regular</option>
               <option value="Swing">Swing</option>
             </select>
-            <button data-action="add-manual">추가</button>
+            <button data-action="add-manual">${L('wordAdd')}</button>
           </div>
         ` : `
           <div class="pool-add-row">
             <select data-add-existing>
-              <option value="">— 배우 선택 —</option>
+              <option value="">${L('optSelectActor')}</option>
               ${candidates.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('')}
             </select>
-            <input type="text" placeholder="별명 (옵션)" data-add-sub class="narrow">
+            <input type="text" placeholder="${L('phSubName')}" data-add-sub class="narrow">
             <select data-add-status class="status-sel">
-              <option value="">상태 없음</option>
+              <option value="">${L('optNoStatus')}</option>
               <option value="Regular">Regular</option>
               <option value="Swing">Swing</option>
             </select>
-            <button data-action="add-existing">추가</button>
+            <button data-action="add-existing">${L('wordAdd')}</button>
           </div>
         `}
       </div>
@@ -8204,7 +8244,7 @@ function renderPoolEditor() {
           // 다른 배역의 정식명/별칭과 충돌하면 무시 (별칭이 남의 집계를 가로채는 것 방지)
           const conflict = state.characters.some(c2 =>
             c2 !== c && (c2.name === p || (c2.aliases || []).includes(p)));
-          if (conflict) { showToast(`별칭 "${p}"는 다른 배역과 충돌 — 무시됨`); return; }
+          if (conflict) { showToast(Lf('msgAliasConflict', { p })); return; }
           cleaned.push(p);
         });
         if (cleaned.length) c.aliases = cleaned; else delete c.aliases;
@@ -8220,14 +8260,14 @@ function renderPoolEditor() {
     $$('button[data-action="remove"]', card).forEach(btn => {
       btn.addEventListener('click', () => {
         const actor = btn.dataset.actor;
-        if (!confirm(`${c.name}의 풀에서 ${actor}를 제거할까요?\n(이미 기록된 캐스팅은 그대로 보존됩니다)`)) return;
+        if (!confirm(Lf('cfmRemoveFromPool', { name: c.name, actor }))) return;
         c.actors = c.actors.filter(a => a !== actor);
         if (c.actorMeta) delete c.actorMeta[actor];
         saveState();
         queueCharacterPush(c.name, true);
         renderPoolEditor();
         renderSelected(); renderCastingInputs();
-        showToast(`${actor} 제거됨`);
+        showToast(Lf('msgPerfRemoved', { actor }));
       });
     });
 
