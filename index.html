@@ -1591,17 +1591,17 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <h2 class="section-title">Color Tags</h2>
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="favorites-panel">
-      <h3>배우 색상 태그</h3>
-      <div class="fav-sub">Mark performers · 모든 탭에 표시됩니다</div>
+      <h3 data-i18n="favTitle">배우 색상 태그</h3>
+      <div class="fav-sub" data-i18n="favSub">Mark performers · 모든 탭에 표시됩니다</div>
       <div class="color-palette">
-        <span class="color-palette-label">색상 의미는 자유롭게:</span>
-        <span class="color-swatch-key"><span class="dot" style="background: var(--tag-red);"></span>최애</span>
-        <span class="color-swatch-key"><span class="dot" style="background: var(--tag-amber);"></span>차애</span>
-        <span class="color-swatch-key"><span class="dot" style="background: var(--tag-emerald);"></span>관심</span>
-        <span class="color-swatch-key"><span class="dot" style="background: var(--tag-azure);"></span>주목</span>
-        <span class="color-swatch-key"><span class="dot" style="background: var(--tag-violet);"></span>특별</span>
-        <span class="color-swatch-key"><span class="dot" style="background: var(--tag-rose);"></span>추억</span>
-        <span class="color-swatch-key"><span class="dot" style="background: var(--tag-bone);"></span>기타</span>
+        <span class="color-palette-label" data-i18n="favPaletteLabel">색상 의미는 자유롭게:</span>
+        <span class="color-swatch-key"><span class="dot" style="background: var(--tag-red);"></span><span data-i18n="favColorRed">최애</span></span>
+        <span class="color-swatch-key"><span class="dot" style="background: var(--tag-amber);"></span><span data-i18n="favColorAmber">차애</span></span>
+        <span class="color-swatch-key"><span class="dot" style="background: var(--tag-emerald);"></span><span data-i18n="favColorEmerald">관심</span></span>
+        <span class="color-swatch-key"><span class="dot" style="background: var(--tag-azure);"></span><span data-i18n="favColorAzure">주목</span></span>
+        <span class="color-swatch-key"><span class="dot" style="background: var(--tag-violet);"></span><span data-i18n="favColorViolet">특별</span></span>
+        <span class="color-swatch-key"><span class="dot" style="background: var(--tag-rose);"></span><span data-i18n="favColorRose">추억</span></span>
+        <span class="color-swatch-key"><span class="dot" style="background: var(--tag-bone);"></span><span data-i18n="favColorBone">기타</span></span>
       </div>
       <div class="actor-tag-list" id="actorTagList"></div>
     </div>
@@ -1791,6 +1791,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p>최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 색상 · Tags 탭과 배우·배역 상세 팝업까지 확장</strong>했습니다 — 색상 의미 라벨, 배우 팝업(맡은 캐릭터·데뷔/최근·총 인카운터·만날 확률), 배역 팝업(배우별 받은 횟수·인카운터 이력)을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 배역 · Roles 탭을 ‘인카운터 · Encounters’로 이름 변경</strong>하고, 퍼포머 탭의 상태 표기 ‘연출’을 ‘디렉터’로 바로잡았습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 페어링 · Pairing 탭까지 확장</strong>했습니다 — 단일 질의와 페어링 매트릭스의 안내문·입력 라벨·결과 문구(함께한 배역, 조합 횟수, 빈 결과)를 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 맨덜리 · Manderley 탭까지 확장</strong>했습니다 — 회차 표시/해제, 맨덜리바 술 시중·3:1 인카운터 추가, 편집·검색·정렬 컨트롤과 확인창을 영어로 전환했습니다.</div></div>
@@ -3939,6 +3940,31 @@ const I18N = {
   pairMatrixNote: { ko: '두 배역의 모든 배우 조합과 등장 횟수.', en: 'All performer combinations of two roles and how often they appeared.' },
   pairRoleA: { ko: '배역 A', en: 'Role A' },
   pairRoleB: { ko: '배역 B', en: 'Role B' },
+  favTitle: { ko: '배우 색상 태그', en: 'Performer color tags' },
+  favSub: { ko: 'Mark performers · 모든 탭에 표시됩니다', en: 'Mark performers · shown across all tabs' },
+  favPaletteLabel: { ko: '색상 의미는 자유롭게:', en: 'Assign your own meanings:' },
+  favColorRed: { ko: '최애', en: 'Favorite' },
+  favColorAmber: { ko: '차애', en: '2nd favorite' },
+  favColorEmerald: { ko: '관심', en: 'Interest' },
+  favColorAzure: { ko: '주목', en: 'Watching' },
+  favColorViolet: { ko: '특별', en: 'Special' },
+  favColorRose: { ko: '추억', en: 'Memory' },
+  favColorBone: { ko: '기타', en: 'Other' },
+  legacySeed: { ko: 'Legacy 시드', en: 'Legacy seed' },
+  modalPlayed: { ko: '맡은 캐릭터 · Played', en: 'Played' },
+  modalDebut: { ko: '데뷔', en: 'Debut' },
+  modalLatest: { ko: '최근', en: 'Latest' },
+  modalNoDateInfo: { ko: '날짜 정보 없음 (Legacy)', en: 'No date info (Legacy)' },
+  modalTotalEnc: { ko: '총 인카운터', en: 'Total encounters' },
+  modalMeetProb: { ko: '만날 확률', en: 'Chance to meet' },
+  modalUniqueRoles: { ko: '고유 배역', en: 'Unique roles' },
+  modalRecordedShows: { ko: '기록된 공연 · RECORDED SHOWS', en: 'RECORDED SHOWS' },
+  modalTotalVisits: { ko: '총 관극', en: 'Total visits' },
+  modalReceiveProb: { ko: '받을 확률', en: 'Chance to receive' },
+  modalPerActorCount: { ko: '배우별 받은 횟수', en: 'Received, per performer' },
+  modalExPool: { ko: '구 풀', en: 'Ex-pool' },
+  modalEncHistory: { ko: '인카운터 이력 (시간순)', en: 'Encounter history (chronological)' },
+  modalNotReceived: { ko: '아직 받지 못함', en: 'Not received yet' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
@@ -8671,9 +8697,9 @@ function renderActorTags() {
     const isOneTimer = ONE_TIMERS.has(a);
     return `
       <div class="actor-tag-row">
-        <span class="actor-tag-name">${escapeHtml(a)}${isOneTimer ? '<span class="one-timer-mark">1회성</span>' : ''}</span>
+        <span class="actor-tag-name">${escapeHtml(a)}${isOneTimer ? '<span class="one-timer-mark">' + L('oneTimer') + '</span>' : ''}</span>
         <div class="swatches" data-actor="${escapeHtml(a)}">
-          <span class="swatch-dot clear ${!current ? 'selected' : ''}" data-color="" title="제거"></span>
+          <span class="swatch-dot clear ${!current ? 'selected' : ''}" data-color="" title="${L('wordRemove')}"></span>
           ${COLOR_KEYS.map(c => `<span class="swatch-dot ${current === c ? 'selected' : ''}" style="background: ${COLOR_VARS[c]};" data-color="${c}" title="${c}"></span>`).join('')}
         </div>
       </div>
@@ -9449,7 +9475,7 @@ function openActorModal(actor) {
       const actors = entryActor(e, v).split(/\s*[X\/]\s*/).map(a => a.trim());
       if (actors.includes(actor)) {
         const scene = getSceneById(e.sceneId);
-        encounters.push({ scene, when: v.isLegacy ? 'Legacy 시드' : `#${numMap[v.id]} · ${v.date || '날짜 없음'}` });
+        encounters.push({ scene, when: v.isLegacy ? L('legacySeed') : `#${numMap[v.id]} · ${v.date || L('hNoDate')}` });
       }
     });
   });
@@ -9501,14 +9527,14 @@ function openActorModal(actor) {
 
   const playedSection = Object.keys(playedChars).length > 0 ? `
     <div style="margin-bottom: 20px;">
-      <div style="font-family: var(--mono); font-size: 10px; color: var(--gold); letter-spacing: 0.24em; text-transform: uppercase; margin-bottom: 8px;">맡은 캐릭터 · Played</div>
+      <div style="font-family: var(--mono); font-size: 10px; color: var(--gold); letter-spacing: 0.24em; text-transform: uppercase; margin-bottom: 8px;">${L('modalPlayed')}</div>
       ${Object.entries(playedChars).sort((a,b)=>b[1]-a[1]).map(([c, n]) => {
         const metaInline = renderActorMetaInline(c, actor);
         const d = charDates[c];
         const debutLine = d
-          ? `<div style="font-size: 10px; color: var(--ink-faint); font-family: var(--mono); margin-top: 3px; line-height: 1.5;">🎭 데뷔 ${escapeHtml(d.debut)}${d.debutNum ? ` · #${d.debutNum}` : ''}${d.latest !== d.debut ? `<br>🕐 최근 ${escapeHtml(d.latest)}${d.latestNum ? ` · #${d.latestNum}` : ''}` : ''}</div>`
-          : `<div style="font-size: 10px; color: var(--ink-faint); font-family: var(--mono); margin-top: 3px;">날짜 정보 없음 (Legacy)</div>`;
-        return `<div class="modal-history-item"><div class="who">${escapeHtml(c)} ${metaInline}${debutLine}</div><div class="when">${n} 회</div></div>`;
+          ? `<div style="font-size: 10px; color: var(--ink-faint); font-family: var(--mono); margin-top: 3px; line-height: 1.5;">🎭 ${L('modalDebut')} ${escapeHtml(d.debut)}${d.debutNum ? ` · #${d.debutNum}` : ''}${d.latest !== d.debut ? `<br>🕐 ${L('modalLatest')} ${escapeHtml(d.latest)}${d.latestNum ? ` · #${d.latestNum}` : ''}` : ''}</div>`
+          : `<div style="font-size: 10px; color: var(--ink-faint); font-family: var(--mono); margin-top: 3px;">${L('modalNoDateInfo')}</div>`;
+        return `<div class="modal-history-item"><div class="who">${escapeHtml(c)} ${metaInline}${debutLine}</div><div class="when">${n}${L('unitHoe')}</div></div>`;
       }).join('')}
     </div>
   ` : '';
@@ -9516,16 +9542,16 @@ function openActorModal(actor) {
   const content = `
     ${performerPhoto(actor) ? `<div style="display:flex; justify-content:center; margin-bottom:20px;"><div style="width:150px;"><div style="width:150px; height:190px; overflow:hidden; border:1px solid var(--rule); background:var(--paper-deep);"><img src="${performerPhoto(actor)}" alt="${escapeHtml(actor)}" style="width:100%; height:100%; object-fit:cover; display:block;"></div>${photoCreditHtml(actor)}</div></div>` : ''}
     <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 24px; padding: 16px; background: var(--paper-raised); border: 1px solid var(--rule);">
-      <div><div style="font-family: var(--mono); font-size: 9px; color: var(--gold); letter-spacing: 0.2em;">총 인카운터</div><div style="font-family: var(--serif-display); font-size: 28px; font-style: italic;">${count}</div></div>
-      <div><div style="font-family: var(--mono); font-size: 9px; color: var(--gold); letter-spacing: 0.2em;">만날 확률</div><div style="font-family: var(--serif-display); font-size: 28px; font-style: italic;">${prob}%</div></div>
-      <div><div style="font-family: var(--mono); font-size: 9px; color: var(--gold); letter-spacing: 0.2em;">고유 배역</div><div style="font-family: var(--serif-display); font-size: 28px; font-style: italic;">${new Set(encounters.map(e => e.scene && e.scene.id).filter(Boolean)).size}</div></div>
+      <div><div style="font-family: var(--mono); font-size: 9px; color: var(--gold); letter-spacing: 0.2em;">${L('modalTotalEnc')}</div><div style="font-family: var(--serif-display); font-size: 28px; font-style: italic;">${count}</div></div>
+      <div><div style="font-family: var(--mono); font-size: 9px; color: var(--gold); letter-spacing: 0.2em;">${L('modalMeetProb')}</div><div style="font-family: var(--serif-display); font-size: 28px; font-style: italic;">${prob}%</div></div>
+      <div><div style="font-family: var(--mono); font-size: 9px; color: var(--gold); letter-spacing: 0.2em;">${L('modalUniqueRoles')}</div><div style="font-family: var(--serif-display); font-size: 28px; font-style: italic;">${new Set(encounters.map(e => e.scene && e.scene.id).filter(Boolean)).size}</div></div>
     </div>
     ${(() => {
       const allShows = allTimeShowCount(actor);
       if (!allShows) return '';
       return `<div style="margin-bottom:24px; padding:14px 16px; border:1px solid var(--rule); background:var(--paper-raised);">
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <span style="font-family:var(--mono); font-size:9px; color:var(--gold); letter-spacing:0.2em;">기록된 공연 · RECORDED SHOWS</span>
+          <span style="font-family:var(--mono); font-size:9px; color:var(--gold); letter-spacing:0.2em;">${L('modalRecordedShows')}</span>
           <span style="font-family:var(--serif-display); font-size:22px; font-style:italic;">${allShows}</span>
           ${milestoneBadgeHtml(allShows)}
         </div>
@@ -9534,7 +9560,7 @@ function openActorModal(actor) {
     ${playedSection}
     ${Object.entries(byType).filter(([_,items])=>items.length>0).map(([type, items]) => `
       <div style="margin-bottom: 20px;">
-        <div style="font-family: var(--mono); font-size: 10px; color: var(--gold); letter-spacing: 0.24em; text-transform: uppercase; margin-bottom: 8px;">${type} · ${items.length}</div>
+        <div style="font-family: var(--mono); font-size: 10px; color: var(--gold); letter-spacing: 0.24em; text-transform: uppercase; margin-bottom: 8px;">${sceneTypeLabel(type)} · ${items.length}</div>
         ${items.map(it => `<div class="modal-history-item"><div class="who">${escapeHtml(it.scene.role)}</div><div class="when">${escapeHtml(it.when)}</div></div>`).join('')}
       </div>
     `).join('')}
@@ -9553,7 +9579,7 @@ function openRoleModal(sceneId) {
   state.visits.forEach(v => {
     v.entries.forEach(e => {
       if (e.sceneId === sceneId) {
-        encounters.push({ actor: entryActor(e, v), when: v.isLegacy ? 'Legacy 시드' : `#${numMap[v.id]} · ${v.date || '날짜 없음'}` });
+        encounters.push({ actor: entryActor(e, v), when: v.isLegacy ? L('legacySeed') : `#${numMap[v.id]} · ${v.date || L('hNoDate')}` });
       }
     });
   });
@@ -9573,27 +9599,27 @@ function openRoleModal(sceneId) {
 
   const content = `
     <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 24px; padding: 16px; background: var(--paper-raised); border: 1px solid var(--rule);">
-      <div><div style="font-family: var(--mono); font-size: 9px; color: var(--gold); letter-spacing: 0.2em;">총 관극</div><div style="font-family: var(--serif-display); font-size: 28px; font-style: italic;">${count}</div></div>
-      <div><div style="font-family: var(--mono); font-size: 9px; color: var(--gold); letter-spacing: 0.2em;">받을 확률</div><div style="font-family: var(--serif-display); font-size: 28px; font-style: italic;">${prob}%</div></div>
+      <div><div style="font-family: var(--mono); font-size: 9px; color: var(--gold); letter-spacing: 0.2em;">${L('modalTotalVisits')}</div><div style="font-family: var(--serif-display); font-size: 28px; font-style: italic;">${count}</div></div>
+      <div><div style="font-family: var(--mono); font-size: 9px; color: var(--gold); letter-spacing: 0.2em;">${L('modalReceiveProb')}</div><div style="font-family: var(--serif-display); font-size: 28px; font-style: italic;">${prob}%</div></div>
     </div>
     <div style="margin-bottom: 24px;">
-      <div style="font-family: var(--mono); font-size: 10px; color: var(--gold); letter-spacing: 0.24em; text-transform: uppercase; margin-bottom: 8px;">배우별 받은 횟수</div>
+      <div style="font-family: var(--mono); font-size: 10px; color: var(--gold); letter-spacing: 0.24em; text-transform: uppercase; margin-bottom: 8px;">${L('modalPerActorCount')}</div>
       ${allActors.map(a => {
         const c = byActor[a] || 0;
         const p = totalViews ? (c / totalViews * 100).toFixed(1) : '0.0';
         const isExtra = !poolSet.has(a);
-        const extraTag = isExtra ? `<span style="font-family:var(--mono);font-size:9px;color:var(--ink-faint);margin-left:5px;">구 풀</span>` : '';
+        const extraTag = isExtra ? `<span style="font-family:var(--mono);font-size:9px;color:var(--ink-faint);margin-left:5px;">${L('modalExPool')}</span>` : '';
         return `<div class="modal-history-item"><div class="who">${getActorDotHtml(a)}${escapeHtml(a)}${extraTag}</div><div class="when">${c} · ${p}%</div></div>`;
       }).join('')}
     </div>
     <div>
-      <div style="font-family: var(--mono); font-size: 10px; color: var(--gold); letter-spacing: 0.24em; text-transform: uppercase; margin-bottom: 8px;">인카운터 이력 (시간순)</div>
-      ${encounters.length === 0 ? '<div style="color: var(--ink-faint); font-style: italic;">아직 받지 못함</div>' :
+      <div style="font-family: var(--mono); font-size: 10px; color: var(--gold); letter-spacing: 0.24em; text-transform: uppercase; margin-bottom: 8px;">${L('modalEncHistory')}</div>
+      ${encounters.length === 0 ? '<div style="color: var(--ink-faint); font-style: italic;">' + L('modalNotReceived') + '</div>' :
         encounters.map(e => `<div class="modal-history-item"><div class="who">${getActorDotHtml(e.actor)}${escapeHtml(e.actor)}</div><div class="when">${escapeHtml(e.when)}</div></div>`).join('')}
     </div>
   `;
   $('#modalTitle').textContent = scene.role;
-  $('#modalSub').textContent = `${scene.type}${scene.linkedChar ? ' · ' + scene.linkedChar : ''} · ${scenePool(scene).length} cast members`;
+  $('#modalSub').textContent = `${sceneTypeLabel(scene.type)}${scene.linkedChar ? ' · ' + scene.linkedChar : ''} · ${scenePool(scene).length} cast members`;
   $('#modalContent').innerHTML = content;
   $('#modal').classList.add('open');
 }
