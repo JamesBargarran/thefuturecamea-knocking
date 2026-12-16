@@ -1791,6 +1791,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p>최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 도움말 · 사용법 팝업까지 확장</strong>했습니다 — 앱 소개·핵심 개념·빠른 시작·탭 안내·팁 전체를 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 대량 관극 엑셀(내보내기·템플릿·레거시)까지 확장</strong>했습니다 — 엑셀 설명, 열 제목·시트명·파일명·알림을 영어로 전환했습니다(업로드 인식은 한/영 모두 지원).</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 대량 관극 붙여넣기·미리보기까지 확장</strong>했습니다 — 붙여넣기 형식 안내·입력 예시, 매칭 미리보기(성공/실패·확정)와 장면 목록 도움말을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 대량 관극 기록(체크리스트)까지 확장</strong>했습니다 — 체크리스트 모드의 월별 필터·검색·펼치기, 회차 체크와 인카운터 선택, 공유/개인 배지, 관련 알림을 영어로 전환했습니다.</div></div>
@@ -4152,6 +4153,8 @@ const I18N = {
   xlHeadSceneName: { ko: '장면명', en: 'Scene name' },
   xlSheetSceneList: { ko: '장면목록', en: 'Scene list' },
   xlFileTemplate: { ko: '관극템플릿', en: 'watched_template' },
+  helpModalHtml: { ko: '     <div style="font-size:13px; line-height:1.7; color:var(--ink-dim);">       <p style="margin-bottom:12px;"><strong style="color:var(--ink);">이 앱은?</strong> McKithan Hotel(슬립 노 모어) 관극 기록 도구입니다. 공연 전체(시드)가 이미 들어있고, <strong>내가 본 회차와 인카운터</strong>을 표시·기록합니다.</p>       <div style="margin-bottom:12px;">         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">핵심 개념</div>         · <strong>시드 = 전체 공연</strong> (공식 캐스팅 포함, 이미 등록됨)<br>         · <strong>관극 = 내가 본 회차</strong> (체크하면 통계에 반영)<br>         · <strong>인카운터 = 그날 받은 1:1 / 인터랙션 / 워크아웃</strong> (배우는 그날 캐스팅에서 자동 채움)       </div>       <div style="margin-bottom:12px;">         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">빠른 시작</div>         <strong>대량 등록</strong> — 데이터 탭 → "대량 관극 기록" → 체크리스트에서 본 회차 체크 (또는 붙여넣기 / 엑셀).<br>         <strong>한 건 기록</strong> — 기록 탭 → 회차 선택 → 인카운터 장면 체크 → 저장 (관극 여부 팝업).       </div>       <div style="margin-bottom:12px;">         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">탭 안내</div>         · <strong>기록 / 회차</strong> 입력·조회 · <strong>맨덜리</strong> 3층 스핀오프<br>         · <strong>통계 / 배역 / 인터랙션 / 페어링</strong> 분석 (배역 탭 = 컴플리션 진행률)<br>         · <strong>캐스팅 / 장면 풀 / 퍼포머 / 색상</strong> 관리 · <strong>데이터</strong> 대량입력·백업       </div>       <div>         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">팁</div>         · 검색에 <code style="background:var(--paper-deep);border:1px solid var(--rule);padding:1px 5px;">Fate Witch = Haley Sung</code> 처럼 <strong>역할 = 배우 페어 검색</strong> 가능<br>         · 배우 이름 옆 점을 눌러 <strong>색상 태그</strong> · 상단 <strong>↶ UNDO</strong>로 되돌리기<br>         · 모든 기록은 이 브라우저 + 클라우드에 저장됩니다 (로그인 필요).       </div>     </div>', en: '     <div style="font-size:13px; line-height:1.7; color:var(--ink-dim);">       <p style="margin-bottom:12px;"><strong style="color:var(--ink);">What is this app?</strong> A viewing-record tool for McKithan Hotel (Sleep No More). The whole show (seed) is already loaded, and you mark and record <strong>the performances and encounters you saw</strong>.</p>       <div style="margin-bottom:12px;">         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">Core concepts</div>         · <strong>Seed = the whole show</strong> (official casting included, already registered)<br>         · <strong>Watched = performances you saw</strong> (checking reflects them in stats)<br>         · <strong>Encounter = the 1:1 / interaction / walkout you got that day</strong> (performers fill in from that day\'s casting)       </div>       <div style="margin-bottom:12px;">         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">Quick start</div>         <strong>Bulk</strong> — Data tab → "Bulk watched records" → check performances in the checklist (or Paste / Excel).<br>         <strong>One at a time</strong> — Record tab → pick a performance → check encounter scenes → Save (watched prompt).       </div>       <div style="margin-bottom:12px;">         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">Tabs</div>         · <strong>Record / Visits</strong> entry·lookup · <strong>Manderley</strong> 3rd-floor spin-off<br>         · <strong>Cast / Encounters / Interactions / Pairing</strong> analysis (Encounters tab = completion progress)<br>         · <strong>Casting / Scene pool / Performers / Tags</strong> management · <strong>Data</strong> bulk entry·backup       </div>       <div>         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">Tips</div>         · In search, <code style="background:var(--paper-deep);border:1px solid var(--rule);padding:1px 5px;">Fate Witch = Haley Sung</code> enables <strong>role = performer pair search</strong><br>         · Click the dot beside a performer for <strong>color tags</strong> · use <strong>↶ UNDO</strong> at top to revert<br>         · All records are saved to this browser + cloud (sign-in required).       </div>     </div>' },
+  helpTitle: { ko: '도움말 · 사용법', en: 'Help · Guide' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
@@ -11222,34 +11225,8 @@ async function importWatchExcel(file) {
 }
 
 function openHelp() {
-  const html = `
-    <div style="font-size:13px; line-height:1.7; color:var(--ink-dim);">
-      <p style="margin-bottom:12px;"><strong style="color:var(--ink);">이 앱은?</strong> McKithan Hotel(슬립 노 모어) 관극 기록 도구입니다. 공연 전체(시드)가 이미 들어있고, <strong>내가 본 회차와 인카운터</strong>을 표시·기록합니다.</p>
-      <div style="margin-bottom:12px;">
-        <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">핵심 개념</div>
-        · <strong>시드 = 전체 공연</strong> (공식 캐스팅 포함, 이미 등록됨)<br>
-        · <strong>관극 = 내가 본 회차</strong> (체크하면 통계에 반영)<br>
-        · <strong>인카운터 = 그날 받은 1:1 / 인터랙션 / 워크아웃</strong> (배우는 그날 캐스팅에서 자동 채움)
-      </div>
-      <div style="margin-bottom:12px;">
-        <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">빠른 시작</div>
-        <strong>대량 등록</strong> — 데이터 탭 → "대량 관극 기록" → 체크리스트에서 본 회차 체크 (또는 붙여넣기 / 엑셀).<br>
-        <strong>한 건 기록</strong> — 기록 탭 → 회차 선택 → 인카운터 장면 체크 → 저장 (관극 여부 팝업).
-      </div>
-      <div style="margin-bottom:12px;">
-        <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">탭 안내</div>
-        · <strong>기록 / 회차</strong> 입력·조회 · <strong>맨덜리</strong> 3층 스핀오프<br>
-        · <strong>통계 / 배역 / 인터랙션 / 페어링</strong> 분석 (배역 탭 = 컴플리션 진행률)<br>
-        · <strong>캐스팅 / 장면 풀 / 퍼포머 / 색상</strong> 관리 · <strong>데이터</strong> 대량입력·백업
-      </div>
-      <div>
-        <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">팁</div>
-        · 검색에 <code style="background:var(--paper-deep);border:1px solid var(--rule);padding:1px 5px;">Fate Witch = Haley Sung</code> 처럼 <strong>역할 = 배우 페어 검색</strong> 가능<br>
-        · 배우 이름 옆 점을 눌러 <strong>색상 태그</strong> · 상단 <strong>↶ UNDO</strong>로 되돌리기<br>
-        · 모든 기록은 이 브라우저 + 클라우드에 저장됩니다 (로그인 필요).
-      </div>
-    </div>`;
-  openModal('도움말 · 사용법', 'McKithan Hotel · Find My Records', html);
+  const html = L('helpModalHtml');
+  openModal(L('helpTitle'), 'McKithan Hotel · Find My Records', html);
 }
 $('#helpBtn') && $('#helpBtn').addEventListener('click', openHelp);
 
