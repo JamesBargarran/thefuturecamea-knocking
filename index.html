@@ -1500,28 +1500,28 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     </div>
 
     <div class="scene-pool-add admin-only">
-      <h4>새 장면 추가</h4>
-      <div class="hint">유형을 선택하고 배역명을 입력한 후 추가하세요. 추가 후 카드에서 배우를 채워 넣으세요.</div>
+      <h4 data-i18n="spAddNewSceneH">새 장면 추가</h4>
+      <div class="hint" data-i18n="spAddHint">유형을 선택하고 배역명을 입력한 후 추가하세요. 추가 후 카드에서 배우를 채워 넣으세요.</div>
       <div class="pool-add-row">
         <select id="newSceneType" class="narrow">
           <option value="1:1">1:1</option>
           <option value="인터랙션" data-i18n="typeInteraction">인터랙션</option>
           <option value="워크아웃" data-i18n="typeWalkout">워크아웃</option>
         </select>
-        <input type="text" id="newSceneName" placeholder="배역명 (예: Lady Macbeth 1:1)">
-        <button id="addNewScene">장면 추가</button>
+        <input type="text" id="newSceneName" placeholder="배역명 (예: Lady Macbeth 1:1)" data-i18n-ph="phNewSceneName">
+        <button id="addNewScene" data-i18n="spAddSceneBtn">장면 추가</button>
       </div>
     </div>
 
     <div class="scene-pool-header">
-      <input type="text" id="scenePoolSearch" placeholder="장면 검색…" style="flex: 1; min-width: 240px; background: var(--paper-deep); border: 1px solid var(--rule); color: var(--ink); font-family: var(--serif-body); padding: 8px 12px; font-size: 13px;">
+      <input type="text" id="scenePoolSearch" placeholder="장면 검색…" data-i18n-ph="phSceneSearch" style="flex: 1; min-width: 240px; background: var(--paper-deep); border: 1px solid var(--rule); color: var(--ink); font-family: var(--serif-body); padding: 8px 12px; font-size: 13px;">
       <select id="scenePoolFilter" style="background: var(--paper-deep); border: 1px solid var(--rule); color: var(--ink); font-family: var(--serif-body); padding: 8px 12px; font-size: 13px;">
         <option value="all" data-i18n="wordAll">전체</option>
         <option value="1:1">1:1</option>
         <option value="인터랙션" data-i18n="typeInteraction">인터랙션</option>
         <option value="워크아웃" data-i18n="typeWalkout">워크아웃</option>
       </select>
-      <button id="bulkSyncLinkedBtn" class="admin-only" style="background: var(--paper-raised); border: 1px solid var(--gold-dim); color: var(--gold); font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; padding: 8px 14px; cursor: pointer; white-space: nowrap;">장면 풀 일괄 동기화</button>
+      <button id="bulkSyncLinkedBtn" class="admin-only" style="background: var(--paper-raised); border: 1px solid var(--gold-dim); color: var(--gold); font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; padding: 8px 14px; cursor: pointer; white-space: nowrap;" data-i18n="spBulkSync">장면 풀 일괄 동기화</button>
     </div>
 
     <div class="scene-pool-grid" id="scenePoolGrid"></div>
@@ -1791,6 +1791,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p>최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 장면 풀 · Scenes 탭까지 확장</strong>했습니다 — 장면 추가/검색/필터, 조합 장면 편집(캐릭터 추가·조합 해제), 연결 배역, 삭제 확인창과 일괄 동기화 알림을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 배역 · Roles 탭까지 확장</strong>했습니다 — 진행도(배역/배우 기준), 장면 유형·미경험·배우 표시와 빈 화면 안내를 영어로 전환하고, 여러 탭 공용 컨트롤(기간 토글 전체/시즌별/연도별/월별, 유형 필터 드롭다운)도 함께 영어화했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 캐스팅보드 · Board 탭까지 확장</strong>했습니다 — 달력의 오늘·회차 선택, 교체 투입·미기록·공백 표시, 빈 화면 안내를 영어로 전환했습니다. 배역·배우 병기 이름은 원문을 유지합니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 퍼포머 · Performers 탭까지 확장</strong>했습니다 — 상태 필터(현 거주자·떠난 거주자·연출), 배우 카드의 체크인·체크아웃·상태·메모 라벨, 관리자 전용 추가·숨김·제거·사진 버튼과 안내 문구를 영어로 전환했습니다. 배우·배역명은 원문을 유지합니다.</div></div>
@@ -3869,6 +3870,35 @@ const I18N = {
   wordCast: { ko: '배우', en: 'Cast' },
   rolesUnseen: { ko: '미경험', en: 'Unseen' },
   wordUser: { ko: '사용자', en: 'User' },
+  spAddNewSceneH: { ko: '새 장면 추가', en: 'Add new scene' },
+  spAddHint: { ko: '유형을 선택하고 배역명을 입력한 후 추가하세요. 추가 후 카드에서 배우를 채워 넣으세요.', en: 'Pick a type, enter a role name, then add. Fill in performers on the card afterward.' },
+  phNewSceneName: { ko: '배역명 (예: Lady Macbeth 1:1)', en: 'Role name (e.g. Lady Macbeth 1:1)' },
+  spAddSceneBtn: { ko: '장면 추가', en: 'Add scene' },
+  phSceneSearch: { ko: '장면 검색…', en: 'Search scenes…' },
+  spBulkSync: { ko: '장면 풀 일괄 동기화', en: 'Sync all linked pools' },
+  spComposedHead: { ko: '조합 장면 · {n}개 캐릭터', en: 'Composite scene · {n} characters' },
+  spAddCharOpt: { ko: '— 캐릭터 추가 —', en: '— Add character —' },
+  spUnlink: { ko: '조합 해제', en: 'Unlink' },
+  spMakeComposed: { ko: '조합 장면으로 만들기', en: 'Make composite' },
+  wordComposite: { ko: '조합', en: 'Composite' },
+  spNoActors: { ko: '배우 없음', en: 'No performers' },
+  spNewEntry: { ko: '신규 입력', en: 'New entry' },
+  spExisting: { ko: '기존 배우', en: 'Existing' },
+  phAddActorName: { ko: '배우명 추가', en: 'Add performer name' },
+  optSelectActor: { ko: '— 배우 선택 —', en: '— Select performer —' },
+  spLinkedRole: { ko: '연결 배역', en: 'Linked role' },
+  optNone: { ko: '— 없음 —', en: '— None —' },
+  spComposedHint: { ko: '조합 장면의 배우 풀은 각 구성 캐릭터에서 자동으로 가져옵니다. 캐스팅 풀 편집 페이지에서 각 캐릭터의 풀을 관리하세요.', en: 'A composite scene draws its performer pool automatically from each component character. Manage each character\'s pool on the Casting Pool edit page.' },
+  spDeleteScene: { ko: '장면 삭제', en: 'Delete scene' },
+  cfmMakeComposed: { ko: '\'{role}\'을(를) 조합 장면으로 변환할까요?\n각 캐릭터를 추가하면 회차 기록 시 캐릭터별로 배우를 선택할 수 있게 됩니다.', en: 'Convert \'{role}\' into a composite scene?\nAfter adding characters, you can pick a performer per character when recording.' },
+  cfmDeleteSceneWithEntries: { ko: '\'{role}\' 장면을 삭제할까요?\n이미 기록된 {n}개의 인카운터은 보존되지만, 이 카드는 더 이상 표시되지 않습니다.', en: 'Delete the \'{role}\' scene?\nThe {n} recorded encounters are kept, but this card will no longer appear.' },
+  cfmDeleteScene: { ko: '\'{role}\' 장면을 삭제할까요?', en: 'Delete the \'{role}\' scene?' },
+  msgSceneAddedQuoted: { ko: '\'{name}\' 추가됨', en: '\'{name}\' added' },
+  msgSyncDone: { ko: '동기화 완료 — {scenes}개 장면 · 배우 +{actors}', en: 'Synced — {scenes} scenes · performers +{actors}' },
+  msgSyncRemovedOT: { ko: ' · 1회성 {n} 제거', en: ' · {n} one-timers removed' },
+  msgSyncSkipped: { ko: ' · 복합 {n}개 수동', en: ' · {n} composite left manual' },
+  msgSyncNothing: { ko: '동기화할 내용 없음 (이미 최신)', en: 'Nothing to sync (already up to date)' },
+  msgSyncSkippedCheck: { ko: ' · 복합 장면 {n}개는 수동 확인', en: ' · {n} composite scenes need manual review' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
@@ -8230,70 +8260,70 @@ function renderScenePool() {
     const composing = Array.isArray(s.composedOf);
     const composedRow = composing ? `
       <div style="background: rgba(139, 26, 26, 0.06); border: 1px solid var(--blood); padding: 8px 10px; margin: 8px 0; font-size: 12px;">
-        <div style="font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; color: var(--blood-bright); text-transform: uppercase; margin-bottom: 4px;">조합 장면 · ${s.composedOf.length}개 캐릭터</div>
+        <div style="font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; color: var(--blood-bright); text-transform: uppercase; margin-bottom: 4px;">${Lf('spComposedHead', { n: s.composedOf.length })}</div>
         <div style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center;">
           ${s.composedOf.map((cn, ci) => `
-            <span class="sp-actor-chip" style="border-color: var(--blood); color: var(--ink);">${escapeHtml(cn)}<span class="x" data-remove-component="${ci}" title="제거">×</span></span>
+            <span class="sp-actor-chip" style="border-color: var(--blood); color: var(--ink);">${escapeHtml(cn)}<span class="x" data-remove-component="${ci}" title="${L('wordRemove')}">×</span></span>
           `).join('')}
         </div>
         <div style="display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap;">
           <select data-add-component style="background: var(--paper-deep); border: 1px solid var(--rule); color: var(--ink); font-size: 11px; padding: 4px 8px; flex: 1; min-width: 120px;">
-            <option value="">— 캐릭터 추가 —</option>
+            <option value="">${L('spAddCharOpt')}</option>
             ${allCharNames.filter(cn => !s.composedOf.includes(cn)).map(cn => `<option value="${escapeHtml(cn)}">${escapeHtml(cn)}</option>`).join('')}
           </select>
-          <button data-add-component-btn style="background: var(--paper-raised); border: 1px solid var(--blood); color: var(--blood-bright); font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; padding: 4px 10px; cursor: pointer;">추가</button>
-          <button data-remove-composed style="background: transparent; border: 1px solid var(--rule); color: var(--ink-faint); font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; padding: 4px 10px; cursor: pointer;">조합 해제</button>
+          <button data-add-component-btn style="background: var(--paper-raised); border: 1px solid var(--blood); color: var(--blood-bright); font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; padding: 4px 10px; cursor: pointer;">${L('wordAdd')}</button>
+          <button data-remove-composed style="background: transparent; border: 1px solid var(--rule); color: var(--ink-faint); font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; padding: 4px 10px; cursor: pointer;">${L('spUnlink')}</button>
         </div>
       </div>
     ` : `
-      <button data-make-composed style="background: transparent; border: 1px dashed var(--rule); color: var(--ink-faint); font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; padding: 5px 10px; cursor: pointer; margin-top: 8px; text-transform: uppercase;">조합 장면으로 만들기</button>
+      <button data-make-composed style="background: transparent; border: 1px dashed var(--rule); color: var(--ink-faint); font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; padding: 5px 10px; cursor: pointer; margin-top: 8px; text-transform: uppercase;">${L('spMakeComposed')}</button>
     `;
 
     return `
       <div class="scene-pool-card" data-scene="${s.id}">
         <div class="sp-name-row">
           <div class="sp-name"><input type="text" value="${escapeHtml(s.role)}" data-edit-name ${currentUserIsAdmin ? '' : 'readonly'}></div>
-          <div class="sp-type">${s.type}${composed ? ' · 조합' : ''}${s.userAdded ? '<span class="user-added-tag">USER</span>' : ''}</div>
+          <div class="sp-type">${sceneTypeLabel(s.type)}${composed ? ' · ' + L('wordComposite') : ''}${s.userAdded ? '<span class="user-added-tag">USER</span>' : ''}</div>
         </div>
         ${composedRow}
         ${!composing ? `
           <div class="sp-actors">
             ${s.actors.map(a => `
-              <span class="sp-actor-chip">${escapeHtml(a)}<span class="x" data-remove-actor="${escapeHtml(a)}" title="제거">×</span></span>
-            `).join('') || '<span style="color: var(--ink-faint); font-style: italic; font-size: 12px;">배우 없음</span>'}
+              <span class="sp-actor-chip">${escapeHtml(a)}<span class="x" data-remove-actor="${escapeHtml(a)}" title="${L('wordRemove')}">×</span></span>
+            `).join('') || '<span style="color: var(--ink-faint); font-style: italic; font-size: 12px;">' + L('spNoActors') + '</span>'}
           </div>
           <div class="add-mode-toggle">
-            <button class="${addMode === 'manual' ? 'active' : ''}" data-sp-add-mode="manual">신규 입력</button>
-            <button class="${addMode === 'dropdown' ? 'active' : ''}" data-sp-add-mode="dropdown">기존 배우</button>
+            <button class="${addMode === 'manual' ? 'active' : ''}" data-sp-add-mode="manual">${L('spNewEntry')}</button>
+            <button class="${addMode === 'dropdown' ? 'active' : ''}" data-sp-add-mode="dropdown">${L('spExisting')}</button>
           </div>
           ${addMode === 'manual' ? `
             <div class="sp-controls">
-              <input type="text" placeholder="배우명 추가" data-sp-add-name>
-              <button data-sp-action="add-manual">추가</button>
+              <input type="text" placeholder="${L('phAddActorName')}" data-sp-add-name>
+              <button data-sp-action="add-manual">${L('wordAdd')}</button>
             </div>
           ` : `
             <div class="sp-controls">
               <select data-sp-add-existing>
-                <option value="">— 배우 선택 —</option>
+                <option value="">${L('optSelectActor')}</option>
                 ${candidates.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('')}
               </select>
-              <button data-sp-action="add-existing">추가</button>
+              <button data-sp-action="add-existing">${L('wordAdd')}</button>
             </div>
           `}
           <div class="admin-only" style="margin-top: 10px; border-top: 1px dotted var(--rule); padding-top: 8px;">
-            <div style="font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; color: var(--ink-faint); text-transform: uppercase; margin-bottom: 4px;">연결 배역</div>
+            <div style="font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; color: var(--ink-faint); text-transform: uppercase; margin-bottom: 4px;">${L('spLinkedRole')}</div>
             <select data-linked-char style="width: 100%; background: var(--paper-deep); border: 1px solid var(--rule); color: var(--ink); font-family: var(--serif-body); font-size: 12px; padding: 5px 8px;">
-              <option value="">— 없음 —</option>
+              <option value="">${L('optNone')}</option>
               ${allCharNames.map(cn => `<option value="${escapeHtml(cn)}"${s.linkedChar === cn ? ' selected' : ''}>${escapeHtml(cn)}</option>`).join('')}
             </select>
           </div>
         ` : `
-          <div style="font-size: 11px; color: var(--ink-faint); font-style: italic; margin-top: 6px;">조합 장면의 배우 풀은 각 구성 캐릭터에서 자동으로 가져옵니다. 캐스팅 풀 편집 페이지에서 각 캐릭터의 풀을 관리하세요.</div>
+          <div style="font-size: 11px; color: var(--ink-faint); font-style: italic; margin-top: 6px;">${L('spComposedHint')}</div>
         `}
-        <button class="sp-delete" data-sp-delete>장면 삭제</button>
+        <button class="sp-delete" data-sp-delete>${L('spDeleteScene')}</button>
       </div>
     `;
-  }).join('') || '<div style="padding: 40px; text-align: center; color: var(--ink-faint); font-style: italic; grid-column: 1 / -1;">검색 결과 없음</div>';
+  }).join('') || '<div style="padding: 40px; text-align: center; color: var(--ink-faint); font-style: italic; grid-column: 1 / -1;">' + L('scNoResults') + '</div>';
 
   $$('.scene-pool-card').forEach(card => {
     const sceneId = card.dataset.scene;
@@ -8319,7 +8349,7 @@ function renderScenePool() {
         saveState();
         queueScenePush(scene.id);
         renderScenePool();
-        showToast(`${actor} 제거됨`);
+        showToast(Lf('msgPerfRemoved', { actor }));
       });
     });
 
@@ -8340,7 +8370,7 @@ function renderScenePool() {
         saveState();
         queueScenePush(scene.id);
         renderScenePool();
-        showToast(`${name} 추가됨`);
+        showToast(Lf('msgPerfAdded', { name }));
       });
     }
     const addE = $('button[data-sp-action="add-existing"]', card);
@@ -8353,7 +8383,7 @@ function renderScenePool() {
         saveState();
         queueScenePush(scene.id);
         renderScenePool();
-        showToast(`${name} 추가됨`);
+        showToast(Lf('msgPerfAdded', { name }));
       });
     }
 
@@ -8372,7 +8402,7 @@ function renderScenePool() {
     const makeComposed = $('button[data-make-composed]', card);
     if (makeComposed) {
       makeComposed.addEventListener('click', () => {
-        if (!confirm(`'${scene.role}'을(를) 조합 장면으로 변환할까요?\n각 캐릭터를 추가하면 회차 기록 시 캐릭터별로 배우를 선택할 수 있게 됩니다.`)) return;
+        if (!confirm(Lf('cfmMakeComposed', { role: scene.role }))) return;
         scene.composedOf = [];
         saveState();
         queueScenePush(scene.id);
@@ -8403,7 +8433,7 @@ function renderScenePool() {
         saveState();
         queueScenePush(scene.id);
         renderScenePool();
-        showToast(`${cn} 추가됨`);
+        showToast(Lf('msgPerfAdded', { name: cn }));
       });
     }
 
@@ -8423,8 +8453,8 @@ function renderScenePool() {
       const entriesCount = state.visits.reduce((sum, v) =>
         sum + v.entries.filter(e => e.sceneId === sceneId).length, 0);
       const msg = entriesCount > 0
-        ? `'${scene.role}' 장면을 삭제할까요?\n이미 기록된 ${entriesCount}개의 인카운터은 보존되지만, 이 카드는 더 이상 표시되지 않습니다.`
-        : `'${scene.role}' 장면을 삭제할까요?`;
+        ? Lf('cfmDeleteSceneWithEntries', { role: scene.role, n: entriesCount })
+        : Lf('cfmDeleteScene', { role: scene.role });
       if (!confirm(msg)) return;
       state.scenes = state.scenes.filter(s => s.id !== sceneId);
       if (SEED_DATA.scenes.some(ss => ss.id === sceneId)) addDeletedSceneId(sceneId);  // remember so the seed won't re-add it
@@ -8457,7 +8487,7 @@ $('#addNewScene').addEventListener('click', () => {
   queueScenePush(newId);
   $('#newSceneName').value = '';
   renderScenePool();
-  showToast(`'${name}' 추가됨`);
+  showToast(Lf('msgSceneAddedQuoted', { name }));
 });
 
 // ============ PAIRING ============
@@ -11855,9 +11885,9 @@ function bulkSyncLinkedScenes() {
   if (syncedScenes > 0) {
     saveState();
     renderScenePool();
-    showToast(`동기화 완료 — ${syncedScenes}개 장면 · 배우 +${syncedActors}${removedOT ? ` · 1회성 ${removedOT} 제거` : ''}${skippedAmbiguous ? ` · 복합 ${skippedAmbiguous}개 수동` : ''}`);
+    showToast(Lf('msgSyncDone', { scenes: syncedScenes, actors: syncedActors }) + (removedOT ? Lf('msgSyncRemovedOT', { n: removedOT }) : '') + (skippedAmbiguous ? Lf('msgSyncSkipped', { n: skippedAmbiguous }) : ''));
   } else {
-    showToast(`동기화할 내용 없음 (이미 최신)${skippedAmbiguous ? ` · 복합 장면 ${skippedAmbiguous}개는 수동 확인` : ''}`);
+    showToast(L('msgSyncNothing') + (skippedAmbiguous ? Lf('msgSyncSkippedCheck', { n: skippedAmbiguous }) : ''));
   }
 }
 
