@@ -1246,10 +1246,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     </div>
 
     <div class="history-controls">
-      <input type="text" id="mandSearch" placeholder="배우·배역·메모 검색 — 또는 ‘Host = 박상하’ 페어 검색" style="flex: 1; min-width: 240px;">
+      <input type="text" id="mandSearch" placeholder="배우·배역·메모 검색 — 또는 ‘Host = 박상하’ 페어 검색" data-i18n-ph="phMandSearch" style="flex: 1; min-width: 240px;">
       <select id="mandSort">
-        <option value="desc">최신순</option>
-        <option value="asc">오래된순</option>
+        <option value="desc" data-i18n="sortDesc">최신순</option>
+        <option value="asc" data-i18n="sortAsc">오래된순</option>
       </select>
     </div>
 
@@ -1791,6 +1791,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p>최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 맨덜리 · Manderley 탭까지 확장</strong>했습니다 — 회차 표시/해제, 맨덜리바 술 시중·3:1 인카운터 추가, 편집·검색·정렬 컨트롤과 확인창을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 장면 풀 · Scenes 탭까지 확장</strong>했습니다 — 장면 추가/검색/필터, 조합 장면 편집(캐릭터 추가·조합 해제), 연결 배역, 삭제 확인창과 일괄 동기화 알림을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 배역 · Roles 탭까지 확장</strong>했습니다 — 진행도(배역/배우 기준), 장면 유형·미경험·배우 표시와 빈 화면 안내를 영어로 전환하고, 여러 탭 공용 컨트롤(기간 토글 전체/시즌별/연도별/월별, 유형 필터 드롭다운)도 함께 영어화했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 캐스팅보드 · Board 탭까지 확장</strong>했습니다 — 달력의 오늘·회차 선택, 교체 투입·미기록·공백 표시, 빈 화면 안내를 영어로 전환했습니다. 배역·배우 병기 이름은 원문을 유지합니다.</div></div>
@@ -3899,6 +3900,26 @@ const I18N = {
   msgSyncSkipped: { ko: ' · 복합 {n}개 수동', en: ' · {n} composite left manual' },
   msgSyncNothing: { ko: '동기화할 내용 없음 (이미 최신)', en: 'Nothing to sync (already up to date)' },
   msgSyncSkippedCheck: { ko: ' · 복합 장면 {n}개는 수동 확인', en: ' · {n} composite scenes need manual review' },
+  wordDone: { ko: '완료', en: 'Done' },
+  mandEmpty: { ko: '아직 The Manderley Experience로 관람한 회차가 없습니다.<br>아래에서 관람한 공연 회차를 골라 표시해 보세요.', en: 'No performances watched as The Manderley Experience yet.<br>Pick a performance you watched below and mark it.' },
+  mandNoEnc: { ko: '기록된 인카운터 없음', en: 'No encounters recorded' },
+  mandDeletedScene: { ko: '(삭제된 장면)', en: '(deleted scene)' },
+  mandDrinkBtn: { ko: '＋ 맨덜리바 술 시중', en: '＋ Manderley Bar drink service' },
+  mandTrioBtn: { ko: '＋ 맨덜리바 3 : 1', en: '＋ Manderley Bar 3 : 1' },
+  mandNeedHost: { ko: '이 회차의 Host 캐스팅을 먼저 입력하세요', en: 'Enter this night\'s Host casting first' },
+  mandNeedTrio: { ko: 'Host · Woman in Bar · Man in Bar 캐스팅이 모두 필요합니다', en: 'Needs Host · Woman in Bar · Man in Bar casting' },
+  mandEditing: { ko: '편집 중', en: 'Editing' },
+  mandEditEnc: { ko: '인카운터 편집', en: 'Edit encounters' },
+  ttlMandUnflag: { ko: '이 회차의 Manderley 관람 표시를 해제합니다', en: 'Remove this performance\'s Manderley-watched mark' },
+  mandUnflag: { ko: '표시 해제', en: 'Unmark' },
+  mandNoToMark: { ko: '표시할 회차 없음', en: 'No performances to mark' },
+  mandMarkBtn: { ko: '＋ The Manderley Experience로 표시', en: '＋ Mark as The Manderley Experience' },
+  phMandSearch: { ko: '배우·배역·메모 검색 — 또는 ‘Host = 박상하’ 페어 검색', en: 'Search performer·role·note — or pair like ‘Host = 박상하’' },
+  cfmMandUnflag: { ko: '{date} 회차의 The Manderley Experience 관람 표시를 해제할까요? (인카운터 기록은 유지됩니다)', en: 'Remove the Manderley-watched mark from the {date} performance? (Encounter records are kept)' },
+  undoMarkManderley: { ko: 'Manderley 관람 표시', en: 'Mark as Manderley' },
+  undoMandUnflag: { ko: 'Manderley 표시 해제', en: 'Unmark Manderley' },
+  undoMandAddEnc: { ko: 'Manderley 인카운터 추가', en: 'Add Manderley encounter' },
+  undoMandDelEnc: { ko: 'Manderley 인카운터 삭제', en: 'Delete Manderley encounter' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
@@ -5014,7 +5035,7 @@ function renderManderley() {
   if (visits.length === 0) {
     list.innerHTML = term
       ? `<div style="color: var(--ink-faint); padding: 40px; font-style: italic; text-align: center;">${L('hNoMatch')}</div>`
-      : `<div style="color: var(--ink-faint); padding: 48px 24px; font-style: italic; text-align: center;">아직 The Manderley Experience로 관람한 회차가 없습니다.<br>아래에서 관람한 공연 회차를 골라 표시해 보세요.</div>`;
+      : `<div style="color: var(--ink-faint); padding: 48px 24px; font-style: italic; text-align: center;">${L('mandEmpty')}</div>`;
     renderMandPicker();
     return;
   }
@@ -5022,10 +5043,10 @@ function renderManderley() {
   list.innerHTML = visits.map(v => {
     const isEditing = mandEditMode === v.id;
     const entriesHtml = (v.entries || []).length === 0
-      ? `<div style="color: var(--ink-faint); font-style: italic; font-size: 13px; padding: 4px 0;">기록된 인카운터 없음</div>`
+      ? `<div style="color: var(--ink-faint); font-style: italic; font-size: 13px; padding: 4px 0;">${L('mandNoEnc')}</div>`
       : (v.entries || []).map((e, idx) => {
           const scene = getSceneById(e.sceneId);
-          const roleName = scene ? scene.role : '(삭제된 장면)';
+          const roleName = scene ? scene.role : L('mandDeletedScene');
           const ea = entryActor(e, v);
           return `<div class="visit-entry">
             <span class="role">${escapeHtml(roleName)}</span>
@@ -5055,20 +5076,20 @@ function renderManderley() {
         <div style="margin-top:14px; padding-top:14px; border-top:1px dashed var(--rule); display:flex; flex-direction:column; gap:10px;">
           <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
             <button class="mini-btn mand-add-fixed" data-vid="${escapeHtml(v.id)}" data-scene="i31"
-              style="${drinkReady ? '' : 'opacity:0.5;'}">＋ 맨덜리바 술 시중</button>
+              style="${drinkReady ? '' : 'opacity:0.5;'}">${L('mandDrinkBtn')}</button>
             <span style="font-family:var(--mono); font-size:11px; color:var(--ink-dim);">
-              ${drinkReady ? `Host · ${escapeHtml(drinkActor)}` : '이 회차의 Host 캐스팅을 먼저 입력하세요'}
+              ${drinkReady ? `Host · ${escapeHtml(drinkActor)}` : L('mandNeedHost')}
             </span>
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
             <button class="mini-btn mand-add-fixed" data-vid="${escapeHtml(v.id)}" data-scene="o31"
-              style="${trioReady ? '' : 'opacity:0.5;'}">＋ 맨덜리바 3 : 1</button>
+              style="${trioReady ? '' : 'opacity:0.5;'}">${L('mandTrioBtn')}</button>
             <span style="font-family:var(--mono); font-size:11px; color:var(--ink-dim);">
-              ${trioReady ? escapeHtml(trioActors) : 'Host · Woman in Bar · Man in Bar 캐스팅이 모두 필요합니다'}
+              ${trioReady ? escapeHtml(trioActors) : L('mandNeedTrio')}
             </span>
           </div>
           <div style="display:flex; justify-content:flex-end;">
-            <button class="mini-btn mand-edit-done" data-vid="${escapeHtml(v.id)}">완료</button>
+            <button class="mini-btn mand-edit-done" data-vid="${escapeHtml(v.id)}">${L('wordDone')}</button>
           </div>
         </div>`;
     }
@@ -5083,8 +5104,8 @@ function renderManderley() {
             <div style="font-family:var(--mono); font-size:11px; color:var(--ink-faint); margin-top:4px;">${(v.entries||[]).length} encounters${v.notes ? ' · ' + escapeHtml(v.notes) : ''}</div>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;" data-auth-only>
-            <button class="mini-btn mand-edit" data-vid="${escapeHtml(v.id)}">${isEditing ? '편집 중' : '인카운터 편집'}</button>
-            <button class="mini-btn mand-unflag" data-vid="${escapeHtml(v.id)}" title="이 회차의 Manderley 관람 표시를 해제합니다">표시 해제</button>
+            <button class="mini-btn mand-edit" data-vid="${escapeHtml(v.id)}">${isEditing ? L('mandEditing') : L('mandEditEnc')}</button>
+            <button class="mini-btn mand-unflag" data-vid="${escapeHtml(v.id)}" title="${L('ttlMandUnflag')}">${L('mandUnflag')}</button>
           </div>
         </div>
         <div style="margin-top:12px;">${entriesHtml}</div>
@@ -5107,12 +5128,12 @@ function renderMandPicker() {
   const numMap = getVisitNumMap();
   const opts = candidates.map(v => {
     const num = '#' + (numMap[v.id] || '?');
-    const label = `${num} · ${v.date || '날짜 없음'}${v.matinee ? ' ' + v.matinee : ''}`;
+    const label = `${num} · ${v.date || L('hNoDate')}${v.matinee ? ' ' + v.matinee : ''}`;
     return `<option value="${escapeHtml(v.id)}">${escapeHtml(label)}</option>`;
   }).join('');
   picker.innerHTML = `
-    <select id="mandPickSelect" style="flex:1; min-width:220px;">${opts || '<option value="">표시할 회차 없음</option>'}</select>
-    <button class="mini-btn" id="mandPickGo" style="padding:8px 16px;">＋ The Manderley Experience로 표시</button>`;
+    <select id="mandPickSelect" style="flex:1; min-width:220px;">${opts || '<option value="">' + L('mandNoToMark') + '</option>'}</select>
+    <button class="mini-btn" id="mandPickGo" style="padding:8px 16px;">${L('mandMarkBtn')}</button>`;
   const goBtn = $('#mandPickGo');
   if (goBtn) goBtn.addEventListener('click', () => {
     if (guardGuest()) return;
@@ -5121,7 +5142,7 @@ function renderMandPicker() {
     if (!vid) { showToast(L('msgSelectPerfToMark')); return; }
     const v = state.visits.find(x => x.id === vid);
     if (!v) return;
-    snapshotForUndo('Manderley 관람 표시');
+    snapshotForUndo(L('undoMarkManderley'));
     v.watchedAsManderley = true;
     v.isWatched = true;
     touchVisit(v);
@@ -5328,8 +5349,8 @@ function wireManderleyCardEvents() {
     if (guardGuest()) return;
     const v = state.visits.find(x => x.id === b.dataset.vid);
     if (!v) return;
-    if (!confirm(`${v.date} 회차의 The Manderley Experience 관람 표시를 해제할까요? (인카운터 기록은 유지됩니다)`)) return;
-    snapshotForUndo('Manderley 표시 해제');
+    if (!confirm(Lf('cfmMandUnflag', { date: v.date }))) return;
+    snapshotForUndo(L('undoMandUnflag'));
     v.watchedAsManderley = false;
     touchVisit(v);
     queueManderleyPush(v);
@@ -5360,7 +5381,7 @@ function wireManderleyCardEvents() {
     if ((v.entries || []).some(e => e.sceneId === sceneId && e.actor === actor)) {
       showToast(L('msgEncounterExists')); return;
     }
-    snapshotForUndo('Manderley 인카운터 추가');
+    snapshotForUndo(L('undoMandAddEnc'));
     v.entries = [...(v.entries || []), { sceneId, actor }];
     touchVisit(v);
     queueManderleyPush(v);
@@ -5373,7 +5394,7 @@ function wireManderleyCardEvents() {
     const v = state.visits.find(x => x.id === b.dataset.vid);
     if (!v) return;
     const idx = parseInt(b.dataset.eidx);
-    snapshotForUndo('Manderley 인카운터 삭제');
+    snapshotForUndo(L('undoMandDelEnc'));
     v.entries.splice(idx, 1);
     touchVisit(v);
     queueManderleyPush(v);
@@ -6132,7 +6153,7 @@ function renderHistory() {
       if (guardGuest()) return;
       const v = state.visits.find(x => x.id === b.dataset.mandOn);
       if (!v) return;
-      snapshotForUndo('Manderley 관람 표시');
+      snapshotForUndo(L('undoMarkManderley'));
       v.watchedAsManderley = true;
       v.isWatched = true;
       touchVisit(v);
@@ -6149,7 +6170,7 @@ function renderHistory() {
       if (guardGuest()) return;
       const v = state.visits.find(x => x.id === b.dataset.mandOff);
       if (!v) return;
-      snapshotForUndo('Manderley 표시 해제');
+      snapshotForUndo(L('undoMandUnflag'));
       v.watchedAsManderley = false;
       touchVisit(v);
       queueManderleyPush(v);
