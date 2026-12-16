@@ -1791,6 +1791,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p>최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 대량 관극 엑셀(내보내기·템플릿·레거시)까지 확장</strong>했습니다 — 엑셀 설명, 열 제목·시트명·파일명·알림을 영어로 전환했습니다(업로드 인식은 한/영 모두 지원).</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 대량 관극 붙여넣기·미리보기까지 확장</strong>했습니다 — 붙여넣기 형식 안내·입력 예시, 매칭 미리보기(성공/실패·확정)와 장면 목록 도움말을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 대량 관극 기록(체크리스트)까지 확장</strong>했습니다 — 체크리스트 모드의 월별 필터·검색·펼치기, 회차 체크와 인카운터 선택, 공유/개인 배지, 관련 알림을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 개요 · Overview 탭과 데이터 작업 알림까지 확장</strong>했습니다 — 개요 소개문, 배역 이름 병합(미리보기·확인), 엑셀 내려받기/가져오기 알림을 영어로 전환했습니다.</div></div>
@@ -4128,6 +4129,29 @@ const I18N = {
   bwNothingParse: { ko: '해석할 내용이 없습니다.', en: 'Nothing to parse.' },
   bwApplyBtn: { ko: '확정 · {n}회차 반영', en: 'Apply · {n} performances' },
   wordCancel: { ko: '취소', en: 'Cancel' },
+  xlHeadSession: { ko: '회차', en: 'Session' },
+  xlHeadEncCount: { ko: '인카운터수', en: 'Encounters' },
+  xlHeadEncList: { ko: '인카운터 (장면 = 배우)', en: 'Encounters (scene = performer)' },
+  xlSheetWatch: { ko: '관극기록', en: 'Watched records' },
+  xlFileWatch: { ko: '관극기록', en: 'watched_records' },
+  msgXlsxWatchDone: { ko: '엑셀 {n}회차 다운로드', en: 'Excel downloaded · {n} performances' },
+  xlHeadKind: { ko: '유형', en: 'Type' },
+  xlHeadScene: { ko: '장면 (배역)', en: 'Scene (role)' },
+  xlHeadActor: { ko: '배우', en: 'Performer' },
+  xlHeadLegacyCnt: { ko: '레거시 횟수', en: 'Legacy count' },
+  wordSum: { ko: '합계', en: 'Total' },
+  xlCumWatched: { ko: '누적 관극(totalViews)', en: 'Cumulative watched (totalViews)' },
+  xlSheetLegacy: { ko: '레거시 데이터', en: 'Legacy data' },
+  xlFileLegacy: { ko: '레거시데이터', en: 'legacy_data' },
+  msgLegacyDone: { ko: '레거시 {rows}행 · 합계 {sum} 다운로드', en: 'Legacy: {rows} rows · total {sum} downloaded' },
+  bwExcelModeDesc: { ko: '<strong>가장 쉬운 방법</strong> — 템플릿을 내려받으면 <strong>모든 회차가 이미 #번호·날짜·회차까지 적혀</strong> 있습니다. 본 회차 줄의 <code>관극</code> 칸에 <strong>O</strong>만 찍고(그날 본 장면이 있으면 <code>인카운터</code> 칸에 쉼표로), 업로드하세요.<br>빈칸은 건드리지 않습니다(관극 표시 <strong>추가만</strong>). 배우는 그날 캐스팅에서 자동 채움. 업로드 후 미리보기 → 확정.', en: '<strong>Easiest way</strong> — download the template and <strong>every performance already has its #number·date·session filled in</strong>. Just put an <strong>O</strong> in the <code>Watched</code> column of performances you saw (if you saw scenes that day, add them comma-separated in the <code>Encounters</code> column), then upload.<br>Blanks are left untouched (watched marks are <strong>only added</strong>). Performers fill in from that day\'s casting. After uploading, preview → apply.' },
+  bwTemplateDownload: { ko: '관극 템플릿 다운로드', en: 'Download watched template' },
+  bwExcelUpload: { ko: '엑셀 업로드', en: 'Upload Excel' },
+  xlHeadEncComma: { ko: '인카운터 (쉼표로 여러 개)', en: 'Encounters (comma-separated)' },
+  xlHeadSceneType: { ko: '장면 유형', en: 'Scene type' },
+  xlHeadSceneName: { ko: '장면명', en: 'Scene name' },
+  xlSheetSceneList: { ko: '장면목록', en: 'Scene list' },
+  xlFileTemplate: { ko: '관극템플릿', en: 'watched_template' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
@@ -11059,23 +11083,23 @@ async function exportBulkWatchExcel() {
     term === '#' + numMap[v.id] ||
     String(numMap[v.id]) === term ||
     (v.matinee || '').includes(term));
-  const rows = [['#', '날짜', '회차', '관극', '인카운터수', '인카운터 (장면 = 배우)']];
+  const rows = [['#', L('xlHeadDate'), L('xlHeadSession'), L('wordWatched'), L('xlHeadEncCount'), L('xlHeadEncList')]];
   visits.forEach(v => {
     const encs = (v.entries || []).map(e => {
       const sc = getSceneById(e.sceneId);
-      const role = sc ? sc.role : '(삭제된 장면)';
+      const role = sc ? sc.role : L('mandDeletedScene');
       const ea = entryActor(e, v);
       return ea ? `${role} = ${ea}` : role;
     });
-    rows.push([numMap[v.id], v.date || '', v.matinee || '', v.isWatched ? '관극' : '', encs.length, encs.join(' ; ')]);
+    rows.push([numMap[v.id], v.date || '', v.matinee || '', v.isWatched ? L('wordWatched') : '', encs.length, encs.join(' ; ')]);
   });
   const ws = XLSX.utils.aoa_to_sheet(rows);
   ws['!cols'] = [{ wch: 6 }, { wch: 12 }, { wch: 8 }, { wch: 8 }, { wch: 8 }, { wch: 80 }];
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, '관극기록');
+  XLSX.utils.book_append_sheet(wb, ws, L('xlSheetWatch'));
   const label = bwMonthFilter || 'all';
-  XLSX.writeFile(wb, `mckithan_관극기록_${label}_${new Date().toISOString().slice(0, 10)}.xlsx`);
-  showToast(`엑셀 ${visits.length}회차 다운로드`);
+  XLSX.writeFile(wb, `mckithan_${L('xlFileWatch')}_${label}_${new Date().toISOString().slice(0, 10)}.xlsx`);
+  showToast(Lf('msgXlsxWatchDone', { n: visits.length }));
 }
 
 // 레거시 데이터(회차별로 분리되지 않은 누적 관극) → 장면×배우×횟수 엑셀
@@ -11094,31 +11118,27 @@ async function exportLegacyExcel() {
   const sum = rows.reduce((n, r) => n + r.cnt, 0);
   const legacyVisit = (state.visits || []).find(v => v.isLegacy);
   const totalViews = legacyVisit ? (legacyVisit.legacyViewCount || 0) : 0;
-  const aoa = [['유형', '장면 (배역)', '배우', '레거시 횟수']];
+  const aoa = [[L('xlHeadKind'), L('xlHeadScene'), L('xlHeadActor'), L('xlHeadLegacyCnt')]];
   rows.forEach(r => aoa.push([r.type, r.role, r.actor, r.cnt]));
   aoa.push([]);
-  aoa.push(['', '', '합계', sum]);
-  if (totalViews) aoa.push(['', '', '누적 관극(totalViews)', totalViews]);
+  aoa.push(['', '', L('wordSum'), sum]);
+  if (totalViews) aoa.push(['', '', L('xlCumWatched'), totalViews]);
   const ws = XLSX.utils.aoa_to_sheet(aoa);
   ws['!cols'] = [{ wch: 12 }, { wch: 34 }, { wch: 24 }, { wch: 12 }];
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, '레거시 데이터');
-  XLSX.writeFile(wb, `SNM_레거시데이터_${new Date().toISOString().slice(0, 10)}.xlsx`);
-  showToast(`레거시 ${rows.length}행 · 합계 ${sum} 다운로드`);
+  XLSX.utils.book_append_sheet(wb, ws, L('xlSheetLegacy'));
+  XLSX.writeFile(wb, `SNM_${L('xlFileLegacy')}_${new Date().toISOString().slice(0, 10)}.xlsx`);
+  showToast(Lf('msgLegacyDone', { rows: rows.length, sum }));
 }
 
 function renderBulkWatchExcel() {
   const wrap = $('#bulkWatchModeBody');
   if (!wrap) return;
   wrap.innerHTML = `
-    <div class="excel-desc" style="margin-bottom:10px;">
-      <strong>가장 쉬운 방법</strong> — 템플릿을 내려받으면 <strong>모든 회차가 이미 #번호·날짜·회차까지 적혀</strong> 있습니다.
-      본 회차 줄의 <code>관극</code> 칸에 <strong>O</strong>만 찍고(그날 본 장면이 있으면 <code>인카운터</code> 칸에 쉼표로), 업로드하세요.
-      <br>빈칸은 건드리지 않습니다(관극 표시 <strong>추가만</strong>). 배우는 그날 캐스팅에서 자동 채움. 업로드 후 미리보기 → 확정.
-    </div>
+    <div class="excel-desc" style="margin-bottom:10px;">${L('bwExcelModeDesc')}</div>
     <div class="excel-actions">
-      <button id="bwTemplateBtn">관극 템플릿 다운로드</button>
-      <button id="bwUploadBtn" class="primary">엑셀 업로드</button>
+      <button id="bwTemplateBtn">${L('bwTemplateDownload')}</button>
+      <button id="bwUploadBtn" class="primary">${L('bwExcelUpload')}</button>
       <input type="file" id="bwExcelFile" accept=".xlsx,.xls" style="display:none;">
     </div>
     <div class="preview-box" id="bulkWatchExcelPreview"></div>`;
@@ -11131,7 +11151,7 @@ async function downloadWatchTemplate() {
   try { await ensureXLSX(); } catch (_e) { showToast(L('msgXlsxLoadFailed')); return; }
   const numMap = getVisitNumMap();
   const visits = state.visits.filter(v => !v.isLegacy).sort(compareVisitsChrono);
-  const rows = [['관극', '#', '날짜', '회차', '인카운터 (쉼표로 여러 개)']];
+  const rows = [[L('wordWatched'), '#', L('xlHeadDate'), L('xlHeadSession'), L('xlHeadEncComma')]];
   visits.forEach(v => {
     const encs = (v.entries || []).map(e => { const sc = getSceneById(e.sceneId); return sc ? sc.role : ''; }).filter(Boolean);
     rows.push([v.isWatched ? 'O' : '', numMap[v.id], v.date || '', v.matinee || '', encs.join(', ')]);
@@ -11139,11 +11159,11 @@ async function downloadWatchTemplate() {
   const ws = XLSX.utils.aoa_to_sheet(rows);
   ws['!cols'] = [{ wch: 6 }, { wch: 6 }, { wch: 12 }, { wch: 8 }, { wch: 70 }];
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, '관극기록');
-  const refRows = [['장면 유형', '장면명']];
+  XLSX.utils.book_append_sheet(wb, ws, L('xlSheetWatch'));
+  const refRows = [[L('xlHeadSceneType'), L('xlHeadSceneName')]];
   state.scenes.forEach(s => refRows.push([s.type, s.role]));
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(refRows), '장면목록');
-  XLSX.writeFile(wb, `mckithan_관극템플릿_${new Date().toISOString().slice(0, 10)}.xlsx`);
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(refRows), L('xlSheetSceneList'));
+  XLSX.writeFile(wb, `mckithan_${L('xlFileTemplate')}_${new Date().toISOString().slice(0, 10)}.xlsx`);
   showToast(L('msgTemplateDownloadHint'));
 }
 
