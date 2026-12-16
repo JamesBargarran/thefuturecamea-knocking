@@ -1303,8 +1303,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
     <div class="actor-table">
       <div class="actor-table-header" id="actorTableHeader">
-        <div>#</div><div>색</div><div>배우 · Performer</div>
-        <div style="text-align:center;">횟수</div><div style="text-align:center;">확률</div>
+        <div>#</div><div data-i18n="statColColor">색</div><div data-i18n="statColPerformer">배우 · Performer</div>
+        <div style="text-align:center;" data-i18n="statColCount">횟수</div><div style="text-align:center;" data-i18n="statColProb">확률</div>
         <div></div><div></div>
       </div>
       <div id="actorRows"></div>
@@ -1791,6 +1791,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p>최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 통계 · Cast와 인터랙션 통계 · Interactions 탭까지 확장</strong>했습니다 — 월별 관극·인카운터 유형 차트, 퍼포머/인카운터 표의 열 제목(색·출연·출연률·횟수·확률)과 1회성 배지, 인터랙션 통계의 유형·요약·빈 화면 안내를 영어로 전환했습니다. 배우·배역 등 고유명사는 원문을 유지합니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 15</div><div class="update-text"><strong>영어 전환(EN)을 팀 · Teams와 시즌 결산 · Season Review 탭까지 확장</strong>했습니다 — 팀 로스터 · 배역별 보기, 스윙 풀, 시즌 추가/삭제 컨트롤, 검색창, 빈 화면 안내를 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 15</div><div class="update-text"><strong>영어 전환(EN)을 회차 · Visits 탭까지 확장</strong>했습니다 — 회차 카드의 관극·캐스팅·정보 수정 버튼과 배지, 빈 화면 안내, 달력, 캐스팅 편집 화면의 문구를 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 15</div><div class="update-text">일부 배역의 이름 표기와 정렬이 어긋나던 문제를 바로잡았습니다. 배역 순서는 이제 저장된 순번(sort_idx)을 따릅니다.</div></div>
@@ -3769,6 +3770,40 @@ const I18N = {
   reviewNoTeamLabel: { ko: '무팀 레귤러 · No Team', en: 'No-team Regulars' },
   reviewSwingLabel: { ko: '그 시즌 스윙 · Swing', en: 'Season swings' },
   reviewFinalizeBtn: { ko: '이 시즌 로스터 확정', en: 'Confirm this season roster' },
+  unitHoe: { ko: '회', en: '' },
+  chartMonthly: { ko: '월별 관극', en: 'Monthly viewings' },
+  chartNoData: { ko: '데이터 없음', en: 'No data' },
+  chartEncType: { ko: '인카운터 유형', en: 'Encounter types' },
+  statScopeWatched: { ko: '내 관극', en: 'My visits' },
+  statScopeAll: { ko: '전체 공연', en: 'All performances' },
+  statDetailWatched: { ko: '본 회차 수', en: 'Visits watched' },
+  statDetailAllPerf: { ko: '전체 공연 회차', en: 'Total performances' },
+  statDetailUniquePerf: { ko: '등장한 배우 수', en: 'Unique performers' },
+  statDetailTotalApp: { ko: '누적 출연 횟수', en: 'Total appearances' },
+  statColColor: { ko: '색', en: 'Color' },
+  statColPerformer: { ko: '배우 · Performer', en: 'Performer' },
+  statColShows: { ko: '출연', en: 'Shows' },
+  statColRate: { ko: '출연률', en: 'Rate' },
+  statColRoles: { ko: '맡은 배역', en: 'Roles played' },
+  statColCount: { ko: '횟수', en: 'Count' },
+  statColProb: { ko: '확률', en: 'Rate' },
+  oneTimer: { ko: '1회성', en: 'One-time' },
+  ttlChangeColor: { ko: '색 변경', en: 'Change color' },
+  ttlWatchlist: { ko: '워치리스트 찜', en: 'Watchlist' },
+  noDataYet: { ko: '아직 데이터가 없습니다', en: 'No data yet' },
+  statDetailTotalVisits: { ko: '총 관극 횟수', en: 'Total visits' },
+  statEncDetail: { ko: '{type} 누적 인카운터', en: 'Cumulative encounters · {type}' },
+  wordAll: { ko: '전체', en: 'All' },
+  statDetailAvgPerVisit: { ko: '관극당 평균', en: 'Avg per visit' },
+  ixAllActors: { ko: '전체 배우', en: 'All performers' },
+  ixType11: { ko: '1:1 원온원', en: '1:1 One-on-one' },
+  ixWithMe: { ko: '나와의 인카운터', en: 'Encounters with me' },
+  wordTotal: { ko: '총', en: 'Total' },
+  ixSectionCount: { ko: '{roles}개 배역 · 총 {total}회', en: '{roles} roles · {total} total' },
+  ixNoRecords: { ko: '기록 없음', en: 'No records' },
+  ixDateUnknown: { ko: '(날짜 미상)', en: '(date unknown)' },
+  ixNoneWithActor: { ko: '{actor}와의 기록된 인터랙션이 없습니다', en: 'No recorded interactions with {actor}' },
+  ixNoneRecorded: { ko: '기록된 인터랙션이 없습니다', en: 'No recorded interactions' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
@@ -6672,7 +6707,7 @@ function renderStatsCharts() {
   const bars = months.map(m => {
     const c = byMonth[m];
     const h = Math.round(c / maxM * 100);
-    return `<div class="chart-col" title="${m} \u00b7 ${c}\ud68c">
+    return `<div class="chart-col" title="${m} \u00b7 ${c}${L('unitHoe')}">
       <div class="chart-bar-wrap"><div class="chart-bar" style="height:${h}%;"></div></div>
       <div class="chart-cnt">${c}</div><div class="chart-mon">${m.slice(2)}</div></div>`;
   }).join('');
@@ -6688,15 +6723,15 @@ function renderStatsCharts() {
   });
   const donutBg = totalEnc ? `conic-gradient(${segs.join(', ')})` : 'var(--rule)';
   const legend = ['1:1', '인터랙션', '워크아웃'].map(k =>
-    `<div class="donut-leg"><span class="donut-dot" style="background:${colors[k]};"></span>${k} <strong>${tc[k]}</strong> (${totalEnc ? Math.round(tc[k] / totalEnc * 100) : 0}%)</div>`).join('');
+    `<div class="donut-leg"><span class="donut-dot" style="background:${colors[k]};"></span>${sceneTypeLabel(k)} <strong>${tc[k]}</strong> (${totalEnc ? Math.round(tc[k] / totalEnc * 100) : 0}%)</div>`).join('');
   el.innerHTML = `
     <div class="chart-block">
-      <div class="chart-title">월별 관극</div>
-      ${months.length ? `<div class="chart-bars">${bars}</div>` : '<div class="chart-empty">데이터 없음</div>'}
+      <div class="chart-title">${L('chartMonthly')}</div>
+      ${months.length ? `<div class="chart-bars">${bars}</div>` : '<div class="chart-empty">' + L('chartNoData') + '</div>'}
     </div>
     <div class="chart-block">
-      <div class="chart-title">인카운터 유형 · ${totalEnc}</div>
-      ${totalEnc ? `<div class="donut-wrap"><div class="donut" style="background:${donutBg};"></div><div class="donut-legend">${legend}</div></div>` : '<div class="chart-empty">데이터 없음</div>'}
+      <div class="chart-title">${L('chartEncType')} · ${totalEnc}</div>
+      ${totalEnc ? `<div class="donut-wrap"><div class="donut" style="background:${donutBg};"></div><div class="donut-legend">${legend}</div></div>` : '<div class="chart-empty">' + L('chartNoData') + '</div>'}
     </div>`;
 }
 
@@ -6724,20 +6759,20 @@ function renderPerformerStats() {
   const topPerformer = sorted[0];
   const totalAppearances = Object.values(stats).reduce((s, x) => s + x.perfCount, 0);
 
-  const scopeLabel = statsScope === 'watched' ? '내 관극' : '전체 공연';
+  const scopeLabel = statsScope === 'watched' ? L('statScopeWatched') : L('statScopeAll');
   const pBadge = periodBadge(statsPeriod);
   $('#topStats').innerHTML = `
-    <div class="stat-card"><div class="stat-num">${totalPerfDisplay}</div><div class="stat-label">${scopeLabel}${pBadge ? ' · ' + escapeHtml(pBadge) : ''}</div><div class="stat-detail">${statsScope === 'watched' ? '본 회차 수' : '전체 공연 회차'}</div></div>
-    <div class="stat-card"><div class="stat-num">${performerCount}</div><div class="stat-label">Performers</div><div class="stat-detail">등장한 배우 수</div></div>
-    <div class="stat-card"><div class="stat-num">${totalAppearances}</div><div class="stat-label">Appearances</div><div class="stat-detail">누적 출연 횟수</div></div>
+    <div class="stat-card"><div class="stat-num">${totalPerfDisplay}</div><div class="stat-label">${scopeLabel}${pBadge ? ' · ' + escapeHtml(pBadge) : ''}</div><div class="stat-detail">${statsScope === 'watched' ? L('statDetailWatched') : L('statDetailAllPerf')}</div></div>
+    <div class="stat-card"><div class="stat-num">${performerCount}</div><div class="stat-label">Performers</div><div class="stat-detail">${L('statDetailUniquePerf')}</div></div>
+    <div class="stat-card"><div class="stat-num">${totalAppearances}</div><div class="stat-label">Appearances</div><div class="stat-detail">${L('statDetailTotalApp')}</div></div>
     <div class="stat-card"><div class="stat-num">${topPerformer ? topPerformer[1].perfCount : 0}</div><div class="stat-label">Most Active</div><div class="stat-detail">${topPerformer ? escapeHtml(topPerformer[0]) : '—'}</div></div>
   `;
 
   // Update header for performer view
   $('#actorTableHeader').innerHTML = `
-    <div>#</div><div>색</div><div>배우 · Performer</div>
-    <div style="text-align:center;">출연</div><div style="text-align:center;">출연률</div>
-    <div></div><div style="text-align:left;">맡은 배역</div>
+    <div>#</div><div>${L('statColColor')}</div><div>${L('statColPerformer')}</div>
+    <div style="text-align:center;">${L('statColShows')}</div><div style="text-align:center;">${L('statColRate')}</div>
+    <div></div><div style="text-align:left;">${L('statColRoles')}</div>
   `;
 
   let rows = Object.entries(stats).filter(([_, s]) => s.perfCount > 0);
@@ -6771,15 +6806,15 @@ function renderPerformerStats() {
     return `
       <div class="actor-row${inWatchlist(name) ? ' wl-on' : ''}" data-actor="${escapeHtml(name)}" style="cursor:pointer;">
         <div class="rank">${i + 1}</div>
-        <div><span class="actor-swatch" style="${dotStyle}" data-tag-actor="${escapeHtml(name)}" title="색 변경"></span></div>
-        <div class="name">${escapeHtml(name)}${isOneTimer ? '<span class="one-timer">1회성</span>' : ''}<span class="wl-star${inWatchlist(name) ? ' on' : ''}" data-wl-actor="${escapeHtml(name)}" title="워치리스트 찜">★</span></div>
+        <div><span class="actor-swatch" style="${dotStyle}" data-tag-actor="${escapeHtml(name)}" title="${L('ttlChangeColor')}"></span></div>
+        <div class="name">${escapeHtml(name)}${isOneTimer ? '<span class="one-timer">' + L('oneTimer') + '</span>' : ''}<span class="wl-star${inWatchlist(name) ? ' on' : ''}" data-wl-actor="${escapeHtml(name)}" title="${L('ttlWatchlist')}">★</span></div>
         <div class="count">${s.perfCount}</div>
         <div class="prob">${prob}%</div>
         <div class="bar"><div class="bar-fill" style="transform: scaleX(${barW/100})"></div></div>
         <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">${roleSummary}${moreRoles}</div>
       </div>
     `;
-  }).join('') || '<div style="padding: 40px; text-align: center; color: var(--ink-faint); font-style: italic;">아직 데이터가 없습니다</div>';
+  }).join('') || '<div style="padding: 40px; text-align: center; color: var(--ink-faint); font-style: italic;">' + L('noDataYet') + '</div>';
 
   $$('.actor-row').forEach(row => {
     row.addEventListener('click', (e) => {
@@ -6809,15 +6844,15 @@ function renderEncounterStats() {
   const totalViewsDisplay = (statsScope === 'watched' && periodIsAll(statsPeriod)) ? getWatchedCount() : totalViews;
 
   $('#topStats').innerHTML = `
-    <div class="stat-card"><div class="stat-num">${totalViewsDisplay}</div><div class="stat-label">Total Visits</div><div class="stat-detail">총 관극 횟수</div></div>
-    <div class="stat-card"><div class="stat-num">${totalEncounters}</div><div class="stat-label">Encounters</div><div class="stat-detail">${filterType === 'all' ? '전체' : filterType} 누적 인카운터</div></div>
-    <div class="stat-card"><div class="stat-num">${avgPerVisit}</div><div class="stat-label">Per Visit</div><div class="stat-detail">관극당 평균</div></div>
+    <div class="stat-card"><div class="stat-num">${totalViewsDisplay}</div><div class="stat-label">Total Visits</div><div class="stat-detail">${L('statDetailTotalVisits')}</div></div>
+    <div class="stat-card"><div class="stat-num">${totalEncounters}</div><div class="stat-label">Encounters</div><div class="stat-detail">${Lf('statEncDetail', { type: filterType === 'all' ? L('wordAll') : sceneTypeLabel(filterType) })}</div></div>
+    <div class="stat-card"><div class="stat-num">${avgPerVisit}</div><div class="stat-label">Per Visit</div><div class="stat-detail">${L('statDetailAvgPerVisit')}</div></div>
     <div class="stat-card"><div class="stat-num">${topActor ? topActor[1] : 0}</div><div class="stat-label">Most Seen</div><div class="stat-detail">${topActor ? escapeHtml(topActor[0]) : '—'}</div></div>
   `;
 
   $('#actorTableHeader').innerHTML = `
-    <div>#</div><div>색</div><div>배우 · Performer</div>
-    <div style="text-align:center;">횟수</div><div style="text-align:center;">확률</div>
+    <div>#</div><div>${L('statColColor')}</div><div>${L('statColPerformer')}</div>
+    <div style="text-align:center;">${L('statColCount')}</div><div style="text-align:center;">${L('statColProb')}</div>
     <div></div><div></div>
   `;
 
@@ -6838,15 +6873,15 @@ function renderEncounterStats() {
     return `
       <div class="actor-row${inWatchlist(name) ? ' wl-on' : ''}" data-actor="${escapeHtml(name)}" style="cursor:pointer;">
         <div class="rank">${i + 1}</div>
-        <div><span class="actor-swatch" style="${dotStyle}" data-tag-actor="${escapeHtml(name)}" title="색 변경"></span></div>
-        <div class="name">${escapeHtml(name)}${isOneTimer ? '<span class="one-timer">1회성</span>' : ''}<span class="wl-star${inWatchlist(name) ? ' on' : ''}" data-wl-actor="${escapeHtml(name)}" title="워치리스트 찜">★</span></div>
+        <div><span class="actor-swatch" style="${dotStyle}" data-tag-actor="${escapeHtml(name)}" title="${L('ttlChangeColor')}"></span></div>
+        <div class="name">${escapeHtml(name)}${isOneTimer ? '<span class="one-timer">' + L('oneTimer') + '</span>' : ''}<span class="wl-star${inWatchlist(name) ? ' on' : ''}" data-wl-actor="${escapeHtml(name)}" title="${L('ttlWatchlist')}">★</span></div>
         <div class="count">${count}</div>
         <div class="prob">${prob}%</div>
         <div class="bar"><div class="bar-fill" style="transform: scaleX(${barW/100})"></div></div>
         <div></div>
       </div>
     `;
-  }).join('') || '<div style="padding: 40px; text-align: center; color: var(--ink-faint); font-style: italic;">아직 데이터가 없습니다</div>';
+  }).join('') || '<div style="padding: 40px; text-align: center; color: var(--ink-faint); font-style: italic;">' + L('noDataYet') + '</div>';
 
   $$('.actor-row').forEach(row => {
     row.addEventListener('click', (e) => {
@@ -7016,7 +7051,7 @@ function renderInteractions() {
   const actorFilter = actorSel ? actorSel.value : '';
   if (actorSel) {
     const cur = actorSel.value;
-    const opts = '<option value="">전체 배우</option>' +
+    const opts = '<option value="">' + L('ixAllActors') + '</option>' +
       getAllActors().map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
     actorSel.innerHTML = opts;
     if (cur && [...actorSel.options].some(o => o.value === cur)) actorSel.value = cur;
@@ -7065,7 +7100,7 @@ function renderInteractions() {
     groups[t].sort((a, b) => b.occurrences.length - a.occurrences.length);
   });
 
-  const TYPE_LABELS = { '1:1': '1:1 원온원', '인터랙션': '인터랙션', '워크아웃': '워크아웃' };
+  const TYPE_LABELS = { '1:1': L('ixType11'), '인터랙션': L('typeInteraction'), '워크아웃': L('typeWalkout') };
 
   // 배우 선택 시 상단 요약 배너: {배우} — 1:1 ×N · 인터랙션 ×N · 워크아웃 ×N · 총 ×N
   let summaryHtml = '';
@@ -7082,8 +7117,8 @@ function renderInteractions() {
       <div style="background:var(--paper-raised); border:1px solid var(--rule); padding:14px 16px; margin-bottom:16px;">
         <div style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
           <span style="font-family:var(--serif-display); font-size:18px; font-style:italic;">${dot}${escapeHtml(actorFilter)}</span>
-          <span style="font-family:var(--mono); font-size:11px; color:var(--ink-faint); letter-spacing:0.1em;">나와의 인카운터</span>
-          <span style="margin-left:auto; font-family:var(--mono); font-size:12px; color:var(--gold);">총 ×${grand}</span>
+          <span style="font-family:var(--mono); font-size:11px; color:var(--ink-faint); letter-spacing:0.1em;">${L('ixWithMe')}</span>
+          <span style="margin-left:auto; font-family:var(--mono); font-size:12px; color:var(--gold);">${L('wordTotal')} ×${grand}</span>
         </div>
         <div style="display:flex; gap:14px; flex-wrap:wrap; font-family:var(--mono); font-size:12px; color:var(--ink-dim);">${parts}</div>
       </div>`;
@@ -7099,9 +7134,9 @@ function renderInteractions() {
       <div class="ix-section">
         <div class="ix-section-header">
           <span class="ix-type-label">${TYPE_LABELS[type]}</span>
-          <span class="ix-section-count">${items.length}개 배역 · 총 ${total}회</span>
+          <span class="ix-section-count">${Lf('ixSectionCount', { roles: items.length, total })}</span>
         </div>
-        ${items.length === 0 ? '<div class="ix-empty">기록 없음</div>' : items.map(({ scene, occurrences }) => {
+        ${items.length === 0 ? '<div class="ix-empty">' + L('ixNoRecords') + '</div>' : items.map(({ scene, occurrences }) => {
           const sorted = [...occurrences].sort((a, b) => {
             if (!a.date && !b.date) return 0;
             if (!a.date) return 1;
@@ -7116,7 +7151,7 @@ function renderInteractions() {
               </div>
               <div class="ix-entries">
                 ${sorted.map(o => {
-                  const dateStr = o.date ? `${o.date}${o.matinee ? ' ' + o.matinee : ''}` : '(날짜 미상)';
+                  const dateStr = o.date ? `${o.date}${o.matinee ? ' ' + o.matinee : ''}` : L('ixDateUnknown');
                   const perfStr = o.num ? `#${o.num} · ` : '';
                   const tag = o.actor ? getActorTag(o.actor) : null;
                   const dot = tag ? `<span class="chip-dot" style="background:${COLOR_VARS[tag]};display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px;vertical-align:middle;"></span>` : '';
@@ -7131,7 +7166,7 @@ function renderInteractions() {
     `;
   });
 
-  if (!html.trim()) html = `<div style="padding:40px;text-align:center;color:var(--ink-faint);font-style:italic;">${actorFilter ? escapeHtml(actorFilter) + '와의 기록된 인터랙션이 없습니다' : '기록된 인터랙션이 없습니다'}</div>`;
+  if (!html.trim()) html = `<div style="padding:40px;text-align:center;color:var(--ink-faint);font-style:italic;">${actorFilter ? Lf('ixNoneWithActor', { actor: escapeHtml(actorFilter) }) : L('ixNoneRecorded')}</div>`;
   $('#interactionsList').innerHTML = summaryHtml + html;
 
   $$('.ix-card').forEach(card => {
