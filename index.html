@@ -1076,7 +1076,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <button class="tab" data-page="manderley" data-group="record">맨덜리 · Manderley</button>
     <button class="tab" data-page="board" data-group="record">캐스팅보드 · Board</button>
     <button class="tab tab-hidden" data-page="stats" data-group="stats">통계 · Cast</button>
-    <button class="tab tab-hidden" data-page="roles" data-group="stats">배역 · Roles</button>
+    <button class="tab tab-hidden" data-page="roles" data-group="stats">인카운터 · Encounters</button>
     <button class="tab tab-hidden" data-page="interactions" data-group="stats">인터랙션 통계 · Interactions</button>
     <button class="tab tab-hidden" data-page="pairing" data-group="stats">페어링 · Pairing</button>
     <button class="tab tab-hidden" data-page="scenes" data-group="stats">장면 풀 · Scenes</button>
@@ -1312,7 +1312,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   </div>
 
   <div class="page" id="page-roles">
-    <h2 class="section-title">Roles</h2>
+    <h2 class="section-title">Encounters</h2>
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="history-controls">
       <input type="text" id="roleSearch" placeholder="배역명 검색…" data-i18n-ph="phRoleSearch" style="flex: 1; min-width: 240px;">
@@ -1568,7 +1568,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <option value="all" data-i18n="statusFilterAll">전체 · All</option>
         <option value="active" data-i18n="statusFilterResidents">현 거주자 · Residents</option>
         <option value="inactive" data-i18n="statusFilterMissing">Missing Residents · 떠난 거주자</option>
-        <option value="active-director" data-i18n="statusFilterDirector">연출 · Director</option>
+        <option value="active-director" data-i18n="statusFilterDirector">디렉터 · Director</option>
         <option value="unset" data-i18n="statusFilterUnset">— 미지정 · Unset —</option>
       </select>
     </div>
@@ -1791,6 +1791,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p>최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 배역 · Roles 탭을 ‘인카운터 · Encounters’로 이름 변경</strong>하고, 퍼포머 탭의 상태 표기 ‘연출’을 ‘디렉터’로 바로잡았습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 페어링 · Pairing 탭까지 확장</strong>했습니다 — 단일 질의와 페어링 매트릭스의 안내문·입력 라벨·결과 문구(함께한 배역, 조합 횟수, 빈 결과)를 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 맨덜리 · Manderley 탭까지 확장</strong>했습니다 — 회차 표시/해제, 맨덜리바 술 시중·3:1 인카운터 추가, 편집·검색·정렬 컨트롤과 확인창을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 장면 풀 · Scenes 탭까지 확장</strong>했습니다 — 장면 추가/검색/필터, 조합 장면 편집(캐릭터 추가·조합 해제), 연결 배역, 삭제 확인창과 일괄 동기화 알림을 영어로 전환했습니다.</div></div>
@@ -3813,7 +3814,7 @@ const I18N = {
   statusFilterAll: { ko: '전체 · All', en: 'All' },
   statusFilterResidents: { ko: '현 거주자 · Residents', en: 'Residents' },
   statusFilterMissing: { ko: 'Missing Residents · 떠난 거주자', en: 'Missing Residents' },
-  statusFilterDirector: { ko: '연출 · Director', en: 'Director' },
+  statusFilterDirector: { ko: '디렉터 · Director', en: 'Director' },
   statusFilterUnset: { ko: '— 미지정 · Unset —', en: '— Unset —' },
   perfAddLabel: { ko: '배우 직접 추가', en: 'Add performer' },
   perfAddPh: { ko: '배우명 입력 후 Enter', en: 'Enter a name, then Enter' },
