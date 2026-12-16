@@ -1530,26 +1530,26 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   <div class="page" id="page-pairing">
     <h2 class="section-title">Pairings</h2>
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
-    <div class="pairing-intro">
+    <div class="pairing-intro" data-i18n-html="introPairing">
       <strong>① 단일 질의</strong> — "Hecate가 Jessica Hern일 때 다른 배역들은 누구였는지" 같은 특정 조건의 페어링.<br>
       <strong>② 페어링 매트릭스</strong> — 두 배역의 가능한 모든 배우 조합과 등장 횟수.
     </div>
     <div class="pairing-query">
-      <h3 style="font-family: var(--serif-display); font-size: 20px; font-style: italic; margin-bottom: 16px;">단일 질의 · Single Query</h3>
+      <h3 style="font-family: var(--serif-display); font-size: 20px; font-style: italic; margin-bottom: 16px;" data-i18n="pairSingleQuery">단일 질의 · Single Query</h3>
       <div class="pairing-query-row">
-        <div class="field"><label>배역</label><select id="pairingFromChar"><option value="">— 선택 —</option></select></div>
-        <div class="when-was">가(이)</div>
-        <div class="field"><label>배우</label><select id="pairingFromActor"><option value="">— 먼저 배역 선택 —</option></select></div>
+        <div class="field"><label data-i18n="wordRole">배역</label><select id="pairingFromChar"><option value="">— 선택 —</option></select></div>
+        <div class="when-was" data-i18n="pairParticleGa">가(이)</div>
+        <div class="field"><label data-i18n="wordPerformer">배우</label><select id="pairingFromActor"><option value="" data-i18n="optSelectRoleFirst">— 먼저 배역 선택 —</option></select></div>
       </div>
-      <div style="font-family: var(--serif-display); font-size: 16px; font-style: italic; color: var(--ink-dim); margin: 12px 0;">일 때, 다른 배역은 누구였을까요?</div>
+      <div style="font-family: var(--serif-display); font-size: 16px; font-style: italic; color: var(--ink-dim); margin: 12px 0;" data-i18n="pairQuestion">일 때, 다른 배역은 누구였을까요?</div>
       <div class="pairing-query-results" id="pairingQueryResults"></div>
     </div>
     <div class="pairing-matrix">
-      <h3>페어링 매트릭스 · Cross Matrix</h3>
-      <div class="sub-note">두 배역의 모든 배우 조합과 등장 횟수.</div>
+      <h3 data-i18n="pairMatrixTitle">페어링 매트릭스 · Cross Matrix</h3>
+      <div class="sub-note" data-i18n="pairMatrixNote">두 배역의 모든 배우 조합과 등장 횟수.</div>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
-        <div class="field"><label>배역 A</label><select id="matrixCharA"><option value="">— 선택 —</option></select></div>
-        <div class="field"><label>배역 B</label><select id="matrixCharB"><option value="">— 선택 —</option></select></div>
+        <div class="field"><label data-i18n="pairRoleA">배역 A</label><select id="matrixCharA"><option value="">— 선택 —</option></select></div>
+        <div class="field"><label data-i18n="pairRoleB">배역 B</label><select id="matrixCharB"><option value="">— 선택 —</option></select></div>
       </div>
       <div id="matrixResults"></div>
     </div>
@@ -1791,6 +1791,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p>최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 페어링 · Pairing 탭까지 확장</strong>했습니다 — 단일 질의와 페어링 매트릭스의 안내문·입력 라벨·결과 문구(함께한 배역, 조합 횟수, 빈 결과)를 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 맨덜리 · Manderley 탭까지 확장</strong>했습니다 — 회차 표시/해제, 맨덜리바 술 시중·3:1 인카운터 추가, 편집·검색·정렬 컨트롤과 확인창을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 장면 풀 · Scenes 탭까지 확장</strong>했습니다 — 장면 추가/검색/필터, 조합 장면 편집(캐릭터 추가·조합 해제), 연결 배역, 삭제 확인창과 일괄 동기화 알림을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 배역 · Roles 탭까지 확장</strong>했습니다 — 진행도(배역/배우 기준), 장면 유형·미경험·배우 표시와 빈 화면 안내를 영어로 전환하고, 여러 탭 공용 컨트롤(기간 토글 전체/시즌별/연도별/월별, 유형 필터 드롭다운)도 함께 영어화했습니다.</div></div>
@@ -3920,6 +3921,23 @@ const I18N = {
   undoMandUnflag: { ko: 'Manderley 표시 해제', en: 'Unmark Manderley' },
   undoMandAddEnc: { ko: 'Manderley 인카운터 추가', en: 'Add Manderley encounter' },
   undoMandDelEnc: { ko: 'Manderley 인카운터 삭제', en: 'Delete Manderley encounter' },
+  optSelectRoleFirst: { ko: '— 먼저 배역 선택 —', en: '— Select a role first —' },
+  pairNoRecord: { ko: '{char}가 {actor}로 기록된 회차가 없습니다.', en: 'No performances recorded for {char} as {actor}.' },
+  pairFoundIn: { ko: '{n}개 회차에서 발견됨 · 함께한 배역들', en: 'Found in {n} performances · roles appeared with' },
+  pairNoOther: { ko: '다른 배역의 캐스팅이 기록되지 않았습니다.', en: 'No other roles\' casting was recorded.' },
+  matrixSameRole: { ko: '같은 배역을 선택할 수 없어요.', en: 'You can\'t pick the same role.' },
+  matrixNoData: { ko: '두 배역 모두 캐스팅이 기록된 회차가 없습니다.', en: 'No performances have casting recorded for both roles.' },
+  matrixCombos: { ko: '{rows}개 페어링 조합 · 총 {total}회', en: '{rows} pairing combos · {total} total' },
+  introPairing: { ko: '<strong>① 단일 질의</strong> — "Hecate가 Jessica Hern일 때 다른 배역들은 누구였는지" 같은 특정 조건의 페어링.<br><strong>② 페어링 매트릭스</strong> — 두 배역의 가능한 모든 배우 조합과 등장 횟수.', en: '<strong>① Single query</strong> — a pairing under a specific condition, e.g. "when Hecate was Jessica Hern, who were the other roles?"<br><strong>② Pairing matrix</strong> — every possible performer combination of two roles and how often they appeared.' },
+  pairSingleQuery: { ko: '단일 질의 · Single Query', en: 'Single Query' },
+  wordRole: { ko: '배역', en: 'Role' },
+  pairParticleGa: { ko: '가(이)', en: 'was' },
+  wordPerformer: { ko: '배우', en: 'Performer' },
+  pairQuestion: { ko: '일 때, 다른 배역은 누구였을까요?', en: ', who were the other roles then?' },
+  pairMatrixTitle: { ko: '페어링 매트릭스 · Cross Matrix', en: 'Cross Matrix' },
+  pairMatrixNote: { ko: '두 배역의 모든 배우 조합과 등장 횟수.', en: 'All performer combinations of two roles and how often they appeared.' },
+  pairRoleA: { ko: '배역 A', en: 'Role A' },
+  pairRoleB: { ko: '배역 B', en: 'Role B' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
@@ -8519,7 +8537,7 @@ function populatePairingDropdowns() {
     if (v.casting) Object.keys(v.casting).forEach(c => allChars.add(c));
   });
   const charList = sortCharNames([...allChars]);
-  const opts = '<option value="">— 선택 —</option>' + charList.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+  const opts = '<option value="">' + L('npSelect') + '</option>' + charList.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
   $('#pairingFromChar').innerHTML = opts;
   $('#matrixCharA').innerHTML = opts;
   $('#matrixCharB').innerHTML = opts;
@@ -8529,7 +8547,7 @@ $('#pairingFromChar').addEventListener('change', (e) => {
   const char = e.target.value;
   const actorSel = $('#pairingFromActor');
   if (!char) {
-    actorSel.innerHTML = '<option value="">— 먼저 배역 선택 —</option>';
+    actorSel.innerHTML = '<option value="">' + L('optSelectRoleFirst') + '</option>';
     $('#pairingQueryResults').innerHTML = '';
     return;
   }
@@ -8542,7 +8560,7 @@ $('#pairingFromChar').addEventListener('change', (e) => {
     }
   });
   const actorList = sortActorList([...actors]);
-  actorSel.innerHTML = '<option value="">— 선택 —</option>' + actorList.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
+  actorSel.innerHTML = '<option value="">' + L('npSelect') + '</option>' + actorList.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('');
   $('#pairingQueryResults').innerHTML = '';
 });
 
@@ -8559,7 +8577,7 @@ function runPairingQuery() {
     return castingActors(v.casting[char]).includes(actor);
   });
   if (matchingVisits.length === 0) {
-    out.innerHTML = `<div class="pairing-results-title">결과 없음</div><div style="color: var(--ink-faint); font-style: italic;">${escapeHtml(char)}가 ${escapeHtml(actor)}로 기록된 회차가 없습니다.</div>`;
+    out.innerHTML = `<div class="pairing-results-title">${L('perfNoResults')}</div><div style="color: var(--ink-faint); font-style: italic;">${Lf('pairNoRecord', { char: escapeHtml(char), actor: escapeHtml(actor) })}</div>`;
     return;
   }
 
@@ -8578,15 +8596,15 @@ function runPairingQuery() {
   const cards = Object.entries(pairCounts).sort((a, b) => a[0].localeCompare(b[0])).map(([oc, actors]) => {
     const rows = Object.entries(actors).sort((a, b) => b[1] - a[1]).map(([a, n]) => {
       const metaInline = renderActorMetaInline(oc, a);
-      return `<div class="pair-actor-row"><span class="who">${getActorDotHtml(a)}${escapeHtml(a)} ${metaInline}</span><span class="pair-count">${n}회</span></div>`;
+      return `<div class="pair-actor-row"><span class="who">${getActorDotHtml(a)}${escapeHtml(a)} ${metaInline}</span><span class="pair-count">${n}${L('unitHoe')}</span></div>`;
     }).join('');
     return `<div class="pair-result-card"><div class="pair-char">${escapeHtml(oc)}</div><div class="pair-actors">${rows}</div></div>`;
   }).join('');
 
   out.innerHTML = `
-    <div class="pairing-results-title">${matchingVisits.length}개 회차에서 발견됨 · 함께한 배역들</div>
+    <div class="pairing-results-title">${Lf('pairFoundIn', { n: matchingVisits.length })}</div>
     <div style="font-family: var(--mono); font-size: 11px; color: var(--ink-faint); margin-bottom: 16px;">${visitLinks}</div>
-    ${cards || '<div class="pair-no-data">다른 배역의 캐스팅이 기록되지 않았습니다.</div>'}
+    ${cards || '<div class="pair-no-data">' + L('pairNoOther') + '</div>'}
   `;
 }
 
@@ -8595,7 +8613,7 @@ function renderMatrix() {
   const b = $('#matrixCharB').value;
   const out = $('#matrixResults');
   if (!a || !b) { out.innerHTML = ''; return; }
-  if (a === b) { out.innerHTML = '<div style="color: var(--ink-faint); font-style: italic;">같은 배역을 선택할 수 없어요.</div>'; return; }
+  if (a === b) { out.innerHTML = '<div style="color: var(--ink-faint); font-style: italic;">' + L('matrixSameRole') + '</div>'; return; }
 
   const pairs = {};
   state.visits.forEach(v => {
@@ -8620,7 +8638,7 @@ function renderMatrix() {
   rows.sort((x, y) => y.n - x.n || x.aA.localeCompare(y.aA));
 
   if (rows.length === 0) {
-    out.innerHTML = `<div style="color: var(--ink-faint); font-style: italic;">두 배역 모두 캐스팅이 기록된 회차가 없습니다.</div>`;
+    out.innerHTML = `<div style="color: var(--ink-faint); font-style: italic;">${L('matrixNoData')}</div>`;
     return;
   }
 
@@ -8637,7 +8655,7 @@ function renderMatrix() {
     </div>
   `).join('');
 
-  out.innerHTML = `<div class="pairing-results-title">${rows.length}개 페어링 조합 · 총 ${total}회</div>${cards}`;
+  out.innerHTML = `<div class="pairing-results-title">${Lf('matrixCombos', { rows: rows.length, total })}</div>${cards}`;
 }
 
 $('#matrixCharA').addEventListener('change', renderMatrix);
