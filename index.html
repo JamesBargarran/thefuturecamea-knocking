@@ -1791,6 +1791,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p>최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 대량 관극 붙여넣기·미리보기까지 확장</strong>했습니다 — 붙여넣기 형식 안내·입력 예시, 매칭 미리보기(성공/실패·확정)와 장면 목록 도움말을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 대량 관극 기록(체크리스트)까지 확장</strong>했습니다 — 체크리스트 모드의 월별 필터·검색·펼치기, 회차 체크와 인카운터 선택, 공유/개인 배지, 관련 알림을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 개요 · Overview 탭과 데이터 작업 알림까지 확장</strong>했습니다 — 개요 소개문, 배역 이름 병합(미리보기·확인), 엑셀 내려받기/가져오기 알림을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 자주 묻는 질문 · FAQ 탭까지 확장</strong>했습니다 — 6개 문답(공식 여부·캐스트 데이터 완전성·100회 배지·생성형 AI·사진 저작권·쿠키)을 영어로 전환했습니다.</div></div>
@@ -4109,6 +4110,24 @@ const I18N = {
   msgMonthOff: { ko: '{mo} {n}회차 관극 해제', en: '{mo}: {n} performances unmarked' },
   undoBulkWatch: { ko: '대량 관극 기록', en: 'Bulk watched records' },
   msgBwApplied: { ko: '관극 {v}회차 · 인카운터 {e}개 반영됨', en: '{v} watched · {e} encounters applied' },
+  bwPasteDesc: { ko: '두 형식 모두 인식됩니다:<br>· <strong>여러 줄</strong>: 날짜[ 마티네/이브닝] 줄 다음에 장면명을 한 줄씩<br>· <strong>한 줄</strong>: <code>2025-08-02 이브닝 | 맥더프 1:1, 헤카테 룸 1:1</code><br>장면을 안 적고 날짜만 넣으면 <strong>관극 표시만</strong> 됩니다. 배우는 그날 캐스팅에서 자동 채움.', en: 'Both formats are recognized:<br>· <strong>Multi-line</strong>: a date[ matinee/evening] line, then one scene name per line<br>· <strong>One line</strong>: <code>2025-08-02 evening | Macduff 1:1, Hecate Room 1:1</code><br>If you give only a date with no scenes, it just <strong>marks the visit watched</strong>. Performers fill in from that day\'s casting.' },
+  bwPastePlaceholder: { ko: '2025-08-02 이브닝&#10;맥더프 1:1&#10;헤카테 룸 1:1&#10;&#10;2025-08-06 이브닝 | 볼드위치 1:1', en: '2025-08-02 evening&#10;Macduff 1:1&#10;Hecate Room 1:1&#10;&#10;2025-08-06 evening | Boldwitch 1:1' },
+  wordPreview: { ko: '미리보기', en: 'Preview' },
+  bwViewScenes: { ko: '장면 목록 보기', en: 'View scene list' },
+  bwSceneListTitle: { ko: '장면 목록', en: 'Scene list' },
+  bwSceneListSub: { ko: '붙여넣기에 쓸 수 있는 장면명 (부분만 적어도 매칭됨)', en: 'Scene names usable in paste (partial matches work)' },
+  bwAmbiguousDate: { ko: '(마티네/이브닝 불명 → 건너뜀)', en: '(matinee/evening unclear → skipped)' },
+  bwMatchFail: { ko: '매칭 실패', en: 'match failed' },
+  bwAutofillFail: { ko: '배우 자동채움 실패(확인필요)', en: 'auto-fill failed (check)' },
+  bwMultiMatch: { ko: '여러 장면과 매칭', en: 'matched multiple scenes' },
+  bwVisitMatch: { ko: '회차 매칭', en: 'Visits matched' },
+  wordFail: { ko: '실패', en: 'failed' },
+  bwEncMatch: { ko: '인카운터 매칭', en: 'Encounters matched' },
+  bwFailTitle: { ko: '⚠ 실패 항목은 반영되지 않습니다', en: '⚠ Failed items are not applied' },
+  bwFailHint: { ko: '날짜는 <code>YYYY-MM-DD</code>, 같은 날 2회차면 마티네/이브닝을 함께, 장면명은 장면목록 참고.', en: 'Date as <code>YYYY-MM-DD</code>; for two performances on the same day include matinee/evening; see the scene list for scene names.' },
+  bwNothingParse: { ko: '해석할 내용이 없습니다.', en: 'Nothing to parse.' },
+  bwApplyBtn: { ko: '확정 · {n}회차 반영', en: 'Apply · {n} performances' },
+  wordCancel: { ko: '취소', en: 'Cancel' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
@@ -10726,16 +10745,11 @@ function renderBulkWatchPaste() {
   const wrap = $('#bulkWatchModeBody');
   if (!wrap) return;
   wrap.innerHTML = `
-    <div class="excel-desc" style="margin-bottom:8px;">
-      두 형식 모두 인식됩니다:<br>
-      · <strong>여러 줄</strong>: 날짜[ 마티네/이브닝] 줄 다음에 장면명을 한 줄씩<br>
-      · <strong>한 줄</strong>: <code>2025-08-02 이브닝 | 맥더프 1:1, 헤카테 룸 1:1</code><br>
-      장면을 안 적고 날짜만 넣으면 <strong>관극 표시만</strong> 됩니다. 배우는 그날 캐스팅에서 자동 채움.
-    </div>
-    <textarea id="bulkWatchInput" placeholder="2025-08-02 이브닝&#10;맥더프 1:1&#10;헤카테 룸 1:1&#10;&#10;2025-08-06 이브닝 | 볼드위치 1:1" style="width:100%; min-height:150px; background:var(--paper-deep); border:1px solid var(--rule); color:var(--ink); font-family:var(--mono); font-size:13px; padding:10px 12px; box-sizing:border-box;">${escapeHtml(bulkWatchText)}</textarea>
+    <div class="excel-desc" style="margin-bottom:8px;">${L('bwPasteDesc')}</div>
+    <textarea id="bulkWatchInput" placeholder="${L('bwPastePlaceholder')}" style="width:100%; min-height:150px; background:var(--paper-deep); border:1px solid var(--rule); color:var(--ink); font-family:var(--mono); font-size:13px; padding:10px 12px; box-sizing:border-box;">${escapeHtml(bulkWatchText)}</textarea>
     <div class="excel-actions" style="margin-top:10px;">
-      <button id="bulkWatchPreviewBtn" class="primary">미리보기</button>
-      <button id="bulkWatchRefBtn">장면 목록 보기</button>
+      <button id="bulkWatchPreviewBtn" class="primary">${L('wordPreview')}</button>
+      <button id="bulkWatchRefBtn">${L('bwViewScenes')}</button>
     </div>
     <div class="preview-box" id="bulkWatchPreview"></div>`;
   const ta = $('#bulkWatchInput');
@@ -10748,9 +10762,9 @@ function showSceneRef() {
   const byType = { '1:1': [], '인터랙션': [], '워크아웃': [] };
   state.scenes.forEach(s => { (byType[s.type] = byType[s.type] || []).push(s.role); });
   const html = Object.entries(byType).map(([t, roles]) =>
-    `<div style="margin-bottom:10px;"><div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">${t} · ${roles.length}</div><div style="font-size:12px; color:var(--ink-dim); line-height:1.7;">${roles.map(escapeHtml).join(' · ')}</div></div>`
+    `<div style="margin-bottom:10px;"><div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">${sceneTypeLabel(t)} · ${roles.length}</div><div style="font-size:12px; color:var(--ink-dim); line-height:1.7;">${roles.map(escapeHtml).join(' · ')}</div></div>`
   ).join('');
-  openModal('장면 목록', '붙여넣기에 쓸 수 있는 장면명 (부분만 적어도 매칭됨)', html);
+  openModal(L('bwSceneListTitle'), L('bwSceneListSub'), html);
 }
 
 function doBulkWatchPreview() {
@@ -10768,27 +10782,27 @@ function renderBWPreview(box, resolved) {
   const rows = resolved.map(it => {
     let vLabel, vClass;
     if (it.visit) { vLabel = `#${numMap[it.visit.id]} · ${it.visit.date}${it.visit.matinee ? ' ' + it.visit.matinee : ''}`; vClass = 'color:var(--gold);'; okVisits++; }
-    else { vLabel = it.ambiguousDate ? `${it.date} (마티네/이브닝 불명 → 건너뜀)` : `${it.date}${it.matinee ? ' ' + it.matinee : ''} · 매칭 실패`; vClass = 'color:var(--blood-bright);'; failVisits++; }
+    else { vLabel = it.ambiguousDate ? `${it.date} ${L('bwAmbiguousDate')}` : `${it.date}${it.matinee ? ' ' + it.matinee : ''} · ${L('bwMatchFail')}`; vClass = 'color:var(--blood-bright);'; failVisits++; }
     const sceneHtml = it.scenes.map(sr => {
-      if (sr.scene) { okScenes++; const a = sr.actor ? ` <span style="color:var(--gold);">${escapeHtml(sr.actor)}</span>` : ' <span style="color:var(--blood-bright);">배우 자동채움 실패(확인필요)</span>'; return `<div style="font-size:12px;">· ${escapeHtml(sr.scene.role)}${a}</div>`; }
+      if (sr.scene) { okScenes++; const a = sr.actor ? ` <span style="color:var(--gold);">${escapeHtml(sr.actor)}</span>` : ' <span style="color:var(--blood-bright);">' + L('bwAutofillFail') + '</span>'; return `<div style="font-size:12px;">· ${escapeHtml(sr.scene.role)}${a}</div>`; }
       failScenes++;
-      const amb = sr.ambiguous ? ` (여러 장면과 매칭: ${sr.ambiguous.map(s=>escapeHtml(s.role)).slice(0,3).join(', ')}…)` : '';
-      return `<div style="font-size:12px; color:var(--blood-bright);">· "${escapeHtml(sr.text)}" 매칭 실패${amb}</div>`;
+      const amb = sr.ambiguous ? ` (${L('bwMultiMatch')}: ${sr.ambiguous.map(s=>escapeHtml(s.role)).slice(0,3).join(', ')}…)` : '';
+      return `<div style="font-size:12px; color:var(--blood-bright);">· "${escapeHtml(sr.text)}" ${L('bwMatchFail')}${amb}</div>`;
     }).join('');
     return `<div style="padding:8px 0; border-bottom:1px dotted var(--rule);"><div style="${vClass} font-family:var(--mono); font-size:12px;">${escapeHtml(vLabel)}</div>${sceneHtml}</div>`;
   }).join('');
   box.classList.add('open');
   box.innerHTML = `
-    <div class="preview-title">미리보기</div>
+    <div class="preview-title">${L('wordPreview')}</div>
     <div class="preview-stats">
-      <div class="preview-stat">회차 매칭 <strong>${okVisits}</strong> / 실패 <strong>${failVisits}</strong></div>
-      <div class="preview-stat">인카운터 매칭 <strong>${okScenes}</strong> / 실패 <strong>${failScenes}</strong></div>
+      <div class="preview-stat">${L('bwVisitMatch')} <strong>${okVisits}</strong> / ${L('wordFail')} <strong>${failVisits}</strong></div>
+      <div class="preview-stat">${L('bwEncMatch')} <strong>${okScenes}</strong> / ${L('wordFail')} <strong>${failScenes}</strong></div>
     </div>
-    ${(failVisits || failScenes) ? `<div class="warning-list"><div class="warn-title">⚠ 실패 항목은 반영되지 않습니다</div>날짜는 <code>YYYY-MM-DD</code>, 같은 날 2회차면 마티네/이브닝을 함께, 장면명은 장면목록 참고.</div>` : ''}
-    <div style="max-height:320px; overflow-y:auto; margin-top:10px;">${rows || '<div style="color:var(--ink-faint); font-style:italic;">해석할 내용이 없습니다.</div>'}</div>
+    ${(failVisits || failScenes) ? `<div class="warning-list"><div class="warn-title">${L('bwFailTitle')}</div>${L('bwFailHint')}</div>` : ''}
+    <div style="max-height:320px; overflow-y:auto; margin-top:10px;">${rows || '<div style="color:var(--ink-faint); font-style:italic;">' + L('bwNothingParse') + '</div>'}</div>
     <div style="margin-top:14px; display:flex; gap:10px;">
-      <button class="btn-save" data-bw-apply style="padding:10px 20px; font-family:var(--mono); font-size:10px; letter-spacing:0.2em; text-transform:uppercase; cursor:pointer;">확정 · ${okVisits}회차 반영</button>
-      <button class="btn-clear-all" data-bw-cancel style="padding:10px 20px; font-family:var(--mono); font-size:10px; letter-spacing:0.2em; text-transform:uppercase; cursor:pointer;">취소</button>
+      <button class="btn-save" data-bw-apply style="padding:10px 20px; font-family:var(--mono); font-size:10px; letter-spacing:0.2em; text-transform:uppercase; cursor:pointer;">${Lf('bwApplyBtn', { n: okVisits })}</button>
+      <button class="btn-clear-all" data-bw-cancel style="padding:10px 20px; font-family:var(--mono); font-size:10px; letter-spacing:0.2em; text-transform:uppercase; cursor:pointer;">${L('wordCancel')}</button>
     </div>`;
   const ab = box.querySelector('[data-bw-apply]');
   if (ab) ab.addEventListener('click', () => { if (okVisits === 0) { showToast(L('msgNoPerfToApply')); return; } applyBulkWatch(bulkWatchResolved); });
