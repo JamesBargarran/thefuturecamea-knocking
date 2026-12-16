@@ -1791,6 +1791,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p>최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 대량 관극 기록(체크리스트)까지 확장</strong>했습니다 — 체크리스트 모드의 월별 필터·검색·펼치기, 회차 체크와 인카운터 선택, 공유/개인 배지, 관련 알림을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 개요 · Overview 탭과 데이터 작업 알림까지 확장</strong>했습니다 — 개요 소개문, 배역 이름 병합(미리보기·확인), 엑셀 내려받기/가져오기 알림을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 자주 묻는 질문 · FAQ 탭까지 확장</strong>했습니다 — 6개 문답(공식 여부·캐스트 데이터 완전성·100회 배지·생성형 AI·사진 저작권·쿠키)을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 데이터 · Archive 탭(화면)까지 확장</strong>했습니다 — 백업/가져오기, 엑셀 일괄 입력, 관리자 배포, 배역 이름 병합, 위험 구역의 제목·버튼·안내문을 영어로 전환했습니다.</div></div>
@@ -4075,6 +4076,39 @@ const I18N = {
   msgImportDone: { ko: '완료: 신규 {new}건, 업데이트 {update}건 ({enc} 인카운터)', en: 'Done: {new} new, {update} updated ({enc} encounters)' },
   msgImportSkip: { ko: ', 건너뜀 {n}건', en: ', {n} skipped' },
   msgImportFailed: { ko: '가져오기 실패: ', en: 'Import failed: ' },
+  bwChecklist: { ko: '체크리스트', en: 'Checklist' },
+  bwPaste: { ko: '붙여넣기', en: 'Paste' },
+  bwExcelTab: { ko: '엑셀', en: 'Excel' },
+  bwSearchPh: { ko: '날짜·#번호 검색…', en: 'Search date·#number…' },
+  bwMonthFilter: { ko: '월별 필터', en: 'Month filter' },
+  bwAllMonths: { ko: '전체 월', en: 'All months' },
+  bwOnlyUnwatched: { ko: '미관극만 보기', en: 'Unwatched only' },
+  bwExpandAll: { ko: '전체 펼치기', en: 'Expand all' },
+  bwCollapseAll: { ko: '전체 닫기', en: 'Collapse all' },
+  bwExcelDownload: { ko: '엑셀 다운로드', en: 'Download Excel' },
+  bwChecklistHint: { ko: '월 이름을 눌러 펼치기/접기. 체크 = 관극 표시. 회차의 <strong>인카운터 ▾</strong>을 열어 그날 본 장면을 체크하면 배우가 자동 입력됩니다.', en: 'Click a month name to expand/collapse. Check = mark watched. Open a performance\'s <strong>Encounters ▾</strong> and check the scenes you saw that day — performers fill in automatically.' },
+  bwNoMatchVisits: { ko: '조건에 맞는 회차가 없습니다.', en: 'No performances match.' },
+  wordCollapse: { ko: '접기', en: 'Collapse' },
+  wordExpand: { ko: '펼치기', en: 'Expand' },
+  bwMonthAllWatch: { ko: '이 달 전체 관극', en: 'Mark whole month watched' },
+  bwMonthAllOff: { ko: '전체 해제', en: 'Clear all' },
+  wordWatched: { ko: '관극', en: 'watched' },
+  ttlShared: { ko: '공유 공연 · 모든 사용자에게 보임', en: 'Shared performance · visible to all users' },
+  wordShared: { ko: '공유', en: 'Shared' },
+  ttlPersonal: { ko: '개인 회차 · 나만 보임', en: 'Personal visit · visible only to you' },
+  wordPersonal: { ko: '개인', en: 'Personal' },
+  wordEncounter: { ko: '인카운터', en: 'Encounters' },
+  bwCastOnly: { ko: '캐스팅 있는 장면만', en: 'With casting only' },
+  bwEncSearchPh: { ko: '장면·배우 검색', en: 'Search scene·performer' },
+  undoWatchToggle: { ko: '관극 표시 변경', en: 'Watched toggle' },
+  undoEncToggle: { ko: '인카운터 기록 변경', en: 'Encounter record change' },
+  undoMonthWatch: { ko: '이 달 전체 관극', en: 'Mark month watched' },
+  msgMonthWatch: { ko: '{mo} {n}회차 관극 표시', en: '{mo}: {n} performances marked watched' },
+  cfmMonthOff: { ko: '{mo} 관극 표시 {n}건을 모두 해제할까요? (인카운터 기록은 유지됩니다)', en: 'Clear all {n} watched marks for {mo}? (Encounter records are kept)' },
+  undoMonthOff: { ko: '이 달 전체 관극 해제', en: 'Clear month watched' },
+  msgMonthOff: { ko: '{mo} {n}회차 관극 해제', en: '{mo}: {n} performances unmarked' },
+  undoBulkWatch: { ko: '대량 관극 기록', en: 'Bulk watched records' },
+  msgBwApplied: { ko: '관극 {v}회차 · 인카운터 {e}개 반영됨', en: '{v} watched · {e} encounters applied' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
@@ -10674,9 +10708,9 @@ function renderBulkWatch() {
   if (!body) return;
   body.innerHTML = `
     <div class="casting-mode-toggle" id="bulkWatchToggle" style="margin-bottom:16px;">
-      <button class="${bulkWatchMode === 'checklist' ? 'active' : ''}" data-bw="checklist">체크리스트</button>
-      <button class="${bulkWatchMode === 'paste' ? 'active' : ''}" data-bw="paste">붙여넣기</button>
-      <button class="${bulkWatchMode === 'excel' ? 'active' : ''}" data-bw="excel">엑셀</button>
+      <button class="${bulkWatchMode === 'checklist' ? 'active' : ''}" data-bw="checklist">${L('bwChecklist')}</button>
+      <button class="${bulkWatchMode === 'paste' ? 'active' : ''}" data-bw="paste">${L('bwPaste')}</button>
+      <button class="${bulkWatchMode === 'excel' ? 'active' : ''}" data-bw="excel">${L('bwExcelTab')}</button>
     </div>
     <div id="bulkWatchModeBody"></div>`;
   $$('#bulkWatchToggle button').forEach(b => b.addEventListener('click', () => {
@@ -10771,7 +10805,7 @@ function bwSyncVisit(v) {
 function applyBulkWatch(resolved) {
   if (guardGuest()) return;
   if (!resolved || !resolved.length) { showToast(L('msgNothingToApply')); return; }
-  snapshotForUndo('대량 관극 기록');
+  snapshotForUndo(L('undoBulkWatch'));
   let watchedN = 0, encN = 0;
   resolved.forEach(it => {
     const v = it.visit;
@@ -10792,7 +10826,7 @@ function applyBulkWatch(resolved) {
   const box = $('#bulkWatchPreview');
   if (box) { box.classList.remove('open'); box.innerHTML = ''; }
   renderBulkWatch();
-  showToast(`관극 ${watchedN}회차 · 인카운터 ${encN}개 반영됨`);
+  showToast(Lf('msgBwApplied', { v: watchedN, e: encN }));
 }
 
 // ---------- Checklist mode ----------
@@ -10802,19 +10836,19 @@ function renderBulkChecklist() {
   const months = [...new Set(state.visits.filter(v => !v.isLegacy && v.date).map(v => v.date.slice(0, 7)))].sort();
   wrap.innerHTML = `
     <div class="history-controls" style="margin-bottom:12px;">
-      <input type="text" id="bwSearch" placeholder="날짜·#번호 검색…" style="flex:1; min-width:150px;">
-      <select id="bwMonth" title="월별 필터">
-        <option value="">전체 월</option>
+      <input type="text" id="bwSearch" placeholder="${L('bwSearchPh')}" style="flex:1; min-width:150px;">
+      <select id="bwMonth" title="${L('bwMonthFilter')}">
+        <option value="">${L('bwAllMonths')}</option>
         ${months.map(m => `<option value="${m}"${bwMonthFilter === m ? ' selected' : ''}>${m}</option>`).join('')}
       </select>
       <label style="display:flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11px; color:var(--ink-dim); white-space:nowrap; cursor:pointer;">
-        <input type="checkbox" id="bwOnlyUnwatched"> 미관극만 보기
+        <input type="checkbox" id="bwOnlyUnwatched"> ${L('bwOnlyUnwatched')}
       </label>
-      <button class="mini-btn" id="bwExpandAll" style="padding:8px 12px;">전체 펼치기</button>
-      <button class="mini-btn" id="bwCollapseAll" style="padding:8px 12px;">전체 닫기</button>
-      <button class="mini-btn" id="bwExcel" style="padding:8px 14px;">엑셀 다운로드</button>
+      <button class="mini-btn" id="bwExpandAll" style="padding:8px 12px;">${L('bwExpandAll')}</button>
+      <button class="mini-btn" id="bwCollapseAll" style="padding:8px 12px;">${L('bwCollapseAll')}</button>
+      <button class="mini-btn" id="bwExcel" style="padding:8px 14px;">${L('bwExcelDownload')}</button>
     </div>
-    <div style="font-size:12px; color:var(--ink-faint); font-style:italic; margin-bottom:10px;">월 이름을 눌러 펼치기/접기. 체크 = 관극 표시. 회차의 <strong>인카운터 ▾</strong>을 열어 그날 본 장면을 체크하면 배우가 자동 입력됩니다.</div>
+    <div style="font-size:12px; color:var(--ink-faint); font-style:italic; margin-bottom:10px;">${L('bwChecklistHint')}</div>
     <div id="bwList"></div>`;
   const s = $('#bwSearch'); if (s) s.addEventListener('input', debounce(renderBwList, 180));
   const u = $('#bwOnlyUnwatched'); if (u) u.addEventListener('change', renderBwList);
@@ -10839,7 +10873,7 @@ function renderBwList() {
     term === '#' + numMap[v.id] ||
     String(numMap[v.id]) === term ||
     (v.matinee || '').includes(term));
-  if (!visits.length) { listEl.innerHTML = '<div style="color:var(--ink-faint); font-style:italic; padding:16px;">조건에 맞는 회차가 없습니다.</div>'; return; }
+  if (!visits.length) { listEl.innerHTML = '<div style="color:var(--ink-faint); font-style:italic; padding:16px;">' + L('bwNoMatchVisits') + '</div>'; return; }
   const groups = {};
   visits.forEach(v => { const mo = (v.date || '????-??').slice(0, 7); (groups[mo] = groups[mo] || []).push(v); });
   bwLastMonths = Object.keys(groups);
@@ -10848,12 +10882,12 @@ function renderBwList() {
     return `
     <div style="margin-bottom:14px;">
       <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
-        <button type="button" data-bw-toggle-month="${escapeHtml(mo)}" title="${open ? '접기' : '펼치기'}" style="display:flex; align-items:center; gap:6px; background:transparent; border:none; cursor:pointer; padding:0; font-family:var(--serif-display); font-style:italic; font-size:16px; color:var(--gold);">
+        <button type="button" data-bw-toggle-month="${escapeHtml(mo)}" title="${open ? L('wordCollapse') : L('wordExpand')}" style="display:flex; align-items:center; gap:6px; background:transparent; border:none; cursor:pointer; padding:0; font-family:var(--serif-display); font-style:italic; font-size:16px; color:var(--gold);">
           <span style="font-family:var(--mono); font-size:12px; font-style:normal;">${open ? '▾' : '▸'}</span>${escapeHtml(mo)}
         </button>
-        <button class="mini-btn" data-bw-month="${escapeHtml(mo)}" style="padding:4px 10px;">이 달 전체 관극</button>
-        <button class="mini-btn" data-bw-month-off="${escapeHtml(mo)}" style="padding:4px 10px;">전체 해제</button>
-        <span style="font-family:var(--mono); font-size:10px; color:var(--ink-faint);">${vs.filter(v=>v.isWatched).length}/${vs.length} 관극</span>
+        <button class="mini-btn" data-bw-month="${escapeHtml(mo)}" style="padding:4px 10px;">${L('bwMonthAllWatch')}</button>
+        <button class="mini-btn" data-bw-month-off="${escapeHtml(mo)}" style="padding:4px 10px;">${L('bwMonthAllOff')}</button>
+        <span style="font-family:var(--mono); font-size:10px; color:var(--ink-faint);">${vs.filter(v=>v.isWatched).length}/${vs.length} ${L('wordWatched')}</span>
       </div>
       ${open ? vs.map(v => bwRowHtml(v, numMap)).join('') : ''}
     </div>`;
@@ -10865,8 +10899,8 @@ function shareBadgeHtml(v) {
   if (!v || v.isLegacy) return '';
   const shared = v.id && v.id.startsWith('perf_') && !v.userAdded;
   return shared
-    ? '<span class="share-badge shared" title="공유 공연 · 모든 사용자에게 보임">공유</span>'
-    : '<span class="share-badge personal" title="개인 회차 · 나만 보임">개인</span>';
+    ? '<span class="share-badge shared" title="' + L('ttlShared') + '">' + L('wordShared') + '</span>'
+    : '<span class="share-badge personal" title="' + L('ttlPersonal') + '">' + L('wordPersonal') + '</span>';
 }
 function bwRowHtml(v, numMap) {
   const encCount = (v.entries || []).length;
@@ -10877,11 +10911,11 @@ function bwRowHtml(v, numMap) {
         <label style="display:flex; align-items:center; gap:8px; cursor:pointer; flex:1;">
           <input type="checkbox" data-bw-watch="${escapeHtml(v.id)}" ${v.isWatched ? 'checked' : ''} style="width:18px; height:18px;">
           <span style="font-family:var(--serif-display); font-style:italic; font-size:18px; color:var(--gold);">#${numMap[v.id]}</span>
-          <span style="font-family:var(--mono); font-size:12px; color:var(--ink-dim);">${escapeHtml(v.date || '날짜없음')}${v.matinee ? ' · ' + escapeHtml(v.matinee) : ''}</span>
-          ${v.isWatched ? '<span style="font-family:var(--mono); font-size:9px; color:var(--blood-bright); letter-spacing:0.2em;">관극</span>' : ''}
+          <span style="font-family:var(--mono); font-size:12px; color:var(--ink-dim);">${escapeHtml(v.date || L('hNoDate'))}${v.matinee ? ' · ' + escapeHtml(v.matinee) : ''}</span>
+          ${v.isWatched ? '<span style="font-family:var(--mono); font-size:9px; color:var(--blood-bright); letter-spacing:0.2em;">' + L('wordWatched') + '</span>' : ''}
           ${shareBadgeHtml(v)}
         </label>
-        <button class="mini-btn" data-bw-expand="${escapeHtml(v.id)}" style="padding:5px 10px;">인카운터 ${encCount ? '(' + encCount + ') ' : ''}${isOpen ? '▴' : '▾'}</button>
+        <button class="mini-btn" data-bw-expand="${escapeHtml(v.id)}" style="padding:5px 10px;">${L('wordEncounter')} ${encCount ? '(' + encCount + ') ' : ''}${isOpen ? '▴' : '▾'}</button>
       </div>
       ${isOpen ? `<div style="padding:0 14px 12px 14px; border-top:1px dotted var(--rule);">${bwEncoderHtml(v)}</div>` : ''}
     </div>`;
@@ -10894,7 +10928,7 @@ function bwEncoderHtml(v) {
   const section = (t) => {
     const items = byType[t] || [];
     if (!items.length) return '';
-    return `<div class="bw-section" style="margin-top:8px;"><div style="font-family:var(--mono); font-size:9px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">${t}</div>
+    return `<div class="bw-section" style="margin-top:8px;"><div style="font-family:var(--mono); font-size:9px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">${sceneTypeLabel(t)}</div>
       <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:4px;">
       ${items.map(s => {
         const actor = autoActorForScene(s, v);
@@ -10908,8 +10942,8 @@ function bwEncoderHtml(v) {
   };
   return `<div class="bw-enc" data-bw-encwrap="${escapeHtml(v.id)}">
     <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:8px 0 2px;">
-      <input type="text" class="bw-enc-search" placeholder="장면·배우 검색" style="flex:1; min-width:140px; padding:5px 8px; font-size:12px;">
-      <label style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--ink-dim); cursor:pointer; white-space:nowrap;"><input type="checkbox" class="bw-enc-castonly" style="width:auto;"> 캐스팅 있는 장면만</label>
+      <input type="text" class="bw-enc-search" placeholder="${L('bwEncSearchPh')}" style="flex:1; min-width:140px; padding:5px 8px; font-size:12px;">
+      <label style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--ink-dim); cursor:pointer; white-space:nowrap;"><input type="checkbox" class="bw-enc-castonly" style="width:auto;"> ${L('bwCastOnly')}</label>
     </div>
     ${section('1:1') + section('인터랙션') + section('워크아웃')}
   </div>`;
@@ -10937,7 +10971,7 @@ function wireBwList() {
     if (guardGuest()) { cb.checked = !cb.checked; return; }
     const v = state.visits.find(x => x.id === cb.dataset.bwWatch);
     if (!v) return;
-    snapshotForUndo('관극 표시 변경');
+    snapshotForUndo(L('undoWatchToggle'));
     v.isWatched = cb.checked;
     bwSyncVisit(v); saveState(); renderHeader();
     renderBwList();
@@ -10957,7 +10991,7 @@ function wireBwList() {
     const v = state.visits.find(x => x.id === cb.dataset.bwEnc);
     const scene = getSceneById(cb.dataset.scene);
     if (!v || !scene) return;
-    snapshotForUndo('인카운터 기록 변경');
+    snapshotForUndo(L('undoEncToggle'));
     if (cb.checked) {
       const actor = autoActorForScene(scene, v);
       if (!(v.entries || []).some(e => e.sceneId === scene.id && e.actor === actor)) {
@@ -10980,21 +11014,21 @@ function wireBwList() {
     const mo = b.dataset.bwMonth;
     const targets = state.visits.filter(v => !v.isLegacy && (v.date || '').slice(0, 7) === mo && !v.isWatched);
     if (!targets.length) { showToast(L('msgAllAlreadyWatched')); return; }
-    snapshotForUndo('이 달 전체 관극');
+    snapshotForUndo(L('undoMonthWatch'));
     targets.forEach(v => { v.isWatched = true; bwSyncVisit(v); });
     saveState(); renderHeader(); renderBwList();
-    showToast(`${mo} ${targets.length}회차 관극 표시`);
+    showToast(Lf('msgMonthWatch', { mo, n: targets.length }));
   }));
   $$('[data-bw-month-off]').forEach(b => b.addEventListener('click', () => {
     if (guardGuest()) return;
     const mo = b.dataset.bwMonthOff;
     const targets = state.visits.filter(v => !v.isLegacy && (v.date || '').slice(0, 7) === mo && v.isWatched);
     if (!targets.length) { showToast(L('msgNoMarkToRemove')); return; }
-    if (!confirm(`${mo} 관극 표시 ${targets.length}건을 모두 해제할까요? (인카운터 기록은 유지됩니다)`)) return;
-    snapshotForUndo('이 달 전체 관극 해제');
+    if (!confirm(Lf('cfmMonthOff', { mo, n: targets.length }))) return;
+    snapshotForUndo(L('undoMonthOff'));
     targets.forEach(v => { v.isWatched = false; bwSyncVisit(v); });
     saveState(); renderHeader(); renderBwList();
-    showToast(`${mo} ${targets.length}회차 관극 해제`);
+    showToast(Lf('msgMonthOff', { mo, n: targets.length }));
   }));
 }
 
