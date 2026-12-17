@@ -1791,6 +1791,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p data-i18n="updatesIntro">최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) 전면 완료</strong> — 마일스톤 축하 팝업, 남은 알림(관극 기록·회차 선택·찜), 생성형 AI 대시보드·평가 배지·공백 칩까지 영어로 전환했습니다. 이로써 앱 전 영역의 UI가 EN 토글을 지원합니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) — 엑셀 업로드 미리보기</strong>(캐스팅·인카운터)의 요약·경고·표 머리글을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) — iOS 홈 화면 추가 안내</strong>(설치 배너·단계별 안내)를 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) — 중복 회차 안내·회차 평가·엑셀 가져오기 미리보기</strong> 등 남은 팝업/버튼을 영어로 전환했습니다.</div></div>
@@ -4257,6 +4258,27 @@ const I18N = {
   impFixHint2: { ko: '해결: 엑셀에 <strong>matinee</strong> 또는 <strong>visit_num</strong> 컬럼을 추가하세요.', en: 'Fix: add a <strong>matinee</strong> or <strong>visit_num</strong> column in Excel.' },
   thNote: { ko: '비고', en: 'Note' },
   importMoreTight: { ko: '…외 {n}건', en: '… and {n} more' },
+  mileReachedTitle: { ko: '🎉 {n}회 공연 달성!', en: '🎉 {n} shows reached!' },
+  mileReachedBody: { ko: '<strong style="color:var(--gold);">{actor}</strong> 님이 <strong>{n}회</strong> 공연을 달성했어요. 축하합니다!', en: '<strong style="color:var(--gold);">{actor}</strong> has reached <strong>{n} shows</strong>. Congratulations!' },
+  mileOneTitle: { ko: '{n}회 공연까지 1회!', en: 'One show to {n}!' },
+  mileOneBody: { ko: '<strong style="color:var(--gold);">{actor}</strong> 님이 현재 <strong>{count}회</strong> — 다음 공연이 바로 <strong>{n}회</strong>예요!', en: '<strong style="color:var(--gold);">{actor}</strong> is at <strong>{count} shows</strong> — the next show is exactly <strong>#{n}</strong>!' },
+  mileNearTitle: { ko: '{n}회 공연 임박', en: '{n} shows approaching' },
+  mileRemain: { ko: '{rem}회 남음', en: '{rem} to go' },
+  mileNearBody: { ko: '<strong style="color:var(--gold);">{actor}</strong> 님이 현재 <strong>{count}회</strong> — <strong>{n}회</strong>까지 <strong>{rem}회</strong> 남았어요.', en: '<strong style="color:var(--gold);">{actor}</strong> is at <strong>{count} shows</strong> — <strong>{rem}</strong> to go until <strong>{n}</strong>.' },
+  msgNewWatched: { ko: '신규 회차로 관극 기록됨', en: 'Recorded as a new watched performance' },
+  msgNewSaved: { ko: '신규 회차로 기록만 저장됨', en: 'Saved as a new performance (not marked watched)' },
+  msgEncRecorded: { ko: '#{v} 회차에 인카운터 {c}개 기록됨', en: '#{v}: {c} encounters recorded' },
+  msgVisitSelected: { ko: '#{v} 회차 선택됨', en: '#{v} selected' },
+  msgVisitAdded: { ko: '#{v} 추가됨', en: '#{v} added' },
+  emptyChip: { ko: '공백 · Empty', en: 'Empty' },
+  aiGen: { ko: '생성형 AI', en: 'Generative AI' },
+  aiHuman: { ko: '사람', en: 'Human' },
+  msgWlAdd: { ko: '{actor} 찜 추가', en: '{actor} added to watchlist' },
+  msgWlRemove: { ko: '{actor} 찜 해제', en: '{actor} removed from watchlist' },
+  rateLabel: { ko: '평가 ', en: 'Rating ' },
+  rateDo: { ko: '평가하기', en: 'Rate' },
+  favPoolLabel: { ko: '후보 · 클릭하여 최애 지정', en: 'Candidates · click to set favorite' },
+  noActorsShow: { ko: '표시할 배우가 없습니다.', en: 'No performers to show.' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
@@ -4526,7 +4548,7 @@ function renderSelected() {
         <div class="selected-item" style="flex-direction: column; align-items: stretch; gap: 0;">
           <div style="display: flex; align-items: center; gap: 12px; width: 100%;">
             <div class="scene-info" style="flex: 1;">
-              <div class="type">${scene.type} · 조합</div>
+              <div class="type">${sceneTypeLabel(scene.type)} · ${L('wordComposite')}</div>
               <div class="role">${escapeHtml(scene.role)}</div>
             </div>
             <button class="remove" data-idx="${i}" title="${L('wordDelete')}">×</button>
@@ -4861,18 +4883,18 @@ function showMilestonePopup(al) {
     const { actor, count, milestone, type } = al;
     let title, sub, body;
     if (type === 'reached') {
-      title = `🎉 ${milestone}회 공연 달성!`;
+      title = Lf('mileReachedTitle', { n: milestone });
       sub = 'MILESTONE REACHED';
-      body = `<strong style="color:var(--gold);">${escapeHtml(actor)}</strong> 님이 <strong>${milestone}회</strong> 공연을 달성했어요. 축하합니다!`;
+      body = Lf('mileReachedBody', { actor: escapeHtml(actor), n: milestone });
     } else if (type === 'one') {
-      title = `${milestone}회 공연까지 1회!`;
+      title = Lf('mileOneTitle', { n: milestone });
       sub = 'ONE TO GO';
-      body = `<strong style="color:var(--gold);">${escapeHtml(actor)}</strong> 님이 현재 <strong>${count}회</strong> — 다음 공연이 바로 <strong>${milestone}회</strong>예요!`;
+      body = Lf('mileOneBody', { actor: escapeHtml(actor), count, n: milestone });
     } else {
       const rem = milestone - count;
-      title = `${milestone}회 공연 임박`;
-      sub = `${rem}회 남음`;
-      body = `<strong style="color:var(--gold);">${escapeHtml(actor)}</strong> 님이 현재 <strong>${count}회</strong> — <strong>${milestone}회</strong>까지 <strong>${rem}회</strong> 남았어요.`;
+      title = Lf('mileNearTitle', { n: milestone });
+      sub = Lf('mileRemain', { rem });
+      body = Lf('mileNearBody', { actor: escapeHtml(actor), count, n: milestone, rem });
     }
     const back = document.createElement('div');
     back.className = 'modal-backdrop open';
@@ -5181,7 +5203,7 @@ $('#saveVisit').addEventListener('click', async () => {
       } else {
         queueAddedVisitPush(visit.id);
       }
-      showToast(watched ? '신규 회차로 관극 기록됨' : '신규 회차로 기록만 저장됨');
+      showToast(watched ? L('msgNewWatched') : L('msgNewSaved'));
     }
   } else {
     // Append entries to an existing visit (and mark as watched)
@@ -5223,7 +5245,7 @@ $('#saveVisit').addEventListener('click', async () => {
     } else {
       queueVisitStatePush(v.id);
     }
-    showToast(`#${getVisitNumMap()[v.id] || ''} 회차에 인카운터 ${entries.length}개 기록됨`);
+    showToast(Lf('msgEncRecorded', { v: getVisitNumMap()[v.id] || '', c: entries.length }));
   }
 
   saveState();
@@ -5846,7 +5868,7 @@ function selectRecordVisit(vid) {
     const d = new Date(v.date + 'T00:00:00');
     recCalMonth = { y: d.getFullYear(), m: d.getMonth() };
   }
-  showToast(`#${getVisitNumMap()[vid] || ''} 회차 선택됨`);
+  showToast(Lf('msgVisitSelected', { v: getVisitNumMap()[vid] || '' }));
 }
 
 function renderRecordCalendar() {
@@ -6835,7 +6857,7 @@ $('#confirmNewPerf').addEventListener('click', () => {
   renderHistory();
   renderHeader();
   populateVisitSelector();
-  showToast(`#${getVisitNumMap()[id] || ''} 추가됨`);
+  showToast(Lf('msgVisitAdded', { v: getVisitNumMap()[id] || '' }));
 });
 
 $('#historySearch').addEventListener('input', debounce(() => { historyPage = 0; renderHistory(); }, 180));
@@ -6890,7 +6912,7 @@ function splitActorString(s) {
 // 배우 집계 전용: 공백 센티넬을 제외한 실제 배우만. (표시는 splitActorString 사용)
 function castingActors(str) { return splitActorString(str).filter(a => a !== CASTING_EMPTY); }
 function castingEmptyChipHtml() {
-  return `<span style="font-family:var(--mono);font-size:10px;letter-spacing:0.12em;color:var(--ink-faint);border:1px solid var(--rule);border-radius:2px;padding:1px 6px;opacity:0.85;">공백 · Empty</span>`;
+  return `<span style="font-family:var(--mono);font-size:10px;letter-spacing:0.12em;color:var(--ink-faint);border:1px solid var(--rule);border-radius:2px;padding:1px 6px;opacity:0.85;">${L('emptyChip')}</span>`;
 }
 
 // Get set of unique actors who appeared in a visit's casting (transcending roles, applying rules 8, 9)
@@ -7035,7 +7057,7 @@ function renderAboutFaq() {
   const dash = $('#faqAiDash');
   if (dash) {
     dash.innerHTML =
-      '<div class="ai-dash-head"><span></span><div class="scale"><b>생성형 AI</b><b>사람</b></div><span></span></div>' +
+      '<div class="ai-dash-head"><span></span><div class="scale"><b>'+L('aiGen')+'</b><b>'+L('aiHuman')+'</b></div><span></span></div>' +
       AI_CONTRIB.map(r => {
         const ai = Math.max(0, Math.min(100, r.ai));
         const markLeft = 100 - ai; // 왼쪽 끝=전부 AI, 오른쪽 끝=전부 사람
@@ -7057,7 +7079,7 @@ function toggleWatchlist(actor) {
   queueWatchlistPush(actor);
   renderStats();
   renderHistory();
-  showToast(adding ? `${actor} 찜 추가` : `${actor} 찜 해제`);
+  showToast(adding ? Lf('msgWlAdd', { actor }) : Lf('msgWlRemove', { actor }));
 }
 function watchlistBadgeHtml(v) {
   if (v.isLegacy || !(state.watchlist || []).length) return '';
@@ -7090,7 +7112,7 @@ function ratingLineHtml(v) {
   if (v.isLegacy) return '';
   const rated = v.ratings && RATE_AXES.some(a => (v.ratings[a[0]] || 0) > 0);
   return `<div class="rate-line">`
-    + `<button class="mini-btn rate-open" data-rate-vid="${escapeHtml(v.id)}">⬡ ${rated ? '평가 ' + rateAvg(v.ratings).toFixed(1) : '평가하기'}</button>`
+    + `<button class="mini-btn rate-open" data-rate-vid="${escapeHtml(v.id)}">⬡ ${rated ? L('rateLabel') + rateAvg(v.ratings).toFixed(1) : L('rateDo')}</button>`
     + (v.review ? `<span class="rate-review-text">“${escapeHtml(v.review)}”</span>` : '')
     + `</div>`;
 }
@@ -9192,7 +9214,7 @@ function renderMyFaves() {
           <div class="fave-role-count">${picks.length ? picks.length + ' PICK' + (picks.length > 1 ? 'S' : '') : ''}</div>
         </div>
         <div class="fave-picks">${picksHtml}</div>
-        <div class="fave-pool-label">후보 · 클릭하여 최애 지정</div>
+        <div class="fave-pool-label">${L('favPoolLabel')}</div>
         <div class="fave-pool">${poolHtml}</div>
       </div>`;
   }).join('');
@@ -9742,7 +9764,7 @@ function renderPhotosGallery() {
     section('DIRECTOR', '디렉터', 'var(--gold)', buckets['active-director'], false) +
     section('UNSET', '미지정', 'var(--ink-faint)', buckets.unset, true);
 
-  wrap.innerHTML = html || '<div class="casting-intro" style="opacity:.7;">표시할 배우가 없습니다.</div>';
+  wrap.innerHTML = html || '<div class="casting-intro" style="opacity:.7;">' + L('noActorsShow') + '</div>';
   wrap.onclick = (e) => {
     const card = e.target.closest('.pg-card');
     if (card && card.dataset.actor && typeof openActorModal === 'function') openActorModal(card.dataset.actor);
