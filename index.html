@@ -1227,7 +1227,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
     <div class="cal-wrap" style="margin-bottom: 8px; display:flex; gap:8px; flex-wrap:wrap;">
       <button class="mini-btn" id="calToggle" style="padding: 6px 14px;" data-i18n="calView">📅 캘린더 보기</button>
-      <button class="mini-btn" id="dlPerfExcel" style="padding: 6px 14px;" title="전체 회차의 캐스팅 정보를 엑셀 파일로 내려받습니다" data-i18n="dlPerfExcel">📥 회차정보 엑셀 · Download</button>
+      <button class="mini-btn" id="dlPerfExcel" style="padding: 6px 14px;" title="전체 회차의 캐스팅 정보를 엑셀 파일로 내려받습니다" data-i18n-title="ttlDlPerfExcel" data-i18n="dlPerfExcel">📥 회차정보 엑셀 · Download</button>
     </div>
     <div id="visitCalendar" class="visit-cal" style="display:none;"></div>
     <div id="historyList"></div>
@@ -1537,7 +1537,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="pairing-query">
       <h3 style="font-family: var(--serif-display); font-size: 20px; font-style: italic; margin-bottom: 16px;" data-i18n="pairSingleQuery">단일 질의 · Single Query</h3>
       <div class="pairing-query-row">
-        <div class="field"><label data-i18n="wordRole">배역</label><select id="pairingFromChar"><option value="">— 선택 —</option></select></div>
+        <div class="field"><label data-i18n="wordRole">배역</label><select id="pairingFromChar"><option value="">${L('npSelect')}</option></select></div>
         <div class="when-was" data-i18n="pairParticleGa">가(이)</div>
         <div class="field"><label data-i18n="wordPerformer">배우</label><select id="pairingFromActor"><option value="" data-i18n="optSelectRoleFirst">— 먼저 배역 선택 —</option></select></div>
       </div>
@@ -1548,8 +1548,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <h3 data-i18n="pairMatrixTitle">페어링 매트릭스 · Cross Matrix</h3>
       <div class="sub-note" data-i18n="pairMatrixNote">두 배역의 모든 배우 조합과 등장 횟수.</div>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
-        <div class="field"><label data-i18n="pairRoleA">배역 A</label><select id="matrixCharA"><option value="">— 선택 —</option></select></div>
-        <div class="field"><label data-i18n="pairRoleB">배역 B</label><select id="matrixCharB"><option value="">— 선택 —</option></select></div>
+        <div class="field"><label data-i18n="pairRoleA">배역 A</label><select id="matrixCharA"><option value="">${L('npSelect')}</option></select></div>
+        <div class="field"><label data-i18n="pairRoleB">배역 B</label><select id="matrixCharB"><option value="">${L('npSelect')}</option></select></div>
       </div>
       <div id="matrixResults"></div>
     </div>
@@ -1791,6 +1791,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p data-i18n="updatesIntro">최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) — 중복 회차 안내·회차 평가·엑셀 가져오기 미리보기</strong> 등 남은 팝업/버튼을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) 마감 — 남은 알림·툴팁·버튼</strong>을 영어로 전환했습니다(되돌리기·팀 배정·사진·가져오기/내보내기·승격 알림, 각종 툴팁, 도움말 버튼 등).</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) 마무리 — 기록 폼·통계 컨트롤·인터랙션 필터</strong>의 남은 라벨/옵션(관극 범위·차트·보기/유형/정렬 드롭다운, 레거시 제외 등)을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 상단 바·검색창·최애 · Faves 탭까지 확장</strong>했습니다 — 언어/도움말/되돌리기 버튼 설명, 통계·인터랙션·최애 검색창, 최애 지정·순위 화면을 영어로 전환했습니다.</div></div>
@@ -4215,6 +4216,20 @@ const I18N = {
   ttlWatchlisted: { ko: '찜 배우', en: 'Watchlisted' },
   statChartHide: { ko: '📊 차트 접기', en: '📊 Hide charts' },
   helpBtnText: { ko: '? 도움말', en: '? Help' },
+  scFreeCombo: { ko: '자유조합', en: 'Free combo' },
+  scDupOk: { ko: '·중복가능', en: '·duplicates OK' },
+  scAddSlot: { ko: '+ 슬롯 추가', en: '+ Add slot' },
+  dupVisitTitle: { ko: '이미 있는 회차예요', en: 'This performance already exists' },
+  dupVisitSub: { ko: '{label} 기록이 이미 있습니다', en: 'A record for {label} already exists' },
+  dupVisitBody: { ko: '그 회차에 이어서 기록할까요, 아니면 별도로 새로 만들까요?', en: 'Add to that performance, or create a separate new one?' },
+  dupVisitAppend: { ko: '이어서 기록', en: 'Add to it' },
+  dupVisitNew: { ko: '새로 만들기', en: 'Create new' },
+  rateClear: { ko: '평가 지우기', en: 'Clear rating' },
+  rateTitle: { ko: '회차 평가', en: 'Rate performance' },
+  importMore: { ko: '… 외 {n}건', en: '… and {n} more' },
+  importConfirmN: { ko: '확정 · {n}건 저장', en: 'Confirm · save {n}' },
+  importConfirm: { ko: '확정 저장', en: 'Confirm & save' },
+  ttlDlPerfExcel: { ko: '전체 회차의 캐스팅 정보를 엑셀 파일로 내려받습니다', en: 'Download all performances\' casting as an Excel file' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
@@ -4445,7 +4460,7 @@ function renderSelected() {
         <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
           <span style="font-family: var(--mono); font-size: 10px; color: var(--gold); min-width: 60px; letter-spacing: 0.1em;">${L('slotWord')} ${si + 1}</span>
           <select data-freecombo-idx="${i}" data-slot-idx="${si}" style="flex: 1; background: var(--paper); border: 1px solid var(--rule); color: var(--ink); font-family: var(--serif-body); padding: 5px 8px; font-size: 12px;">
-            <option value="">— 선택 —</option>
+            <option value="">${L('npSelect')}</option>
             ${pool.map(a => `<option value="${escapeHtml(a)}" ${a === cur ? 'selected' : ''}>${escapeHtml(a)}</option>`).join('')}
           </select>
           ${slots.length > 1 ? `<button data-freecombo-remove="${i}" data-slot="${si}" style="background: none; border: none; color: var(--ink-faint); cursor: pointer; font-size: 14px; padding: 0 4px;">×</button>` : ''}
@@ -4455,14 +4470,14 @@ function renderSelected() {
         <div class="selected-item" style="flex-direction: column; align-items: stretch; gap: 0;">
           <div style="display: flex; align-items: center; gap: 12px; width: 100%;">
             <div class="scene-info" style="flex: 1;">
-              <div class="type">${scene.type} · 자유조합${allowDup ? '·중복가능' : ''}</div>
+              <div class="type">${sceneTypeLabel(scene.type)} · ${L('scFreeCombo')}${allowDup ? L('scDupOk') : ''}</div>
               <div class="role">${escapeHtml(scene.role)}</div>
             </div>
             <button class="remove" data-idx="${i}" title="${L('wordDelete')}">×</button>
           </div>
           <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dotted var(--rule); width: 100%;">
             ${slotRows}
-            <button data-freecombo-add="${i}" style="margin-top: 8px; background: transparent; border: 1px dashed var(--rule); color: var(--ink-faint); font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; padding: 4px 10px; cursor: pointer; text-transform: uppercase;">+ 슬롯 추가</button>
+            <button data-freecombo-add="${i}" style="margin-top: 8px; background: transparent; border: 1px dashed var(--rule); color: var(--ink-faint); font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; padding: 4px 10px; cursor: pointer; text-transform: uppercase;">${L('scAddSlot')}</button>
           </div>
         </div>
       `;
@@ -4694,13 +4709,13 @@ function askDuplicate(label) {
     back.style.zIndex = '400';
     back.innerHTML = `
       <div class="modal" style="max-width:480px; text-align:center;">
-        <h3 style="margin-bottom:6px;">이미 있는 회차예요</h3>
-        <div class="modal-sub">${escapeHtml(label)} 기록이 이미 있습니다</div>
-        <div style="font-size:13px; color:var(--ink-dim); margin:6px 0 14px;">그 회차에 이어서 기록할까요, 아니면 별도로 새로 만들까요?</div>
+        <h3 style="margin-bottom:6px;">${L('dupVisitTitle')}</h3>
+        <div class="modal-sub">${Lf('dupVisitSub', { label: escapeHtml(label) })}</div>
+        <div style="font-size:13px; color:var(--ink-dim); margin:6px 0 14px;">${L('dupVisitBody')}</div>
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-          <button type="button" class="btn" style="width:auto; padding:13px 24px;" data-a="append">이어서 기록</button>
-          <button type="button" class="btn ghost" style="width:auto; padding:13px 24px;" data-a="new">새로 만들기</button>
-          <button type="button" class="btn ghost" style="width:auto; padding:13px 24px;" data-a="cancel">취소</button>
+          <button type="button" class="btn" style="width:auto; padding:13px 24px;" data-a="append">${L('dupVisitAppend')}</button>
+          <button type="button" class="btn ghost" style="width:auto; padding:13px 24px;" data-a="new">${L('dupVisitNew')}</button>
+          <button type="button" class="btn ghost" style="width:auto; padding:13px 24px;" data-a="cancel">${L('wordCancel')}</button>
         </div>
       </div>`;
     document.body.appendChild(back);
@@ -5708,9 +5723,9 @@ function monthsWithData() {
 function fillMonthSelect(el, cur) {
   if (!el) return;
   const months = monthsWithData();
-  el.innerHTML = '<option value="all">전체 기간</option>' + months.map(m => {
+  el.innerHTML = '<option value="all">' + L('allPeriod') + '</option>' + months.map(m => {
     const p = m.split('-');
-    return `<option value="${m}">${p[0]}년 ${parseInt(p[1], 10)}월</option>`;
+    return `<option value="${m}">${uiLang === 'en' ? `${p[0]}/${parseInt(p[1], 10)}` : `${p[0]}년 ${parseInt(p[1], 10)}월`}</option>`;
   }).join('');
   const eff = (cur === 'all' || months.includes(cur)) ? cur : 'all';
   el.value = eff;
@@ -7066,8 +7081,8 @@ function openRatingEditor(visitId) {
     + `<div class="rate-hex"><div id="rateHexSvg">${hexRadarSvg(valsNow(), 168)}</div><div class="rate-avg" id="rateAvg">${anyNow() ? rateAvg(cur).toFixed(1) : '—'}</div></div>`
     + `<div class="rate-rows">${rows}</div>`
     + `<textarea id="rateReview" class="rate-review" rows="2" placeholder="${L('phRateReview')}">${escapeHtml(v.review || '')}</textarea>`
-    + `<div class="rate-actions"><button class="btn-save" id="rateSave">저장</button><button class="btn ghost" id="rateClear" style="width:auto;">평가 지우기</button></div></div>`;
-  openModal('회차 평가', `#${getVisitNumMap()[v.id] || ''} · ${escapeHtml(v.date || '')}`, body);
+    + `<div class="rate-actions"><button class="btn-save" id="rateSave">${L('saveShort')}</button><button class="btn ghost" id="rateClear" style="width:auto;">${L('rateClear')}</button></div></div>`;
+  openModal(L('rateTitle'), `#${getVisitNumMap()[v.id] || ''} · ${escapeHtml(v.date || '')}`, body);
   const box = $('#modalContent');
   const ed = box.querySelector('.rate-editor');
   const refresh = () => {
@@ -10144,10 +10159,10 @@ async function importCasting(file) {
         <thead><tr><th>날짜</th><th>처리</th><th>캐스팅 예시</th></tr></thead>
         <tbody>${previewRows}</tbody>
       </table>
-      ${plan.length > 10 ? `<div style="margin-top: 10px; color: var(--ink-faint); font-size: 12px;">… 외 ${plan.length - 10}건</div>` : ''}
+      ${plan.length > 10 ? `<div style="margin-top: 10px; color: var(--ink-faint); font-size: 12px;">${Lf('importMore', { n: plan.length - 10 })}</div>` : ''}
       <div style="margin-top: 16px; display: flex; gap: 10px;">
-        <button class="btn-save" id="confirmCastingImport">확정 · ${plan.filter(p=>!p.ambiguous).length}건 저장</button>
-        <button class="btn-clear-all" id="cancelCastingImport">취소</button>
+        <button class="btn-save" id="confirmCastingImport">${Lf('importConfirmN', { n: plan.filter(p=>!p.ambiguous).length })}</button>
+        <button class="btn-clear-all" id="cancelCastingImport">${L('wordCancel')}</button>
       </div>
     `);
 
@@ -10304,10 +10319,10 @@ async function importEncounters(file) {
         <thead><tr><th>날짜</th><th>처리</th><th>인카운터</th><th>비고</th></tr></thead>
         <tbody>${previewRows}</tbody>
       </table>
-      ${plan.length > 10 ? `<div style="margin-top: 10px; color: var(--ink-faint); font-size: 12px;">… 외 ${plan.length - 10}건</div>` : ''}
+      ${plan.length > 10 ? `<div style="margin-top: 10px; color: var(--ink-faint); font-size: 12px;">${Lf('importMore', { n: plan.length - 10 })}</div>` : ''}
       <div style="margin-top: 16px; display: flex; gap: 10px;">
-        <button class="btn-save" id="confirmEncImport">확정 저장</button>
-        <button class="btn-clear-all" id="cancelEncImport">취소</button>
+        <button class="btn-save" id="confirmEncImport">${L('importConfirm')}</button>
+        <button class="btn-clear-all" id="cancelEncImport">${L('wordCancel')}</button>
       </div>
     `);
 
