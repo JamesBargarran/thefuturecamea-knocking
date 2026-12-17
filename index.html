@@ -1791,6 +1791,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p data-i18n="updatesIntro">최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) — 관리자 전용 팀 배치·등급/팀 이력 편집</strong> 모달까지 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) 전면 완료</strong> — 마일스톤 축하 팝업, 남은 알림(관극 기록·회차 선택·찜), 생성형 AI 대시보드·평가 배지·공백 칩까지 영어로 전환했습니다. 이로써 앱 전 영역의 UI가 EN 토글을 지원합니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) — 엑셀 업로드 미리보기</strong>(캐스팅·인카운터)의 요약·경고·표 머리글을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) — iOS 홈 화면 추가 안내</strong>(설치 배너·단계별 안내)를 영어로 전환했습니다.</div></div>
@@ -3027,20 +3028,20 @@ function openAssignPicker(charName, team, opts) {
   back.className = 'modal-backdrop open';
   back.style.zIndex = '450';
   const subHead = opts.from
-    ? `적용 시작일: <strong style="color:var(--gold);">${escapeHtml(opts.from)}</strong> 부터 Regular·${teamKo}`
-    : `시즌 시작일부터 (배우 체크인이 더 늦으면 체크인일부터) Regular·${teamKo}`;
+    ? Lf('taFromDate', { from: escapeHtml(opts.from), team: teamKo })
+    : Lf('taFromSeason', { team: teamKo });
   const list = cands.length
     ? cands.map(a => `<button type="button" class="btn ghost" data-pick="${escapeHtml(a)}" style="width:100%; justify-content:flex-start; text-align:left; margin:4px 0; padding:10px 14px;">${escapeHtml(a)}</button>`).join('')
-    : `<div style="color:var(--ink-faint); font-style:italic; padding:16px 0;">배치할 수 있는 배우가 없습니다 (풀의 모든 배우가 이미 ${teamKo} 팀 Regular).</div>`;
+    : `<div style="color:var(--ink-faint); font-style:italic; padding:16px 0;">${Lf('taNoCandidates', { team: teamKo })}</div>`;
   back.innerHTML = `
     <div class="modal" style="max-width:420px;">
-      <h3 style="margin-bottom:4px;">${escapeHtml(charName)} · ${teamKo} 팀 배치</h3>
+      <h3 style="margin-bottom:4px;">${escapeHtml(charName)} · ${Lf('taTitle', { team: teamKo })}</h3>
       <div class="modal-sub">${subHead}</div>
       <div style="max-height:46vh; overflow:auto; margin-top:12px;">${list}</div>
       <div style="display:flex; justify-content:flex-end; margin-top:16px;">
         <button type="button" class="btn ghost" style="width:auto; padding:10px 20px;" data-pick-cancel>${L('close')}</button>
       </div>
-      <div style="margin-top:10px; font-size:11px; color:var(--ink-faint); font-style:italic;">중간 시점 팀 이동은 배우 칩을 눌러 이력에서 편집하세요. 창 바깥/ESC = 닫기</div>
+      <div style="margin-top:10px; font-size:11px; color:var(--ink-faint); font-style:italic;">${L('taHint')}</div>
     </div>`;
   document.body.appendChild(back);
   let done = false;
@@ -3162,10 +3163,10 @@ function manageStatusHistory(charName, actorName) {
   // 두 종류의 시기별 이력을 한 모달에서 편집: 등급(status)과 팀(team).
   // 각 항목은 field로 구분: {key,label,logProp,curProp,valProp,options,mkEmpty}
   const FIELDS = [
-    { key: 'status', label: '등급', logProp: 'statusLog', curProp: 'status', valProp: 'status',
-      emptyLabel: '등급 없음', options: [['', '등급 없음'], ['Regular', 'Regular'], ['Swing', 'Swing']] },
-    { key: 'team', label: '팀', logProp: 'teamLog', curProp: 'team', valProp: 'team',
-      emptyLabel: '팀 없음', options: [['', '팀 없음'], ['Pink', 'Pink'], ['Blue', 'Blue']] },
+    { key: 'status', label: L('hsGrade'), logProp: 'statusLog', curProp: 'status', valProp: 'status',
+      emptyLabel: L('hsNoGrade'), options: [['', L('hsNoGrade')], ['Regular', 'Regular'], ['Swing', 'Swing']] },
+    { key: 'team', label: L('wordTeam'), logProp: 'teamLog', curProp: 'team', valProp: 'team',
+      emptyLabel: L('hsNoTeam'), options: [['', L('hsNoTeam')], ['Pink', 'Pink'], ['Blue', 'Blue']] },
   ];
 
   // 필드별 작업 복사본 생성 + '맨 처음' 기준선(0000-01-01) 항상 유지.
@@ -3190,9 +3191,9 @@ function manageStatusHistory(charName, actorName) {
       <div class="modal-sub">${escapeHtml(charName)} · ${L('hsSub')}</div>
       ${FIELDS.map(f => `
         <div style="margin-top:16px;">
-          <div style="font-family:var(--mono); font-size:11px; letter-spacing:0.18em; color:var(--gold); text-transform:uppercase; margin-bottom:8px;">${f.label} 이력</div>
+          <div style="font-family:var(--mono); font-size:11px; letter-spacing:0.18em; color:var(--gold); text-transform:uppercase; margin-bottom:8px;">${f.label} ${L('wordHistory')}</div>
           <div class="hs-body" data-hs-field="${f.key}" style="max-height:30vh; overflow:auto;"></div>
-          <button type="button" class="btn ghost" data-hs-add="${f.key}" style="width:auto; padding:7px 14px; font-size:11px; margin-top:4px;">＋ ${f.label} 전환 추가</button>
+          <button type="button" class="btn ghost" data-hs-add="${f.key}" style="width:auto; padding:7px 14px; font-size:11px; margin-top:4px;">＋ ${Lf('hsAddChangeFull', { field: f.label })}</button>
         </div>
       `).join('')}
       <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
@@ -4279,6 +4280,15 @@ const I18N = {
   rateDo: { ko: '평가하기', en: 'Rate' },
   favPoolLabel: { ko: '후보 · 클릭하여 최애 지정', en: 'Candidates · click to set favorite' },
   noActorsShow: { ko: '표시할 배우가 없습니다.', en: 'No performers to show.' },
+  taFromDate: { ko: '적용 시작일: <strong style="color:var(--gold);">{from}</strong> 부터 Regular·{team}', en: 'Effective from <strong style="color:var(--gold);">{from}</strong> — Regular·{team}' },
+  taFromSeason: { ko: '시즌 시작일부터 (배우 체크인이 더 늦으면 체크인일부터) Regular·{team}', en: 'From the season start (or the performer\'s check-in if later) — Regular·{team}' },
+  taNoCandidates: { ko: '배치할 수 있는 배우가 없습니다 (풀의 모든 배우가 이미 {team} 팀 Regular).', en: 'No performers to assign (all pool performers are already {team}-team Regulars).' },
+  taTitle: { ko: '{team} 팀 배치', en: '{team} team assignment' },
+  taHint: { ko: '중간 시점 팀 이동은 배우 칩을 눌러 이력에서 편집하세요. 창 바깥/ESC = 닫기', en: 'For a mid-run team change, click the performer chip to edit in history. Click outside / ESC = close' },
+  hsGrade: { ko: '등급', en: 'Grade' },
+  hsNoGrade: { ko: '등급 없음', en: 'No grade' },
+  hsNoTeam: { ko: '팀 없음', en: 'No team' },
+  hsAddChangeFull: { ko: '{field} 전환 추가', en: 'Add {field} change' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
