@@ -1099,17 +1099,17 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       <div class="form-card">
         <h3>New Entry</h3>
         <div class="sub">Visit Details</div>
-        <div class="field"><label>회차 선택 · Visit</label>
+        <div class="field"><label data-i18n="recVisitSelect">회차 선택 · Visit</label>
           <select id="visitSelector">
             <option value="__new__" data-i18n="recOptNew">+ 신규 회차로 기록</option>
           </select>
-          <div class="hint" style="font-size: 11px; margin-top: 4px;">전체 공연 회차에서 선택하면 그 회차에 인카운터이 추가됩니다. "신규 회차"는 시드에 없는 새 공연용.</div>
+          <div class="hint" style="font-size: 11px; margin-top: 4px;" data-i18n="recVisitHint">전체 공연 회차에서 선택하면 그 회차에 인카운터이 추가됩니다. "신규 회차"는 시드에 없는 새 공연용.</div>
           <div class="rec-cal-wrap" style="margin-top:8px;">
             <button type="button" class="mini-btn" id="recCalToggle" style="padding:5px 12px;" data-i18n="recCalPick">📅 캘린더로 고르기</button>
           </div>
           <div id="recordCalendar" class="visit-cal rec-cal" style="display:none; margin-top:8px; margin-bottom:0;"></div>
         </div>
-        <div class="field"><label for="visitDate">Date · 날짜</label><input type="date" id="visitDate"></div>
+        <div class="field"><label for="visitDate" data-i18n="recDateLabel">Date · 날짜</label><input type="date" id="visitDate"></div>
         <div class="field"><label for="visitMatinee" data-i18n="recMatEve">매티네 / 이브닝</label>
           <select id="visitMatinee">
             <option value="">—</option>
@@ -1126,23 +1126,23 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
       <div class="scenes-panel">
         <h3>Encounters</h3>
-        <div class="sub">Select what unfolded · 인카운터 장면을 체크하세요</div>
+        <div class="sub" data-i18n="recSubEnc">Select what unfolded · 인카운터 장면을 체크하세요</div>
         <div class="scene-filter">
           <input type="text" id="sceneSearch" placeholder="배역명 또는 배우명 검색…" data-i18n-ph="phSceneSearch">
-          <label class="alias-toggle" title="배역 별칭 표시/검색"><input type="checkbox" id="aliasShowRecord"> <span data-i18n="recAlias">별칭</span></label>
+          <label class="alias-toggle" title="배역 별칭 표시/검색" data-i18n-title="ttlAliasRoles"><input type="checkbox" id="aliasShowRecord"> <span data-i18n="recAlias">별칭</span></label>
           <button class="pill active" data-type="all" data-i18n="filterAll">전체</button>
           <button class="pill" data-type="1:1">1:1</button>
           <button class="pill" data-type="인터랙션" data-i18n="filterInter">인터랙션</button>
           <button class="pill" data-type="워크아웃" data-i18n="filterWalkout">워크아웃</button>
         </div>
         <div class="selected-drawer">
-          <h4>선택된 장면 · Selected Encounters (<span id="selectedCount">0</span>)</h4>
+          <h4><span data-i18n="recSelectedTitle">선택된 장면 · Selected Encounters</span> (<span id="selectedCount">0</span>)</h4>
           <div id="selectedList"></div>
         </div>
         <div class="scenes-list" id="scenesList"></div>
         <div class="casting-record">
-          <h4>오늘의 캐스팅 · Today's Cast (선택사항)</h4>
-          <div class="hint">이 회차의 캐스팅을 함께 기록해두면, 캐스팅 변천사와 페어링 분석이 자동으로 쌓입니다.</div>
+          <h4 data-i18n="recTodayCast">오늘의 캐스팅 · Today's Cast (선택사항)</h4>
+          <div class="hint" data-i18n="recCastHint">이 회차의 캐스팅을 함께 기록해두면, 캐스팅 변천사와 페어링 분석이 자동으로 쌓입니다.</div>
           <div class="team-bulk-bar" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
             <span style="font-family:var(--mono); font-size:9px; letter-spacing:0.15em; color:var(--ink-faint); text-transform:uppercase;" data-i18n="teamFill">팀 일괄 채우기</span>
             <button type="button" id="bulkPink" class="team-bulk-btn team-bulk-pink" data-i18n="teamPink">Pink팀 적용</button>
@@ -1261,33 +1261,33 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
 
     <div class="casting-mode-toggle" id="statsScopeToggle">
-      <button class="active" data-scope="watched">내 관극</button>
-      <button data-scope="performances">전체 공연</button>
+      <button class="active" data-scope="watched" data-i18n="scopeMine">내 관극</button>
+      <button data-scope="performances" data-i18n="scopeAll">전체 공연</button>
     </div>
 
     <div class="stats-grid" id="topStats"></div>
 
     <div style="margin-bottom: 20px;">
-      <button class="mini-btn" id="chartToggle" style="padding:6px 14px;">📊 차트 보기</button>
+      <button class="mini-btn" id="chartToggle" style="padding:6px 14px;" data-i18n="statChartShow">📊 차트 보기</button>
       <div id="statsCharts" class="stats-charts" style="display:none;"></div>
     </div>
 
     <div class="history-controls">
       <input type="text" id="statsSearch" placeholder="배우명 검색…" data-i18n-ph="phPerfSearch" style="flex: 1; min-width: 200px;">
       <select id="statsView">
-        <option value="performer">배우별 출연 (공연 횟수)</option>
-        <option value="encounter">인카운터별 (1:1/인터랙션/워크아웃)</option>
+        <option value="performer" data-i18n="statViewPerformer">배우별 출연 (공연 횟수)</option>
+        <option value="encounter" data-i18n="statViewEncounter">인카운터별 (1:1/인터랙션/워크아웃)</option>
       </select>
       <select id="statsType" style="display:none;">
-        <option value="all">전체 (1:1 + 인터랙션 + 워크아웃)</option>
-        <option value="1:1">1:1 만</option>
-        <option value="인터랙션">인터랙션만</option>
-        <option value="워크아웃">워크아웃만</option>
+        <option value="all" data-i18n="statTypeAll">전체 (1:1 + 인터랙션 + 워크아웃)</option>
+        <option value="1:1" data-i18n="statType11">1:1 만</option>
+        <option value="인터랙션" data-i18n="statTypeInter">인터랙션만</option>
+        <option value="워크아웃" data-i18n="statTypeWalk">워크아웃만</option>
       </select>
       <select id="statsSort">
-        <option value="count">횟수 많은 순</option>
-        <option value="prob">확률 높은 순</option>
-        <option value="name">이름순</option>
+        <option value="count" data-i18n="statSortCount">횟수 많은 순</option>
+        <option value="prob" data-i18n="statSortProb">확률 높은 순</option>
+        <option value="name" data-i18n="statSortName">이름순</option>
       </select>
     </div>
 
@@ -1347,17 +1347,17 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="history-controls">
       <input type="text" id="interactionSearch" placeholder="배역명 또는 퍼포머 검색…" data-i18n-ph="phIxSearch" style="flex: 1; min-width: 240px;">
-      <select id="interactionActor" title="배우별 필터 — 그 배우와의 인카운터만">
-        <option value="">전체 배우</option>
+      <select id="interactionActor" title="배우별 필터 — 그 배우와의 인카운터만" data-i18n-title="ttlIxActorFilter">
+        <option value="" data-i18n="ixAllActors">전체 배우</option>
       </select>
       <select id="interactionType">
-        <option value="all">전체 유형</option>
+        <option value="all" data-i18n="ixAllTypes">전체 유형</option>
         <option value="1:1">1:1</option>
         <option value="인터랙션" data-i18n="typeInteraction">인터랙션</option>
         <option value="워크아웃" data-i18n="typeWalkout">워크아웃</option>
       </select>
       <label style="display:flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11px; color:var(--ink-dim); white-space:nowrap; cursor:pointer;">
-        <input type="checkbox" id="interactionExcludeLegacy" checked> 레거시 제외
+        <input type="checkbox" id="interactionExcludeLegacy" checked> <span data-i18n="ixExcludeLegacy">레거시 제외</span>
       </label>
     </div>
     <div class="period-ctl" id="ixPeriodCtl">
@@ -1789,8 +1789,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   <div class="page" id="page-updates">
     <h2 class="section-title">Updates</h2>
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
-    <div class="about-prose" style="margin-bottom:12px;"><p>최근 변경 사항 · What's new (newest first)</p></div>
+    <div class="about-prose" style="margin-bottom:12px;"><p data-i18n="updatesIntro">최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) 마무리 — 기록 폼·통계 컨트롤·인터랙션 필터</strong>의 남은 라벨/옵션(관극 범위·차트·보기/유형/정렬 드롭다운, 레거시 제외 등)을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 상단 바·검색창·최애 · Faves 탭까지 확장</strong>했습니다 — 언어/도움말/되돌리기 버튼 설명, 통계·인터랙션·최애 검색창, 최애 지정·순위 화면을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 도움말 · 사용법 팝업까지 확장</strong>했습니다 — 앱 소개·핵심 개념·빠른 시작·탭 안내·팁 전체를 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 대량 관극 엑셀(내보내기·템플릿·레거시)까지 확장</strong>했습니다 — 엑셀 설명, 열 제목·시트명·파일명·알림을 영어로 전환했습니다(업로드 인식은 한/영 모두 지원).</div></div>
@@ -4169,6 +4170,27 @@ const I18N = {
   favNoneYet: { ko: '아직 선택 안 함', en: 'None picked yet' },
   favPicked: { ko: ' (선택됨)', en: ' (picked)' },
   favNoCands: { ko: '후보 배우 없음', en: 'No candidate performers' },
+  recVisitSelect: { ko: '회차 선택 · Visit', en: 'Visit' },
+  recVisitHint: { ko: '전체 공연 회차에서 선택하면 그 회차에 인카운터이 추가됩니다. "신규 회차"는 시드에 없는 새 공연용.', en: 'Pick from all performances to add encounters to that performance. "New performance" is for a show not in the seed.' },
+  recDateLabel: { ko: 'Date · 날짜', en: 'Date' },
+  recSubEnc: { ko: 'Select what unfolded · 인카운터 장면을 체크하세요', en: 'Select what unfolded' },
+  recSelectedTitle: { ko: '선택된 장면 · Selected Encounters', en: 'Selected Encounters' },
+  recTodayCast: { ko: '오늘의 캐스팅 · Today\'s Cast (선택사항)', en: 'Today\'s Cast (optional)' },
+  recCastHint: { ko: '이 회차의 캐스팅을 함께 기록해두면, 캐스팅 변천사와 페어링 분석이 자동으로 쌓입니다.', en: 'Recording this performance\'s casting too builds up casting history and pairing analysis automatically.' },
+  statChartShow: { ko: '📊 차트 보기', en: '📊 Show charts' },
+  statViewPerformer: { ko: '배우별 출연 (공연 횟수)', en: 'By performer (show count)' },
+  statViewEncounter: { ko: '인카운터별 (1:1/인터랙션/워크아웃)', en: 'By encounter (1:1/interaction/walkout)' },
+  statTypeAll: { ko: '전체 (1:1 + 인터랙션 + 워크아웃)', en: 'All (1:1 + interaction + walkout)' },
+  statType11: { ko: '1:1 만', en: '1:1 only' },
+  statTypeInter: { ko: '인터랙션만', en: 'Interaction only' },
+  statTypeWalk: { ko: '워크아웃만', en: 'Walkout only' },
+  statSortCount: { ko: '횟수 많은 순', en: 'Most frequent' },
+  statSortProb: { ko: '확률 높은 순', en: 'Highest probability' },
+  statSortName: { ko: '이름순', en: 'By name' },
+  ttlIxActorFilter: { ko: '배우별 필터 — 그 배우와의 인카운터만', en: 'Filter by performer — only encounters with them' },
+  ixAllTypes: { ko: '전체 유형', en: 'All types' },
+  ixExcludeLegacy: { ko: '레거시 제외', en: 'Exclude legacy' },
+  updatesIntro: { ko: '최근 변경 사항 · What\'s new (newest first)', en: 'What\'s new (newest first)' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
