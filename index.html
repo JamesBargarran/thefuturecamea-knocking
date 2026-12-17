@@ -1054,7 +1054,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
             <button type="button" class="lang-seg" data-lang="ko">한</button>
             <button type="button" class="lang-seg" data-lang="en">EN</button>
           </span>
-          <button id="helpBtn" title="사용법 · 도움말" data-i18n-title="ttlHelp" style="background: transparent; border: 1px solid var(--gold-dim); color: var(--gold); font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; padding: 4px 8px; cursor: pointer;">? 도움말</button>
+          <button id="helpBtn" title="사용법 · 도움말" data-i18n-title="ttlHelp" style="background: transparent; border: 1px solid var(--gold-dim); color: var(--gold); font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; padding: 4px 8px; cursor: pointer;" data-i18n="helpBtnText">? 도움말</button>
           <button id="undoBtn" title="마지막 작업 되돌리기" data-i18n-title="ttlUndo" style="background: transparent; border: 1px solid var(--rule); color: var(--ink-faint); font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em; padding: 4px 8px; cursor: pointer;">↶ UNDO</button>
           <span id="saveIndicator" style="font-family: var(--mono); font-size: 9px; color: var(--ink-faint); letter-spacing: 0.1em; opacity: 0.5; transition: opacity 0.3s;">—</span>
         </div>
@@ -1791,6 +1791,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p data-i18n="updatesIntro">최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) 마감 — 남은 알림·툴팁·버튼</strong>을 영어로 전환했습니다(되돌리기·팀 배정·사진·가져오기/내보내기·승격 알림, 각종 툴팁, 도움말 버튼 등).</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) 마무리 — 기록 폼·통계 컨트롤·인터랙션 필터</strong>의 남은 라벨/옵션(관극 범위·차트·보기/유형/정렬 드롭다운, 레거시 제외 등)을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 상단 바·검색창·최애 · Faves 탭까지 확장</strong>했습니다 — 언어/도움말/되돌리기 버튼 설명, 통계·인터랙션·최애 검색창, 최애 지정·순위 화면을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 16</div><div class="update-text"><strong>[초안] 영어 전환(EN)을 도움말 · 사용법 팝업까지 확장</strong>했습니다 — 앱 소개·핵심 개념·빠른 시작·탭 안내·팁 전체를 영어로 전환했습니다.</div></div>
@@ -2470,7 +2471,7 @@ function undoLast() {
     renderHeader();
     renderHistory();
     renderActive(document.querySelector('.tab.active')?.dataset.page);
-    showToast(`되돌렸습니다: ${last.label}`);
+    showToast(Lf('msgUndone', { label: last.label }));
   } catch (e) { showToast(L('msgUndoFailed')); }
 }
 
@@ -3048,7 +3049,7 @@ function openAssignPicker(charName, team, opts) {
       const actor = btn.dataset.pick;
       const from = opts.from || effectiveAssignFrom(actor, opts.seasonStart);
       if (assignRegularTeam(charName, actor, team, from)) {
-        showToast(`${actor} → ${teamKo} 팀 Regular (${from}~)`);
+        showToast(Lf('msgTeamRegular', { actor, team: teamKo, from }));
         close();
         if (typeof opts.rerender === 'function') opts.rerender();
       }
@@ -3204,11 +3205,11 @@ function manageStatusHistory(charName, actorName) {
   function rowHtml(f, e, i) {
     const isBase = e.from === '0000-01-01';
     const dateCell = isBase
-      ? `<span class="hs-base" title="첫 전환 이전의 모든 회차 (삭제 불가)">맨 처음부터</span>`
+      ? `<span class="hs-base" title="${L('ttlHistBase')}">${L('hsBase')}</span>`
       : `<input type="date" value="${escapeHtml(e.from)}" data-hs-date="${i}">`;
     const delCell = isBase
       ? `<span style="width:28px; flex:0 0 auto;"></span>`
-      : `<button type="button" class="hs-del" data-hs-del="${i}" title="이 구간 삭제">×</button>`;
+      : `<button type="button" class="hs-del" data-hs-del="${i}" title="${L('ttlDelSeg')}">×</button>`;
     return `<div class="hs-row" data-hs-i="${i}">
       ${dateCell}
       <span style="color:var(--ink-faint); font-family:var(--mono); font-size:12px;">→</span>
@@ -3262,7 +3263,7 @@ function manageStatusHistory(charName, actorName) {
       syncFromDom(f);
       for (const e of works[f.key]) {
         if (e.from !== '0000-01-01' && !/^\d{4}-\d{2}-\d{2}$/.test(e.from)) {
-          showToast(`${f.label} 날짜 형식 오류 (YYYY-MM-DD)`); return;
+          showToast(Lf('msgDateFormatErr', { label: f.label })); return;
         }
       }
     }
@@ -4191,6 +4192,29 @@ const I18N = {
   ixAllTypes: { ko: '전체 유형', en: 'All types' },
   ixExcludeLegacy: { ko: '레거시 제외', en: 'Exclude legacy' },
   updatesIntro: { ko: '최근 변경 사항 · What\'s new (newest first)', en: 'What\'s new (newest first)' },
+  msgUndone: { ko: '되돌렸습니다: {label}', en: 'Undone: {label}' },
+  msgTeamRegular: { ko: '{actor} → {team} 팀 Regular ({from}~)', en: '{actor} → {team} team Regular ({from}~)' },
+  msgDateFormatErr: { ko: '{label} 날짜 형식 오류 (YYYY-MM-DD)', en: '{label} date format error (YYYY-MM-DD)' },
+  msgRecordedAfter: { ko: '#{n} 회차에 이어 기록됨', en: 'Recorded after #{n}' },
+  cfmDupVisit: { ko: '이미 #{n} ({d}) 회차가 있습니다.\n그래도 새로 추가할까요? (중복 생성)', en: 'Performance #{n} ({d}) already exists.\nAdd a new one anyway? (creates a duplicate)' },
+  msgPhotoAdded: { ko: '{actor} 사진 추가됨', en: '{actor} photo added' },
+  msgPhotoFail: { ko: '사진 처리 실패: ', en: 'Photo processing failed: ' },
+  cfmPhotoDel: { ko: '{actor} 사진을 삭제할까요? (공유 데이터)', en: 'Delete {actor}\'s photo? (shared data)' },
+  msgPhotoDeleted: { ko: '{actor} 사진 삭제됨', en: '{actor} photo deleted' },
+  msgImportDone2: { ko: '완료: 신규 {new}건, 업데이트 {update}건', en: 'Done: {new} new, {update} updated' },
+  cfmPromote: { ko: '{n}개의 개인 회차를 공유 공연으로 승격할까요?\n\n· 날짜 / 회차 / 캐스팅 → 모두에게 공유\n· 내 인카운터 / 관극 표시 → 내 개인 기록으로 유지\n\n(되돌리려면 상단 UNDO)', en: 'Promote {n} personal visits to shared performances?\n\n· Date / performance / casting → shared with everyone\n· My encounters / watched marks → kept as my personal records\n\n(Use UNDO at top to revert)' },
+  msgPromoted: { ko: '{n}개 회차를 공유 공연으로 승격했습니다', en: 'Promoted {n} performances to shared' },
+  msgFileReadErr: { ko: '파일을 읽을 수 없습니다: ', en: 'Could not read file: ' },
+  msgSeedUpdated: { ko: '시드 업데이트: 신규 {added}, 업데이트 {updated}', en: 'Seed updated: {added} new, {updated} updated' },
+  msgDeleteFail: { ko: '삭제 실패: ', en: 'Delete failed: ' },
+  ttlHistBase: { ko: '첫 전환 이전의 모든 회차 (삭제 불가)', en: 'All visits before the first change (cannot delete)' },
+  hsBase: { ko: '맨 처음부터', en: 'From the start' },
+  ttlDelSeg: { ko: '이 구간 삭제', en: 'Delete this segment' },
+  wordDelete: { ko: '삭제', en: 'Delete' },
+  ttlShowBadge: { ko: '기록된 공연 {show}회 · {n}회 돌파 기념', en: '{show} recorded shows · {n}-show milestone' },
+  ttlWatchlisted: { ko: '찜 배우', en: 'Watchlisted' },
+  statChartHide: { ko: '📊 차트 접기', en: '📊 Hide charts' },
+  helpBtnText: { ko: '? 도움말', en: '? Help' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
@@ -4434,7 +4458,7 @@ function renderSelected() {
               <div class="type">${scene.type} · 자유조합${allowDup ? '·중복가능' : ''}</div>
               <div class="role">${escapeHtml(scene.role)}</div>
             </div>
-            <button class="remove" data-idx="${i}" title="삭제">×</button>
+            <button class="remove" data-idx="${i}" title="${L('wordDelete')}">×</button>
           </div>
           <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dotted var(--rule); width: 100%;">
             ${slotRows}
@@ -4463,7 +4487,7 @@ function renderSelected() {
               <div class="type">${scene.type} · 조합</div>
               <div class="role">${escapeHtml(scene.role)}</div>
             </div>
-            <button class="remove" data-idx="${i}" title="삭제">×</button>
+            <button class="remove" data-idx="${i}" title="${L('wordDelete')}">×</button>
           </div>
           <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dotted var(--rule); width: 100%;">
             ${compRows}
@@ -4480,7 +4504,7 @@ function renderSelected() {
         <select data-idx="${i}">
           ${getSceneActorPool(scene).map(a => `<option value="${escapeHtml(a)}" ${a === sel.actor ? 'selected' : ''}>${escapeHtml(a)}</option>`).join('')}
         </select>
-        <button class="remove" data-idx="${i}" title="삭제">×</button>
+        <button class="remove" data-idx="${i}" title="${L('wordDelete')}">×</button>
       </div>
     `;
   }).join('');
@@ -5082,7 +5106,7 @@ $('#saveVisit').addEventListener('click', async () => {
         if (v.userAdded || (v.id && !v.id.startsWith('perf_'))) queueAddedVisitPush(v.id);
         else if (currentUserIsAdmin) { queuePerformancePush(v.id); queueVisitStatePush(v.id); }
         else queueVisitStatePush(v.id);
-        showToast(`#${nm[v.id]} 회차에 이어 기록됨`);
+        showToast(Lf('msgRecordedAfter', { n: nm[v.id] }));
         appended = true;
       }
     }
@@ -6719,7 +6743,7 @@ $('#confirmNewPerf').addEventListener('click', () => {
   const _dup = matchImportVisit(date, matinee, null);
   if (_dup) {
     const _nm = getVisitNumMap();
-    if (!confirm(`이미 #${_nm[_dup.id]} (${_dup.date}${_dup.matinee ? ' ' + _dup.matinee : ''}) 회차가 있습니다.\n그래도 새로 추가할까요? (중복 생성)`)) return;
+    if (!confirm(Lf('cfmDupVisit', { n: _nm[_dup.id], d: `${_dup.date}${_dup.matinee ? ' ' + _dup.matinee : ''}` }))) return;
   }
 
   const casting = {};
@@ -6921,7 +6945,7 @@ function allTimeShowCount(actor) {
 function milestoneBadgeHtml(showCount) {
   const n = Math.floor((showCount || 0) / BADGE_STEP) * BADGE_STEP;
   if (n < BADGE_STEP) return '';
-  return `<span class="show-badge" title="기록된 공연 ${showCount}회 · ${n}회 돌파 기념 / ${n}-show milestone">✦ ${n}</span>`;
+  return `<span class="show-badge" title="${Lf('ttlShowBadge', { show: showCount, n })}">✦ ${n}</span>`;
 }
 
 // 기록된 공연이 많을수록 더 밝게 빛나는 금빛 테두리(glowing edges). dim=체크아웃(떠난 거주자)은 은은하게.
@@ -6956,7 +6980,7 @@ function performerActivityTimeline(actor) {
     const c = counts[i];
     const h = c ? Math.max(10, Math.round(c / max * 100)) : 0;
     const op = c ? (0.3 + 0.7 * (c / max)).toFixed(2) : 0;
-    return `<div class="timeline-seg" title="${escapeHtml(s.name || s.id)} · ${c}회"><div class="fill" style="height:${h}%; opacity:${op};"></div></div>`;
+    return `<div class="timeline-seg" title="${escapeHtml(s.name || s.id)} · ${c}${L('unitHoe')}"><div class="fill" style="height:${h}%; opacity:${op};"></div></div>`;
   }).join('');
   const lab = s => escapeHtml((s && (s.name || s.id) || '').toString());
   return `<div class="timeline-strip">${segs}</div><div class="timeline-legend"><span>${lab(seasons[0])}</span><span>시즌별 출연 · by season</span><span>${lab(seasons[seasons.length - 1])}</span></div>`;
@@ -6999,7 +7023,7 @@ function watchlistBadgeHtml(v) {
   const hits = new Set();
   Object.values(v.casting || {}).forEach(a => castingActors(a).forEach(x => { if (wl.has(x)) hits.add(x); }));
   if (!hits.size) return '';
-  return `<span class="wl-badge" title="찜 배우: ${escapeHtml([...hits].join(', '))}">★${hits.size}</span>`;
+  return `<span class="wl-badge" title="${L('ttlWatchlisted')}: ${escapeHtml([...hits].join(', '))}">★${hits.size}</span>`;
 }
 const RATE_AXES = [['env','관극환경'],['cast','캐스팅'],['enc','인카운터'],['manner','관객매너'],['immersion','몰입도'],['route','동선']];
 function hexRadarSvg(vals, size) {
@@ -7303,7 +7327,7 @@ $('#chartToggle') && $('#chartToggle').addEventListener('click', () => {
   const el = $('#statsCharts');
   const open = el.style.display === 'none';
   el.style.display = open ? '' : 'none';
-  $('#chartToggle').textContent = open ? '📊 차트 접기' : '📊 차트 보기';
+  $('#chartToggle').textContent = open ? L('statChartHide') : L('statChartShow');
   if (open) renderStatsCharts();
 });
 // 기간 선택 컨트롤(전체/시즌별/연도별/월별) — 세그먼트 토글 + 보조 드롭다운
@@ -8490,7 +8514,7 @@ function renderPoolEditor() {
         propagateActorToLinkedScenes(c.name, name);
         renderPoolEditor();
         renderSelected(); renderCastingInputs();
-        showToast(`${name} 추가됨`);
+        showToast(Lf('msgPerfAdded', { name }));
       });
     }
 
@@ -8520,7 +8544,7 @@ function renderPoolEditor() {
         propagateActorToLinkedScenes(c.name, name);
         renderPoolEditor();
         renderSelected(); renderCastingInputs();
-        showToast(`${name} 추가됨`);
+        showToast(Lf('msgPerfAdded', { name }));
       });
     }
   });
@@ -9445,19 +9469,19 @@ function openPerfPhotoPicker(actor) {
       if (!state.performerPhotos) state.performerPhotos = {};
       mutate(() => { state.performerPhotos[actor] = uri; });
       queuePerformerPhotoPush(actor);
-      showToast(`${actor} 사진 추가됨`);
+      showToast(Lf('msgPhotoAdded', { actor }));
       renderPerformers();
-    } catch (e) { showToast('사진 처리 실패: ' + e.message); }
+    } catch (e) { showToast(L('msgPhotoFail') + e.message); }
   };
   inp.click();
 }
 function deletePerfPhoto(actor) {
   if (guardGuest()) return;
   if (!(state.performerPhotos && state.performerPhotos[actor])) return;
-  if (!confirm(`${actor} 사진을 삭제할까요? (공유 데이터)`)) return;
+  if (!confirm(Lf('cfmPhotoDel', { actor }))) return;
   mutate(() => { delete state.performerPhotos[actor]; });
   queuePerformerPhotoPush(actor);
-  showToast(`${actor} 사진 삭제됨`);
+  showToast(Lf('msgPhotoDeleted', { actor }));
   renderPerformers();
 }
 
@@ -10164,7 +10188,7 @@ async function importCasting(file) {
       });
       hidePreview();
       renderHeader();
-      showToast(`완료: 신규 ${savedNew}건, 업데이트 ${savedUpdate}건${skipped ? `, 건너뜀 ${skipped}건` : ''}`);
+      showToast(Lf('msgImportDone2', { new: savedNew, update: savedUpdate }) + (skipped ? Lf('msgImportSkip', { n: skipped }) : ''));
     });
     $('#cancelCastingImport').addEventListener('click', hidePreview);
   }).catch(err => {
@@ -10427,7 +10451,7 @@ async function promotePersonalToShared() {
   if (!currentUserIsAdmin) { showToast(L('msgAdminOnly')); return; }
   const targets = state.visits.filter(v => !v.isLegacy && v.userAdded && v.id && !v.id.startsWith('perf_') && v.date);
   if (!targets.length) { showToast(L('msgNoPersonalToPromote')); return; }
-  if (!confirm(`${targets.length}개의 개인 회차를 공유 공연으로 승격할까요?\n\n· 날짜 / 회차 / 캐스팅 → 모두에게 공유\n· 내 인카운터 / 관극 표시 → 내 개인 기록으로 유지\n\n(되돌리려면 상단 UNDO)`)) return;
+  if (!confirm(Lf('cfmPromote', { n: targets.length }))) return;
   snapshotForUndo('개인 회차 → 공유 공연 승격');
   const now = Date.now();
   const oldIds = [];
@@ -10456,7 +10480,7 @@ async function promotePersonalToShared() {
       persistPushQueue();
     } catch (e) { console.error('promote cleanup delete failed', e); }
   }
-  showToast(`${oldIds.length}개 회차를 공유 공연으로 승격했습니다`);
+  showToast(Lf('msgPromoted', { n: oldIds.length }));
 }
 $('#promoteToShared') && $('#promoteToShared').addEventListener('click', promotePersonalToShared);
 
@@ -10524,7 +10548,7 @@ $('#importFile').addEventListener('change', (e) => {
         mergeFromImport(imported);
       }
     } catch (err) {
-      showToast('파일을 읽을 수 없습니다: ' + err.message);
+      showToast(L('msgFileReadErr') + err.message);
     }
   };
   reader.readAsText(file);
@@ -10582,7 +10606,7 @@ function mergeFromImport(imported) {
   });
   renderHeader();
   renderHistory();
-  showToast(`시드 업데이트: 신규 ${added}, 업데이트 ${updated}`);
+  showToast(Lf('msgSeedUpdated', { added, updated }));
 }
 
 $('#deleteLegacy').addEventListener('click', () => {
@@ -10627,7 +10651,7 @@ $('#deleteAccount').addEventListener('click', async () => {
     setTimeout(() => location.reload(), 1500);
   } catch (e) {
     console.error('deleteAccount error', e);
-    showToast('삭제 실패: ' + e.message);
+    showToast(L('msgDeleteFail') + e.message);
   }
 });
 
