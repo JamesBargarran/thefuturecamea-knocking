@@ -1791,6 +1791,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p data-i18n="updatesIntro">최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) — iOS 홈 화면 추가 안내</strong>(설치 배너·단계별 안내)를 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) — 중복 회차 안내·회차 평가·엑셀 가져오기 미리보기</strong> 등 남은 팝업/버튼을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) 마감 — 남은 알림·툴팁·버튼</strong>을 영어로 전환했습니다(되돌리기·팀 배정·사진·가져오기/내보내기·승격 알림, 각종 툴팁, 도움말 버튼 등).</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) 마무리 — 기록 폼·통계 컨트롤·인터랙션 필터</strong>의 남은 라벨/옵션(관극 범위·차트·보기/유형/정렬 드롭다운, 레거시 제외 등)을 영어로 전환했습니다.</div></div>
@@ -4230,6 +4231,13 @@ const I18N = {
   importConfirmN: { ko: '확정 · {n}건 저장', en: 'Confirm · save {n}' },
   importConfirm: { ko: '확정 저장', en: 'Confirm & save' },
   ttlDlPerfExcel: { ko: '전체 회차의 캐스팅 정보를 엑셀 파일로 내려받습니다', en: 'Download all performances\' casting as an Excel file' },
+  pwaAddHome: { ko: '앱을 홈 화면에 추가', en: 'app — Add to Home Screen' },
+  pwaInstall: { ko: '설치', en: 'Install' },
+  wordClose: { ko: '닫기', en: 'Close' },
+  pwaSheetTitle: { ko: '홈 화면에 추가', en: 'Add to Home Screen' },
+  pwaStep1: { ko: 'Safari 하단의 <b>공유</b> 버튼(네모에 화살표)을 누르세요.', en: 'Tap the <b>Share</b> button (a square with an arrow) at the bottom of Safari.' },
+  pwaStep2: { ko: '메뉴에서 <b>홈 화면에 추가</b> 를 선택하세요.', en: 'Choose <b>Add to Home Screen</b> from the menu.' },
+  pwaStep3: { ko: '오른쪽 위 <b>추가</b> 를 누르면 완료됩니다.', en: 'Tap <b>Add</b> at the top right to finish.' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
@@ -12842,9 +12850,9 @@ document.addEventListener('keydown', (e) => {
     if(bar) return bar;
     bar=document.createElement('div'); bar.id='pwaBar';
     bar.innerHTML='<img class="pwa-ico" src="icon-192.png" alt="">'
-      +'<div class="pwa-txt"><b>McKithan</b> 앱을 홈 화면에 추가</div>'
-      +'<button class="pwa-go" type="button">설치</button>'
-      +'<button class="pwa-x" type="button" aria-label="닫기">&times;</button>';
+      +'<div class="pwa-txt"><b>McKithan</b> '+L('pwaAddHome')+'</div>'
+      +'<button class="pwa-go" type="button">'+L('pwaInstall')+'</button>'
+      +'<button class="pwa-x" type="button" aria-label="'+L('wordClose')+'">&times;</button>';
     document.body.appendChild(bar);
     bar.querySelector('.pwa-x').onclick=function(){ bar.style.display='none'; setDismissed(); };
     bar.querySelector('.pwa-go').onclick=function(){
@@ -12858,10 +12866,10 @@ document.addEventListener('keydown', (e) => {
   function buildSheet(){
     if(sheet) return sheet;
     sheet=document.createElement('div'); sheet.id='pwaSheet';
-    sheet.innerHTML='<div class="pwa-card"><h3>홈 화면에 추가</h3>'
-      +'<div class="step"><span class="n">1</span><span>Safari 하단의 <b>공유</b> 버튼(네모에 화살표)을 누르세요.</span></div>'
-      +'<div class="step"><span class="n">2</span><span>메뉴에서 <b>홈 화면에 추가</b> 를 선택하세요.</span></div>'
-      +'<div class="step"><span class="n">3</span><span>오른쪽 위 <b>추가</b> 를 누르면 완료됩니다.</span></div>'
+    sheet.innerHTML='<div class="pwa-card"><h3>'+L('pwaSheetTitle')+'</h3>'
+      +'<div class="step"><span class="n">1</span><span>'+L('pwaStep1')+'</span></div>'
+      +'<div class="step"><span class="n">2</span><span>'+L('pwaStep2')+'</span></div>'
+      +'<div class="step"><span class="n">3</span><span>'+L('pwaStep3')+'</span></div>'
       +'<button class="pwa-ok" type="button">'+L('confirm')+'</button></div>';
     document.body.appendChild(sheet);
     sheet.querySelector('.pwa-ok').onclick=function(){ sheet.style.display='none'; setDismissed(); };
