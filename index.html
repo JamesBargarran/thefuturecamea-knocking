@@ -1791,6 +1791,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p data-i18n="updatesIntro">최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) — 엑셀 업로드 미리보기</strong>(캐스팅·인카운터)의 요약·경고·표 머리글을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) — iOS 홈 화면 추가 안내</strong>(설치 배너·단계별 안내)를 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) — 중복 회차 안내·회차 평가·엑셀 가져오기 미리보기</strong> 등 남은 팝업/버튼을 영어로 전환했습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 17</div><div class="update-text"><strong>[초안] 영어 전환(EN) 마감 — 남은 알림·툴팁·버튼</strong>을 영어로 전환했습니다(되돌리기·팀 배정·사진·가져오기/내보내기·승격 알림, 각종 툴팁, 도움말 버튼 등).</div></div>
@@ -4238,6 +4239,24 @@ const I18N = {
   pwaStep1: { ko: 'Safari 하단의 <b>공유</b> 버튼(네모에 화살표)을 누르세요.', en: 'Tap the <b>Share</b> button (a square with an arrow) at the bottom of Safari.' },
   pwaStep2: { ko: '메뉴에서 <b>홈 화면에 추가</b> 를 선택하세요.', en: 'Choose <b>Add to Home Screen</b> from the menu.' },
   pwaStep3: { ko: '오른쪽 위 <b>추가</b> 를 누르면 완료됩니다.', en: 'Tap <b>Add</b> at the top right to finish.' },
+  wordUpdate: { ko: '업데이트', en: 'Updated' },
+  wordNew: { ko: '신규', en: 'New' },
+  impCastPreview: { ko: '캐스팅 업로드 미리보기', en: 'Casting upload preview' },
+  impVisitsToProcess: { ko: '회차 처리 예정', en: 'performances to process' },
+  impSkippedRows: { ko: '⚠ 건너뛴 행 ({n}개) — 같은 날 복수 회차 구분 불가', en: '⚠ Skipped rows ({n}) — can\'t tell apart multiple performances on the same day' },
+  impFixHint: { ko: '해결: 엑셀에 <strong>matinee</strong>(마티네/이브닝) 또는 <strong>visit_num</strong> 컬럼을 추가하세요.', en: 'Fix: add a <strong>matinee</strong> (matinee/evening) or <strong>visit_num</strong> column in Excel.' },
+  impUnknownChars: { ko: '⚠ 등록되지 않은 캐릭터 ({n}개)', en: '⚠ Unregistered characters ({n})' },
+  impUnknownHint: { ko: '— 이 캐릭터들의 캐스팅도 함께 저장됩니다. 나중에 캐스팅 풀에서 정식 등록하세요.', en: '— these characters\' casting is saved too. Register them properly in the casting pool later.' },
+  thProcess: { ko: '처리', en: 'Action' },
+  thCastingEx: { ko: '캐스팅 예시', en: 'Casting example' },
+  impEncPreview: { ko: '인카운터 업로드 미리보기', en: 'Encounter upload preview' },
+  wordPerfs: { ko: '회차', en: 'performances' },
+  wordNewScenes: { ko: '새 장면', en: 'new scenes' },
+  impNewScenes: { ko: '새로 만들 장면 ({n}개)', en: 'Scenes to create ({n})' },
+  impSkippedVisits: { ko: '⚠ 건너뛴 회차 ({n}개) — 같은 날 복수 회차 구분 불가', en: '⚠ Skipped performances ({n}) — can\'t tell apart multiple on the same day' },
+  impFixHint2: { ko: '해결: 엑셀에 <strong>matinee</strong> 또는 <strong>visit_num</strong> 컬럼을 추가하세요.', en: 'Fix: add a <strong>matinee</strong> or <strong>visit_num</strong> column in Excel.' },
+  thNote: { ko: '비고', en: 'Note' },
+  importMoreTight: { ko: '…외 {n}건', en: '… and {n} more' },
 };
 // 현재 언어 문자열 — 동적으로 생성되는 팝업 빌더에서 사용.
 function L(key) { const e = I18N[key]; return e ? (uiLang === 'en' ? e.en : e.ko) : key; }
@@ -10139,32 +10158,32 @@ async function importCasting(file) {
     const previewRows = plan.slice(0, 10).map(p => {
       const charList = Object.entries(p.casting).slice(0, 3).map(([k, v]) => `${k}=${v}`).join(', ');
       const more = Object.keys(p.casting).length > 3 ? ` +${Object.keys(p.casting).length - 3}` : '';
-      return `<tr><td>${escapeHtml(p.date)}</td><td>${p.existing ? '<span style="color: var(--gold);">업데이트</span>' : '<span style="color: var(--blood-bright);">신규</span>'}</td><td>${escapeHtml(charList + more)}</td></tr>`;
+      return `<tr><td>${escapeHtml(p.date)}</td><td>${p.existing ? '<span style="color: var(--gold);">' + L('wordUpdate') + '</span>' : '<span style="color: var(--blood-bright);">' + L('wordNew') + '</span>'}</td><td>${escapeHtml(charList + more)}</td></tr>`;
     }).join('');
 
     showPreview(`
-      <div class="preview-title">캐스팅 업로드 미리보기</div>
+      <div class="preview-title">${L('impCastPreview')}</div>
       <div class="preview-stats">
-        <div class="preview-stat"><strong>${plan.filter(p=>!p.ambiguous).length}</strong> 회차 처리 예정</div>
-        <div class="preview-stat"><strong>${newCount}</strong> 신규</div>
-        <div class="preview-stat"><strong>${updateCount}</strong> 업데이트</div>
+        <div class="preview-stat"><strong>${plan.filter(p=>!p.ambiguous).length}</strong> ${L('impVisitsToProcess')}</div>
+        <div class="preview-stat"><strong>${newCount}</strong> ${L('wordNew')}</div>
+        <div class="preview-stat"><strong>${updateCount}</strong> ${L('wordUpdate')}</div>
       </div>
       ${warnings.length > 0 ? `
         <div class="warning-list">
-          <div class="warn-title">⚠ 건너뛴 행 (${warnings.length}개) — 같은 날 복수 회차 구분 불가</div>
+          <div class="warn-title">${Lf('impSkippedRows', { n: warnings.length })}</div>
           ${warnings.slice(0, 8).map(w => escapeHtml(w)).join('<br>')}
-          ${warnings.length > 8 ? `<br>… 외 ${warnings.length - 8}건` : ''}
-          <div style="margin-top:6px;">해결: 엑셀에 <strong>matinee</strong>(마티네/이브닝) 또는 <strong>visit_num</strong> 컬럼을 추가하세요.</div>
+          ${warnings.length > 8 ? `<br>${Lf('importMore', { n: warnings.length - 8 })}` : ''}
+          <div style="margin-top:6px;">${L('impFixHint')}</div>
         </div>
       ` : ''}
       ${unknownChars.length > 0 ? `
         <div class="warning-list">
-          <div class="warn-title">⚠ 등록되지 않은 캐릭터 (${unknownChars.length}개)</div>
-          ${unknownChars.join(', ')} — 이 캐릭터들의 캐스팅도 함께 저장됩니다. 나중에 캐스팅 풀에서 정식 등록하세요.
+          <div class="warn-title">${Lf('impUnknownChars', { n: unknownChars.length })}</div>
+          ${unknownChars.join(', ')} ${L('impUnknownHint')}
         </div>
       ` : ''}
       <table>
-        <thead><tr><th>날짜</th><th>처리</th><th>캐스팅 예시</th></tr></thead>
+        <thead><tr><th>${L('xlHeadDate')}</th><th>${L('thProcess')}</th><th>${L('thCastingEx')}</th></tr></thead>
         <tbody>${previewRows}</tbody>
       </table>
       ${plan.length > 10 ? `<div style="margin-top: 10px; color: var(--ink-faint); font-size: 12px;">${Lf('importMore', { n: plan.length - 10 })}</div>` : ''}
@@ -10299,32 +10318,32 @@ async function importEncounters(file) {
     const totalEntries = plan.reduce((s, p) => s + p.validEntries.length + p.unknown.length, 0);
 
     const previewRows = plan.slice(0, 10).map(p => {
-      return `<tr><td>${escapeHtml(p.date)}</td><td>${p.existing ? '<span style="color: var(--gold);">업데이트</span>' : '<span style="color: var(--blood-bright);">신규</span>'}</td><td>${p.validEntries.length + p.unknown.length}</td>${p.unknown.length > 0 ? `<td style="color: var(--blood-bright);">${p.unknown.length} 새 장면</td>` : '<td></td>'}</tr>`;
+      return `<tr><td>${escapeHtml(p.date)}</td><td>${p.existing ? '<span style="color: var(--gold);">' + L('wordUpdate') + '</span>' : '<span style="color: var(--blood-bright);">' + L('wordNew') + '</span>'}</td><td>${p.validEntries.length + p.unknown.length}</td>${p.unknown.length > 0 ? `<td style="color: var(--blood-bright);">${p.unknown.length} ${L('wordNewScenes')}</td>` : '<td></td>'}</tr>`;
     }).join('');
 
     showPreview(`
-      <div class="preview-title">인카운터 업로드 미리보기</div>
+      <div class="preview-title">${L('impEncPreview')}</div>
       <div class="preview-stats">
-        <div class="preview-stat"><strong>${plan.length}</strong> 회차</div>
-        <div class="preview-stat"><strong>${newCount}</strong> 신규 / <strong>${updateCount}</strong> 업데이트</div>
-        <div class="preview-stat"><strong>${totalEntries}</strong> 인카운터</div>
-        ${newScenes.length > 0 ? `<div class="preview-stat"><strong>${newScenes.length}</strong> 새 장면</div>` : ''}
+        <div class="preview-stat"><strong>${plan.length}</strong> ${L('wordPerfs')}</div>
+        <div class="preview-stat"><strong>${newCount}</strong> ${L('wordNew')} / <strong>${updateCount}</strong> ${L('wordUpdate')}</div>
+        <div class="preview-stat"><strong>${totalEntries}</strong> ${L('wordEncounter')}</div>
+        ${newScenes.length > 0 ? `<div class="preview-stat"><strong>${newScenes.length}</strong> ${L('wordNewScenes')}</div>` : ''}
       </div>
       ${newScenes.length > 0 ? `
         <div class="warning-list">
-          <div class="warn-title">새로 만들 장면 (${newScenes.length}개)</div>
-          ${newScenes.slice(0, 8).map(s => `${s.type}: ${s.role}`).join(', ')}${newScenes.length > 8 ? ` …외 ${newScenes.length - 8}건` : ''}
+          <div class="warn-title">${Lf('impNewScenes', { n: newScenes.length })}</div>
+          ${newScenes.slice(0, 8).map(s => `${sceneTypeLabel(s.type)}: ${s.role}`).join(', ')}${newScenes.length > 8 ? ` ${Lf('importMoreTight', { n: newScenes.length - 8 })}` : ''}
         </div>
       ` : ''}
       ${warnings.length > 0 ? `
         <div class="warning-list">
-          <div class="warn-title">⚠ 건너뛴 회차 (${warnings.length}개) — 같은 날 복수 회차 구분 불가</div>
-          ${warnings.slice(0, 8).map(w => escapeHtml(w)).join('<br>')}${warnings.length > 8 ? `<br>…외 ${warnings.length - 8}건` : ''}
-          <div style="margin-top:6px;">해결: 엑셀에 <strong>matinee</strong> 또는 <strong>visit_num</strong> 컬럼을 추가하세요.</div>
+          <div class="warn-title">${Lf('impSkippedVisits', { n: warnings.length })}</div>
+          ${warnings.slice(0, 8).map(w => escapeHtml(w)).join('<br>')}${warnings.length > 8 ? `<br>${Lf('importMoreTight', { n: warnings.length - 8 })}` : ''}
+          <div style="margin-top:6px;">${L('impFixHint2')}</div>
         </div>
       ` : ''}
       <table>
-        <thead><tr><th>날짜</th><th>처리</th><th>인카운터</th><th>비고</th></tr></thead>
+        <thead><tr><th>${L('xlHeadDate')}</th><th>${L('thProcess')}</th><th>${L('wordEncounter')}</th><th>${L('thNote')}</th></tr></thead>
         <tbody>${previewRows}</tbody>
       </table>
       ${plan.length > 10 ? `<div style="margin-top: 10px; color: var(--ink-faint); font-size: 12px;">${Lf('importMore', { n: plan.length - 10 })}</div>` : ''}
