@@ -14,7 +14,8 @@
  */
 'use strict';
 
-const CACHE = 'mckithan-v2';
+// v3(2026-12-21): 배우 사진 분리(snm_photos/) + 새 버전 알림(version.json). 이름을 올려 v2 캐시를 정리한다.
+const CACHE = 'mckithan-v3';
 
 // 런타임에 cache-first 로 담아둘 교차출처 '정적' 호스트(버전 고정 라이브러리 / 폰트).
 // 이 목록에 없는 교차출처(특히 *.supabase.co)는 캐시하지 않고 네트워크로 통과시킨다.
@@ -52,6 +53,8 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (!isCacheable(url)) return;               // Supabase 등 라이브 데이터는 네트워크로
+  // 새 버전 확인용 version.json 은 절대 캐시하지 않는다(매번 ?t= 가 달라 캐시만 불어남).
+  if (url.origin === self.location.origin && url.pathname.endsWith('/version.json')) return;
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
