@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="McKithan">
-<meta name="snm-build" content="519bfc433a9f">
+<meta name="snm-build" content="542121f188cc">
 <meta name="application-name" content="McKithan">
 <link rel="manifest" href="manifest.webmanifest">
 <title>McKITHAN HOTEL — Find My Records</title>
@@ -169,6 +169,12 @@ h2.section-title { font-family: var(--serif-display); font-size: 36px; font-weig
 .field input, .field textarea, .field select { width: 100%; background: var(--paper-deep); border: 1px solid var(--rule); color: var(--ink); font-family: var(--serif-body); font-size: 14px; padding: 10px 12px; transition: border-color 0.2s; }
 .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--gold); }
 .field textarea { resize: vertical; min-height: 80px; font-family: var(--serif-body); }
+/* 아이폰 Safari 날짜칸(2026-12-24): 기본 모양(appearance:auto)이면 칸이 카드 밖으로 삐져나오고 글자가 가운데로 쏠리며,
+   회차를 골라 날짜가 잠기면(disabled) 흐릿하게 지워진 것처럼 보였다. 새 공연·퍼포머 풀 날짜칸에만 있던 보정을 전체로 넓힘. */
+input[type="date"] { -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%; color-scheme: dark; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; min-height: 1.4em; }
+.field input[type="date"] { display: block; min-height: 46px; line-height: 1.4; }
+input[type="date"]:disabled { opacity: 1; color: var(--ink-dim); -webkit-text-fill-color: var(--ink-dim); }
 .np-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
 .np-grid .field { min-width: 0; }
 .np-grid input, .np-grid select { min-width: 0; max-width: 100%; box-sizing: border-box; }
@@ -1931,6 +1937,7 @@ body:not(.role-admin) .casting-record:not(.m-open) #castingInputs { display: non
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p data-i18n="updatesIntro">최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 24</div><div class="update-text" data-i18n-html="upd_20261224_13"><strong>아이폰에서 기록 탭 날짜칸이 깨져 보이던 문제를 고쳤습니다.</strong> 칸이 옆으로 삐져나오거나 글자가 가운데로 쏠리던 것, 회차를 고르면 날짜가 흐릿하게 보이던 것을 바로잡았습니다. 앱의 다른 날짜칸도 같은 모양으로 맞췄습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 24</div><div class="update-text" data-i18n-html="upd_20261224_12"><strong>휴대폰 화면을 새로 짰습니다.</strong> 탭 메뉴가 화면 아래로 내려가 어디서든 바로 이동하고, 스크롤해도 위쪽 하위 탭 줄이 따라옵니다. 작은 글자를 키우고, 기록 탭 장면 카드를 2열로 놓고, 회차 카드 버튼은 펼쳤을 때만 모두 보이게 했습니다. 회차 캐스팅은 관리자가 넣어 두므로 기록 탭의 캐스팅 입력칸은 접어 두었습니다(필요하면 "캐스팅 직접 고치기"). 통계 탭에서 배역 목록이 세로로 늘어지던 문제도 고쳤습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 24</div><div class="update-text" data-i18n-html="upd_20261224_11"><strong>인카운터 퍼포머가 그날 캐스팅을 따라갑니다.</strong> 장면을 고르면 퍼포머가 <strong>자동</strong>으로 시작하고, 지금 캐스팅으로 누구인지 옆에 보여 줍니다. 캐스팅이 아직 안 들어온 회차라도 나중에 채워지거나 고쳐지면 기록이 저절로 맞춰집니다. 예전에는 캐스팅이 비어 있으면 목록의 첫 퍼포머가 잘못 저장됐습니다. 직접 고른 퍼포머는 그대로 유지됩니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 24</div><div class="update-text" data-i18n-html="upd_20261224_10"><strong>휴대폰 화면을 다듬었습니다.</strong> "홈 화면에 추가" 안내가 찌그러져 보이고 하단 저장 바를 가리던 문제를 고쳤습니다. 이제 팝업이 닫힌 뒤에만 뜨고, 닫으면 30일 동안 다시 묻지 않습니다. 도움말을 지금의 탭 구성에 맞게 고쳤고, "매티네"를 "마티네"로 바로잡았습니다.</div></div>
@@ -3554,6 +3561,7 @@ let uiLang = 'ko';
 try { uiLang = localStorage.getItem('snm_lang') === 'en' ? 'en' : 'ko'; } catch (e) {}
 const I18N = {
   // ── Updates 탭 과거 패치노트(한/영 토글) ─────────────
+  upd_20261224_13: { ko: '<strong>아이폰에서 기록 탭 날짜칸이 깨져 보이던 문제를 고쳤습니다.</strong> 칸이 옆으로 삐져나오거나 글자가 가운데로 쏠리던 것, 회차를 고르면 날짜가 흐릿하게 보이던 것을 바로잡았습니다. 앱의 다른 날짜칸도 같은 모양으로 맞췄습니다.', en: '<strong>Fixed the broken-looking date field on iPhone.</strong> The Record tab date no longer spills sideways, centres its text, or fades out when a performance is picked. Other date fields in the app now match.' },
   upd_20261224_12: { ko: '<strong>휴대폰 화면을 새로 짰습니다.</strong> 탭 메뉴가 화면 아래로 내려가 어디서든 바로 이동하고, 스크롤해도 위쪽 하위 탭 줄이 따라옵니다. 작은 글자를 키우고, 기록 탭 장면 카드를 2열로 놓고, 회차 카드 버튼은 펼쳤을 때만 모두 보이게 했습니다. 회차 캐스팅은 관리자가 넣어 두므로 기록 탭의 캐스팅 입력칸은 접어 두었습니다(필요하면 "캐스팅 직접 고치기"). 통계 탭에서 배역 목록이 세로로 늘어지던 문제도 고쳤습니다.', en: '<strong>A new phone layout.</strong> Tabs now sit at the bottom of the screen so you can switch from anywhere, and the sub-tab row stays pinned at the top while you scroll. Small text is larger, Record-tab scene cards sit in two columns, and visit cards show every button only when expanded. Since performance casting is entered by the admin, the casting inputs on the Record tab are folded away (open them with "Edit casting myself"). Also fixed role lists stretching vertically on the Stats tab.' },
   upd_20261224_11: { ko: '<strong>인카운터 퍼포머가 그날 캐스팅을 따라갑니다.</strong> 장면을 고르면 퍼포머가 <strong>자동</strong>으로 시작하고, 지금 캐스팅으로 누구인지 옆에 보여 줍니다. 캐스팅이 아직 안 들어온 회차라도 나중에 채워지거나 고쳐지면 기록이 저절로 맞춰집니다. 예전에는 캐스팅이 비어 있으면 목록의 첫 퍼포머가 잘못 저장됐습니다. 직접 고른 퍼포머는 그대로 유지됩니다.', en: '<strong>Encounter performers now follow the day\'s casting.</strong> When you pick a scene the performer starts as <strong>Auto</strong>, showing who that is under the current casting. If the casting isn\'t in yet, your record catches up once it is added or corrected. Before, an empty casting saved the first performer in the list by mistake. Performers you pick yourself stay as chosen.' },
   upd_20261224_10: { ko: '<strong>휴대폰 화면을 다듬었습니다.</strong> "홈 화면에 추가" 안내가 찌그러져 보이고 하단 저장 바를 가리던 문제를 고쳤습니다. 이제 팝업이 닫힌 뒤에만 뜨고, 닫으면 30일 동안 다시 묻지 않습니다. 도움말을 지금의 탭 구성에 맞게 고쳤고, "매티네"를 "마티네"로 바로잡았습니다.', en: '<strong>Phone layout polish.</strong> The "Add to Home Screen" prompt no longer looks squashed or covers the bottom save bar. It now waits until pop-ups close, and once dismissed it stays away for 30 days. Help now matches the current tabs.' },
