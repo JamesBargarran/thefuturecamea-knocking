@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="McKithan">
-<meta name="snm-build" content="d869eb0cc114">
+<meta name="snm-build" content="519bfc433a9f">
 <meta name="application-name" content="McKithan">
 <link rel="manifest" href="manifest.webmanifest">
 <title>McKITHAN HOTEL — Find My Records</title>
@@ -186,6 +186,7 @@ h2.section-title { font-family: var(--serif-display); font-size: 36px; font-weig
 .scene-filter { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
 .scene-filter input { flex: 1; min-width: 200px; background: var(--paper-deep); border: 1px solid var(--rule); color: var(--ink); font-family: var(--serif-body); padding: 10px 12px; font-size: 14px; }
 .scene-filter input:focus { outline: none; border-color: var(--gold); }
+.scene-filter input[type="checkbox"] { flex: none; min-width: 0; width: 16px; height: 16px; padding: 0; }   /* 검색칸 규칙(flex:1·min-width 200px)이 별칭 체크박스까지 늘리던 것 */
 
 .pill { background: var(--paper-raised); border: 1px solid var(--rule); color: var(--ink-dim); font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; padding: 8px 14px; cursor: pointer; transition: all 0.2s; }
 .pill:hover { color: var(--ink); border-color: var(--ink-dim); }
@@ -204,6 +205,7 @@ h2.section-title { font-family: var(--serif-display); font-size: 36px; font-weig
 .selected-item .scene-info .role { font-size: 13px; font-weight: 500; color: var(--ink); }
 .selected-item .scene-info .type { font-family: var(--mono); font-size: 10px; color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; }
 .selected-item select { background: var(--paper); border: 1px solid var(--rule); color: var(--ink); font-family: var(--serif-body); padding: 6px 10px; font-size: 12px; min-width: 140px; }
+@media (max-width: 600px) { .selected-item { flex-wrap: wrap; } .selected-item .scene-info { min-width: 96px; } .selected-item select { flex: 1 1 150px; min-width: 0; max-width: 100%; } }
 .selected-item .remove { background: none; border: none; color: var(--ink-faint); cursor: pointer; font-size: 18px; padding: 0 4px; line-height: 1; }
 .selected-item .remove:hover { color: var(--blood-bright); }
 .empty-selected { color: var(--ink-faint); font-style: italic; font-size: 13px; padding: 12px 0; }
@@ -702,6 +704,8 @@ body.app-loading::after { content: '동기화 중 · Loading…'; position: fixe
   .actor-table-header, .actor-row { grid-template-columns: 30px 30px 1fr 60px 70px; gap: 8px; padding: 10px 14px; }
   .actor-table-header > div:nth-child(6), .actor-table-header > div:nth-child(7),
   .actor-row > div:nth-child(6), .actor-row > div:nth-child(7) { display: none; }
+  /* 배역 목록 칸은 인라인 display:flex라 위 규칙과 무관하게 보인다 → 좁은 첫 칸에 갇혀 한 줄에 하나씩 늘어지지 않게 이름 아래로 */
+  .actor-row > div:nth-child(7) { grid-column: 2 / -1; }
   .pairing-query-row { grid-template-columns: 1fr; }
   .pairing-query-row .when-was { padding: 8px 0; }
   /* Performer pool on tablets: allow narrower cards but keep date inputs contained */
@@ -1036,6 +1040,92 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .closing-card{ padding:30px 20px; }
 }
 </style>
+
+<style id="mobileLayout">
+/* ===== 모바일 레이아웃(2026-12-24) — 휴대폰(≤600px)에만 적용, 데스크톱은 그대로 ===== */
+#mNav { display: none; }
+/* 캐스팅은 관리자가 넣는다 → 일반 유저는 기록 탭 캐스팅 입력을 접어 둔다(모든 화면) */
+.m-cast-toggle { display: none; }
+body:not(.role-admin):not(.role-guest) .m-cast-toggle { display: inline-flex; margin: 4px 0 2px; }
+body:not(.role-admin) .casting-record:not(.m-open) .team-bulk-bar,
+body:not(.role-admin) .casting-record:not(.m-open) #castingInputs { display: none !important; }
+@media (max-width: 600px) {
+  /* 5. 하단 탭바(그룹) + 위쪽 고정 하위 탭 + 짧은 헤더 */
+  #mNav { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 150; background: rgba(20,17,13,.97);
+    border-top: 1px solid var(--gold-dim); padding: 0 0 env(safe-area-inset-bottom); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  #mNav button { flex: 1 1 0; min-width: 0; min-height: 56px; background: none; border: none; border-top: 2px solid transparent; margin-top: -1px;
+    color: var(--ink-dim); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 6px 2px; cursor: pointer; }
+  #mNav .mk { font-family: var(--serif-body); font-size: 14px; line-height: 1.1; white-space: nowrap; }
+  #mNav .me { font-family: var(--mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); white-space: nowrap; }
+  #mNav button.on { color: var(--gold); border-top-color: var(--gold); }
+  #mNav button.on .me { color: var(--gold-dim); }
+  body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+  .nav-groups { display: none !important; }
+  .container > nav { position: sticky; top: var(--cb-h, 0px); z-index: 40; background: var(--paper); margin: 0 -14px 18px; padding: 0 14px;
+    border-bottom: 1px solid var(--rule);
+    /* 더 넘길 탭이 있으면 오른쪽 끝이 금빛으로 은은하게(끝까지 넘기면 사라짐). 배경은 불투명 유지 */
+    background: linear-gradient(to left, var(--paper) 40%, rgba(20,17,13,0)) right center / 36px 100% no-repeat local,
+      radial-gradient(farthest-side at 100% 50%, rgba(184,155,94,.45), rgba(184,155,94,0)) right center / 16px 100% no-repeat scroll,
+      var(--paper); }
+  .tab { padding: 13px 13px; font-size: 13px; letter-spacing: .04em; }
+  header { padding-bottom: 12px; margin-bottom: 10px; }
+  .subtitle { margin-bottom: 4px; letter-spacing: .18em; }
+  .title-meta { display: none; }
+  .title-block h1 { font-size: 30px; }
+  .masthead { gap: 8px; }
+  .counter { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; padding-top: 10px; }
+  .counter > * { grid-column: 1 / -1; }
+  .counter > .counter-num { grid-column: 1; font-size: 34px; }
+  .counter > .counter-label { grid-column: 2; margin-top: 0; letter-spacing: .1em; font-size: 11px; }
+  .counter > div:last-child { justify-content: flex-start !important; flex-wrap: wrap; }
+  .counter > div:last-child > * { min-height: 36px; }
+  /* 저장 바·알림·토스트는 하단 탭바 위로 */
+  .mobile-save-bar.show { bottom: calc(56px + env(safe-area-inset-bottom)) !important; padding-bottom: 10px !important; z-index: 160 !important; }
+  #page-record:has(.mobile-save-bar.show) { padding-bottom: 80px; }
+  #pwaBar, #updBar { bottom: calc(env(safe-area-inset-bottom, 0px) + 68px) !important; }
+  body:has(.mobile-save-bar.show) #updBar { bottom: calc(env(safe-area-inset-bottom, 0px) + 140px) !important; }
+  .toast { bottom: calc(74px + env(safe-area-inset-bottom)) !important; }
+
+  /* 6. 글자 키우기: 8→10, 9→11, 10→12px (인라인 지정 포함) + 한글 넓은 자간 줄이기. 캐스팅보드 포스터는 디자인이라 제외 */
+  [style*="font-size: 8px"], [style*="font-size:8px"] { font-size: 10px !important; }
+  [style*="font-size: 9px"], [style*="font-size:9px"] { font-size: 11px !important; }
+  [style*="font-size: 10px"], [style*="font-size:10px"] { font-size: 12px !important; }
+  [style*="letter-spacing: 0.15em"], [style*="letter-spacing: 0.18em"], [style*="letter-spacing: 0.2em"], [style*="letter-spacing: 0.22em"],
+  [style*="letter-spacing: 0.24em"], [style*="letter-spacing: 0.25em"], [style*="letter-spacing: 0.3em"], [style*="letter-spacing:0.2em"] { letter-spacing: .05em !important; }
+  .timeline-item .timeline-when, .actor-chip, .sp-actor-chip, .c-name, .actor-alt, .wr-sub, .char-stat, .timeline-title, .role-type, .wr-h,
+  .sub, .excel-sub, .mini-btn, .period-toggle button, .actor-table-header > div, .pill, .alias-toggle, .team-bulk-btn, .visit-meta,
+  .field label, .counter-label, .casting-record h4, .selected-drawer h4, .stat-label, .visit-section-title { font-size: 12px !important; }
+  .status-badge, .scene-card .type-tag, .sp-type, .fave-pool-label, .show-badge, .share-badge, .tc-count, .one-timer, .team-pink, .team-blue, .avail-mark { font-size: 10px !important; }
+  .sub, .timeline-title, .role-type, .wr-h, .excel-sub, .mini-btn, .period-toggle button, .pill, .field label, .char-stat, .actor-table-header > div,
+  .scene-card .type-tag, .sp-type, .casting-record h4, .selected-drawer h4, .counter-label, .visit-section-title, .alias-toggle, .stat-label { letter-spacing: .05em !important; }
+  .btn { letter-spacing: .1em; }
+  /* 글자를 키우면 캐스팅 변천사 '#435 · 12-23'이 90px 칸에서 두 줄로 접힌다 → 칸 넓히고 한 줄 고정 */
+  .timeline-item { grid-template-columns: 112px 1fr; gap: 8px; }
+  .timeline-item .timeline-when { white-space: nowrap; }
+  .visit-date, .visit-meta { letter-spacing: .05em; }
+  .mobile-save-bar span { letter-spacing: .02em; }
+  /* 누르기 쉬운 크기 */
+  .period-toggle button, .pill { min-height: 38px; padding: 8px 13px; }
+
+  /* 7. 기록 탭: 장면 카드 2열·촘촘하게 */
+  .scenes-list { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .scene-card { padding: 10px 10px 11px; }
+  .scene-card .type-tag { margin-bottom: 4px; }
+  .scene-card .role-name { font-size: 14px; }
+  .form-card { padding: 20px 16px !important; }
+
+  /* 8. 회차 카드: 접혀 있을 땐 관극 버튼만, 펼치면 전체 */
+  .visit-body:not(.open) + .visit-actions > :not(:first-child) { display: none; }
+  .visit-actions { padding: 0 14px 12px; }
+
+  /* 9. 보기 전환 버튼: 한 줄에 같은 폭으로 */
+  .casting-mode-toggle { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; }
+  .casting-mode-toggle button { letter-spacing: .04em; padding: 11px 6px; font-size: 12px; line-height: 1.3; white-space: normal; }
+}
+@media (max-width: 430px) {
+  .container > nav { margin-left: -10px; margin-right: -10px; padding: 0 10px; }
+}
+</style>
 </head>
 <body>
 
@@ -1121,7 +1211,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   </nav>
 
   <div class="page active" id="page-record">
-    <div id="mobileSaveBar" class="mobile-save-bar"><span id="mobileSaveCount"></span><button type="button" class="btn" id="mobileSaveBtn" data-i18n="recSave">기록 보존하기 · Seal Entry</button></div>
+    <div id="mobileSaveBar" class="mobile-save-bar"><span id="mobileSaveCount"></span><button type="button" class="btn" id="mobileSaveBtn" data-i18n="recSaveShort">기록 보존하기</button></div>
     <div id="insightCard" style="display:none;"></div>
     <div class="record-grid">
       <div class="form-card">
@@ -1138,14 +1228,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           <div id="recordCalendar" class="visit-cal rec-cal" style="display:none; margin-top:8px; margin-bottom:0;"></div>
         </div>
         <div class="field"><label for="visitDate" data-i18n="recDateLabel">Date · 날짜</label><input type="date" id="visitDate"></div>
-        <div class="field"><label for="visitMatinee" data-i18n="recMatEve">매티네 / 이브닝</label>
+        <div class="field"><label for="visitMatinee" data-i18n="recMatEve">마티네 / 이브닝</label>
           <select id="visitMatinee">
             <option value="">—</option>
             <option value="마티네" data-i18n="hMatinee">마티네</option>
             <option value="이브닝" data-i18n="hEvening">이브닝</option>
           </select>
         </div>
-        <div class="field"><label for="visitNotes">Loop / Notes · 관극 메모</label><textarea id="visitNotes" placeholder="3루프, 5층 시작..." data-i18n-ph="phNotes"></textarea></div>
+        <div class="field"><label for="visitNotes" data-i18n="recNotesLabel">Loop / Notes · 관극 메모</label><textarea id="visitNotes" placeholder="3루프, 5층 시작..." data-i18n-ph="phNotes"></textarea></div>
         <button class="btn" id="saveVisit" data-i18n="recSave">기록 보존하기 · Seal Entry</button>
         <div id="watchDefaultHint" style="display:none; margin-top:8px; font-family:var(--mono); font-size:10px; letter-spacing:0.04em; color:var(--ink-dim);"></div>
         <div class="guest-readonly-note" data-i18n="recGuestNote">열람 전용 모드입니다. 기록·수정하려면 우측 상단에서 로그인하세요.</div>
@@ -1841,6 +1931,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <div class="section-rule"><div class="line"></div><div class="ornament">✦</div><div class="line"></div></div>
     <div class="about-prose" style="margin-bottom:12px;"><p data-i18n="updatesIntro">최근 변경 사항 · What's new (newest first)</p></div>
     <div class="updates-list">
+      <div class="update-row"><div class="update-date">2026 · 12 · 24</div><div class="update-text" data-i18n-html="upd_20261224_12"><strong>휴대폰 화면을 새로 짰습니다.</strong> 탭 메뉴가 화면 아래로 내려가 어디서든 바로 이동하고, 스크롤해도 위쪽 하위 탭 줄이 따라옵니다. 작은 글자를 키우고, 기록 탭 장면 카드를 2열로 놓고, 회차 카드 버튼은 펼쳤을 때만 모두 보이게 했습니다. 회차 캐스팅은 관리자가 넣어 두므로 기록 탭의 캐스팅 입력칸은 접어 두었습니다(필요하면 "캐스팅 직접 고치기"). 통계 탭에서 배역 목록이 세로로 늘어지던 문제도 고쳤습니다.</div></div>
+      <div class="update-row"><div class="update-date">2026 · 12 · 24</div><div class="update-text" data-i18n-html="upd_20261224_11"><strong>인카운터 퍼포머가 그날 캐스팅을 따라갑니다.</strong> 장면을 고르면 퍼포머가 <strong>자동</strong>으로 시작하고, 지금 캐스팅으로 누구인지 옆에 보여 줍니다. 캐스팅이 아직 안 들어온 회차라도 나중에 채워지거나 고쳐지면 기록이 저절로 맞춰집니다. 예전에는 캐스팅이 비어 있으면 목록의 첫 퍼포머가 잘못 저장됐습니다. 직접 고른 퍼포머는 그대로 유지됩니다.</div></div>
+      <div class="update-row"><div class="update-date">2026 · 12 · 24</div><div class="update-text" data-i18n-html="upd_20261224_10"><strong>휴대폰 화면을 다듬었습니다.</strong> "홈 화면에 추가" 안내가 찌그러져 보이고 하단 저장 바를 가리던 문제를 고쳤습니다. 이제 팝업이 닫힌 뒤에만 뜨고, 닫으면 30일 동안 다시 묻지 않습니다. 도움말을 지금의 탭 구성에 맞게 고쳤고, "매티네"를 "마티네"로 바로잡았습니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 24</div><div class="update-text" data-i18n-html="upd_20261224_9"><strong>탭을 21개에서 14개로 정리했습니다.</strong> 인카운터 탭에서 <strong>배역별 / 인터랙션 기록</strong>을, 팀 탭에서 <strong>팀 관리 / 시즌 결산</strong>을, 관심 퍼포머 탭에서 <strong>최애 / 색상 / 찜</strong>을 골라 봅니다. 찜한 퍼포머만 모아 보는 화면도 새로 생겼고, 데이터(백업·가져오기·내보내기)는 화면 위 <strong>⚙ 데이터</strong> 버튼으로 엽니다. 예전 탭 링크도 그대로 열립니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 24</div><div class="update-text" data-i18n-html="upd_20261224_8"><strong>기록 탭이 오늘 공연으로 시작합니다.</strong> 오늘 회차가 있으면 미리 골라 캐스팅이 자동으로 채워지고, 저장할 때 “같은 날 회차가 있어요” 확인창이 뜨지 않습니다. 이미 관극 표시한 회차는 다시 묻지 않으며, 휴대폰에서는 장면을 고르면 화면 아래에 저장 바가 나타납니다.</div></div>
       <div class="update-row"><div class="update-date">2026 · 12 · 24</div><div class="update-text" data-i18n-html="upd_20261224_7"><strong>맨덜리 익스피리언스를 “내 관극”과 완전히 분리했습니다.</strong> 회차 탭의 내 관극 목록·캘린더, 관극 횟수, 관극 표시(✓)·월별 관극 차트·엑셀 내보내기에 맨덜리 회차가 더는 섞이지 않고, 맨덜리는 맨덜리 탭에서 봅니다. 단 맨덜리에서 한 인터랙션(3:1·술시중 등)은 인카운터·인터랙션 통계에 그대로 포함됩니다. 통계에서 기간(시즌·연도·월)을 바꿔도 홈 화면 관극 숫자와 어긋나지 않습니다.</div></div>
@@ -3461,6 +3554,9 @@ let uiLang = 'ko';
 try { uiLang = localStorage.getItem('snm_lang') === 'en' ? 'en' : 'ko'; } catch (e) {}
 const I18N = {
   // ── Updates 탭 과거 패치노트(한/영 토글) ─────────────
+  upd_20261224_12: { ko: '<strong>휴대폰 화면을 새로 짰습니다.</strong> 탭 메뉴가 화면 아래로 내려가 어디서든 바로 이동하고, 스크롤해도 위쪽 하위 탭 줄이 따라옵니다. 작은 글자를 키우고, 기록 탭 장면 카드를 2열로 놓고, 회차 카드 버튼은 펼쳤을 때만 모두 보이게 했습니다. 회차 캐스팅은 관리자가 넣어 두므로 기록 탭의 캐스팅 입력칸은 접어 두었습니다(필요하면 "캐스팅 직접 고치기"). 통계 탭에서 배역 목록이 세로로 늘어지던 문제도 고쳤습니다.', en: '<strong>A new phone layout.</strong> Tabs now sit at the bottom of the screen so you can switch from anywhere, and the sub-tab row stays pinned at the top while you scroll. Small text is larger, Record-tab scene cards sit in two columns, and visit cards show every button only when expanded. Since performance casting is entered by the admin, the casting inputs on the Record tab are folded away (open them with "Edit casting myself"). Also fixed role lists stretching vertically on the Stats tab.' },
+  upd_20261224_11: { ko: '<strong>인카운터 퍼포머가 그날 캐스팅을 따라갑니다.</strong> 장면을 고르면 퍼포머가 <strong>자동</strong>으로 시작하고, 지금 캐스팅으로 누구인지 옆에 보여 줍니다. 캐스팅이 아직 안 들어온 회차라도 나중에 채워지거나 고쳐지면 기록이 저절로 맞춰집니다. 예전에는 캐스팅이 비어 있으면 목록의 첫 퍼포머가 잘못 저장됐습니다. 직접 고른 퍼포머는 그대로 유지됩니다.', en: '<strong>Encounter performers now follow the day\'s casting.</strong> When you pick a scene the performer starts as <strong>Auto</strong>, showing who that is under the current casting. If the casting isn\'t in yet, your record catches up once it is added or corrected. Before, an empty casting saved the first performer in the list by mistake. Performers you pick yourself stay as chosen.' },
+  upd_20261224_10: { ko: '<strong>휴대폰 화면을 다듬었습니다.</strong> "홈 화면에 추가" 안내가 찌그러져 보이고 하단 저장 바를 가리던 문제를 고쳤습니다. 이제 팝업이 닫힌 뒤에만 뜨고, 닫으면 30일 동안 다시 묻지 않습니다. 도움말을 지금의 탭 구성에 맞게 고쳤고, "매티네"를 "마티네"로 바로잡았습니다.', en: '<strong>Phone layout polish.</strong> The "Add to Home Screen" prompt no longer looks squashed or covers the bottom save bar. It now waits until pop-ups close, and once dismissed it stays away for 30 days. Help now matches the current tabs.' },
   upd_20261224_9: { ko: '<strong>탭을 21개에서 14개로 정리했습니다.</strong> 인카운터 탭에서 <strong>배역별 / 인터랙션 기록</strong>을, 팀 탭에서 <strong>팀 관리 / 시즌 결산</strong>을, 관심 퍼포머 탭에서 <strong>최애 / 색상 / 찜</strong>을 골라 봅니다. 찜한 퍼포머만 모아 보는 화면도 새로 생겼고, 데이터(백업·가져오기·내보내기)는 화면 위 <strong>⚙ 데이터</strong> 버튼으로 엽니다. 예전 탭 링크도 그대로 열립니다.', en: '<strong>Tabs trimmed from 21 to 14.</strong> Encounters now switches between <strong>By Role / Interactions</strong>, Teams between <strong>Teams / Season Review</strong>, and Favourites between <strong>Faves / Colour Tags / Watchlist</strong> (a new view of your watchlisted performers). Data (backup · import · export) opens from the <strong>⚙ Data</strong> button at the top. Old tab links still work.' },
   upd_20261224_8: { ko: '<strong>기록 탭이 오늘 공연으로 시작합니다.</strong> 오늘 회차가 있으면 미리 골라 캐스팅이 자동으로 채워지고, 저장할 때 “같은 날 회차가 있어요” 확인창이 뜨지 않습니다. 이미 관극 표시한 회차는 다시 묻지 않으며, 휴대폰에서는 장면을 고르면 화면 아래에 저장 바가 나타납니다.', en: '<strong>The Record tab now starts on today’s performance.</strong> If there’s a show today it’s pre-selected with its casting filled in, so saving no longer asks about a same-day duplicate. Visits already marked as seen aren’t asked again, and on phones a save bar appears at the bottom once you pick scenes.' },
   upd_20261224_7: { ko: '<strong>맨덜리 익스피리언스를 “내 관극”과 완전히 분리했습니다.</strong> 회차 탭의 내 관극 목록·캘린더, 관극 횟수, 관극 표시(✓)·월별 관극 차트·엑셀 내보내기에 맨덜리 회차가 더는 섞이지 않고, 맨덜리는 맨덜리 탭에서 봅니다. 단 맨덜리에서 한 인터랙션(3:1·술시중 등)은 인카운터·인터랙션 통계에 그대로 포함됩니다. 통계에서 기간(시즌·연도·월)을 바꿔도 홈 화면 관극 숫자와 어긋나지 않습니다.', en: '<strong>The Manderley Experience is now fully separate from “My visits”.</strong> Manderley nights no longer appear in the Visits list and calendar, visit counts, seen marks (✓), the monthly visits chart or Excel exports — they live in the Manderley tab. Interactions you have there (3:1, drinks service, etc.) still count in encounter and interaction stats. Stats also match the home counter whatever period you pick.' },
@@ -3516,7 +3612,7 @@ const I18N = {
   recClear:       { ko: '초기화 · Clear',            en: 'Clear' },
   recOptNew:      { ko: '+ 신규 회차로 기록',         en: '+ Log as new visit' },
   recCalPick:     { ko: '📅 캘린더로 고르기',         en: '📅 Pick by calendar' },
-  recMatEve:      { ko: '매티네 / 이브닝',            en: 'Matinee / Evening' },
+  recMatEve:      { ko: '마티네 / 이브닝',            en: 'Matinee / Evening' },
   recGuestNote:   { ko: '열람 전용 모드입니다. 기록·수정하려면 우측 상단에서 로그인하세요.', en: 'Read-only mode. Log in (top right) to record or edit.' },
   recAlias:       { ko: '별칭',                      en: 'Alias' },
   filterAll:      { ko: '전체',                      en: 'All' },
@@ -3833,7 +3929,10 @@ const I18N = {
   scBadgeUserAdded: { ko: '사용자 추가', en: 'User-added' },
   scNoResults: { ko: '검색 결과 없음', en: 'No results' },
   scDupAdded: { ko: '{role} 추가 ({n}번째 · 같은 장면 중복)', en: '{role} added ({n}× · same scene)' },
-  scNoneSelected: { ko: '아직 선택된 장면이 없습니다. 위 카드를 클릭하세요.', en: 'No scenes selected yet. Click a card above.' },
+  scNoneSelected: { ko: '아직 선택된 장면이 없습니다. 아래 장면 카드를 누르세요.', en: 'No scenes selected yet. Tap a scene card below.' },
+  scAutoCast:     { ko: '자동 · {name}', en: 'Auto · {name}' },
+  scAutoPending:  { ko: '자동 · 캐스팅 대기', en: 'Auto · awaiting casting' },
+  recNotesLabel:  { ko: 'Loop / Notes · 관극 메모', en: 'Loop / Notes' },
   slotWord: { ko: '슬롯', en: 'Slot' },
   watchedMark: { ko: '관극✓', en: 'Watched ✓' },
   recPickVisit: { ko: '회차 선택', en: 'Pick a visit' },
@@ -3890,7 +3989,7 @@ const I18N = {
   hBoardView: { ko: '캐스팅보드 보기', en: 'View casting board' },
   hDelete: { ko: '삭제', en: 'Delete' },
   hLblDate: { ko: '날짜', en: 'Date' },
-  hLblMatinee: { ko: '회차 / 매티네·이브닝', en: 'Session / Matinee·Evening' },
+  hLblMatinee: { ko: '회차 / 마티네·이브닝', en: 'Session / Matinee·Evening' },
   hMatinee: { ko: '마티네', en: 'Matinee' },
   hEvening: { ko: '이브닝', en: 'Evening' },
   hLblPerfNum: { ko: '회차 번호 (선택)', en: 'Visit number (optional)' },
@@ -4307,7 +4406,7 @@ const I18N = {
   xlHeadSceneName: { ko: '장면명', en: 'Scene name' },
   xlSheetSceneList: { ko: '장면목록', en: 'Scene list' },
   xlFileTemplate: { ko: '관극템플릿', en: 'watched_template' },
-  helpModalHtml: { ko: '     <div style="font-size:13px; line-height:1.7; color:var(--ink-dim);">       <p style="margin-bottom:12px;"><strong style="color:var(--ink);">이 앱은?</strong> McKithan Hotel(슬립 노 모어) 관극 기록 도구입니다. 공연 전체(시드)가 이미 들어있고, <strong>내가 본 회차와 인카운터</strong>을 표시·기록합니다.</p>       <div style="margin-bottom:12px;">         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">핵심 개념</div>         · <strong>시드 = 전체 공연</strong> (공식 캐스팅 포함, 이미 등록됨)<br>         · <strong>관극 = 내가 본 회차</strong> (체크하면 통계에 반영)<br>         · <strong>인카운터 = 그날 받은 1:1 / 인터랙션 / 워크아웃</strong> (퍼포머는 그날 캐스팅에서 자동 채움)       </div>       <div style="margin-bottom:12px;">         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">빠른 시작</div>         <strong>대량 등록</strong> — 데이터 탭 → "대량 관극 기록" → 체크리스트에서 본 회차 체크 (또는 붙여넣기 / 엑셀).<br>         <strong>한 건 기록</strong> — 기록 탭 → 회차 선택 → 인카운터 장면 체크 → 저장 (관극 여부 팝업).       </div>       <div style="margin-bottom:12px;">         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">탭 안내</div>         · <strong>기록 / 회차</strong> 입력·조회 · <strong>맨덜리</strong> 3층 스핀오프<br>         · <strong>통계 / 배역 / 인터랙션 / 페어링</strong> 분석 (배역 탭 = 컴플리션 진행률)<br>         · <strong>캐스팅 / 장면 풀 / 퍼포머 / 색상</strong> 관리 · <strong>데이터</strong> 대량입력·백업       </div>       <div>         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">팁</div>         · 검색에 <code style="background:var(--paper-deep);border:1px solid var(--rule);padding:1px 5px;">Fate Witch = Haley Sung</code> 처럼 <strong>역할 = 퍼포머 페어 검색</strong> 가능<br>         · 퍼포머 이름 옆 점을 눌러 <strong>색상 태그</strong> · 상단 <strong>↶ UNDO</strong>로 되돌리기<br>         · 모든 기록은 이 브라우저 + 클라우드에 저장됩니다 (로그인 필요).       </div>     </div>', en: '     <div style="font-size:13px; line-height:1.7; color:var(--ink-dim);">       <p style="margin-bottom:12px;"><strong style="color:var(--ink);">What is this app?</strong> A viewing-record tool for McKithan Hotel (Sleep No More). The whole show (seed) is already loaded, and you mark and record <strong>the performances and encounters you saw</strong>.</p>       <div style="margin-bottom:12px;">         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">Core concepts</div>         · <strong>Seed = the whole show</strong> (official casting included, already registered)<br>         · <strong>Watched = performances you saw</strong> (checking reflects them in stats)<br>         · <strong>Encounter = the 1:1 / interaction / walkout you got that day</strong> (performers fill in from that day\'s casting)       </div>       <div style="margin-bottom:12px;">         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">Quick start</div>         <strong>Bulk</strong> — Data tab → "Bulk watched records" → check performances in the checklist (or Paste / Excel).<br>         <strong>One at a time</strong> — Record tab → pick a performance → check encounter scenes → Save (watched prompt).       </div>       <div style="margin-bottom:12px;">         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">Tabs</div>         · <strong>Record / Visits</strong> entry·lookup · <strong>Manderley</strong> 3rd-floor spin-off<br>         · <strong>Cast / Encounters / Interactions / Pairing</strong> analysis (Encounters tab = completion progress)<br>         · <strong>Casting / Scene pool / Performers / Tags</strong> management · <strong>Data</strong> bulk entry·backup       </div>       <div>         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">Tips</div>         · In search, <code style="background:var(--paper-deep);border:1px solid var(--rule);padding:1px 5px;">Fate Witch = Haley Sung</code> enables <strong>role = performer pair search</strong><br>         · Click the dot beside a performer for <strong>color tags</strong> · use <strong>↶ UNDO</strong> at top to revert<br>         · All records are saved to this browser + cloud (sign-in required).       </div>     </div>' },
+  helpModalHtml: { ko: '     <div style="font-size:13px; line-height:1.7; color:var(--ink-dim);">       <p style="margin-bottom:12px;"><strong style="color:var(--ink);">이 앱은?</strong> McKithan Hotel(슬립 노 모어) 관극 기록 도구입니다. 공연 전체(시드)가 이미 들어있고, <strong>내가 본 회차와 인카운터</strong>을 표시·기록합니다.</p>       <div style="margin-bottom:12px;">         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">핵심 개념</div>         · <strong>시드 = 전체 공연</strong> (공식 캐스팅 포함, 이미 등록됨)<br>         · <strong>관극 = 내가 본 회차</strong> (체크하면 통계에 반영)<br>         · <strong>인카운터 = 그날 받은 1:1 / 인터랙션 / 워크아웃</strong> (퍼포머는 그날 캐스팅에서 자동으로 채워지고, 관리자가 캐스팅을 넣거나 고치면 따라 바뀜)       </div>       <div style="margin-bottom:12px;">         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">빠른 시작</div>         <strong>한 건 기록</strong> — 기록 탭 → 회차 선택(오늘 공연이 미리 골라져 있음) → 인카운터 장면 체크 → 저장.<br>         <strong>지난 관극 한꺼번에</strong> — 상단 <strong>⚙ 데이터</strong> → "대량 관극 기록" → 체크리스트에서 본 회차 체크 (또는 붙여넣기 / 엑셀).       </div>       <div style="margin-bottom:12px;">         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">탭 안내</div>         · <strong>기록</strong> 기록 · 회차 · 맨덜리 · 캐스팅보드<br>         · <strong>분석</strong> 통계 · 인카운터(배역별 / 인터랙션 기록) · 페어링 · 장면 풀 · 나의 매키탄<br>         · <strong>캐스팅</strong> 캐스팅 변천사 · 팀(팀 관리 / 시즌 결산)<br>         · <strong>퍼포머</strong> 퍼포머(사진 / 목록) · 관심 퍼포머(최애 / 색상 / 찜)<br>         · <strong>소개</strong> 개요 · 업데이트 · 자주 묻는 질문<br>         · 백업·가져오기·내보내기는 상단 <strong>⚙ 데이터</strong>       </div>       <div>         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">팁</div>         · 검색에 <code style="background:var(--paper-deep);border:1px solid var(--rule);padding:1px 5px;">Fate Witch = Haley Sung</code> 처럼 <strong>역할 = 퍼포머 페어 검색</strong> 가능<br>         · 퍼포머 이름 옆 점을 눌러 <strong>색상 태그</strong> · 상단 <strong>↶ UNDO</strong>로 되돌리기<br>         · 기록은 이 기기와 클라우드에 함께 저장됩니다. 다른 기기에서 이어 보려면 로그인하세요.       </div>     </div>', en: '     <div style="font-size:13px; line-height:1.7; color:var(--ink-dim);">       <p style="margin-bottom:12px;"><strong style="color:var(--ink);">What is this app?</strong> A viewing-record tool for McKithan Hotel (Sleep No More). The whole show (seed) is already loaded, and you mark and record <strong>the performances and encounters you saw</strong>.</p>       <div style="margin-bottom:12px;">         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">Core concepts</div>         · <strong>Seed = the whole show</strong> (official casting included, already registered)<br>         · <strong>Watched = performances you saw</strong> (checking reflects them in stats)<br>         · <strong>Encounter = the 1:1 / interaction / walkout you got that day</strong> (performers fill in from that day\'s casting and follow it when the admin adds or corrects it)       </div>       <div style="margin-bottom:12px;">         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">Quick start</div>         <strong>One visit</strong> — Record tab → pick the performance (today is pre-selected) → check encounter scenes → Save.<br>         <strong>Past visits in bulk</strong> — <strong>⚙ Data</strong> at the top → "Bulk watched records" → tick performances in the checklist (or Paste / Excel).       </div>       <div style="margin-bottom:12px;">         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">Tabs</div>         · <strong>Record</strong> Record · Visits · Manderley · Board<br>         · <strong>Stats</strong> Cast · Encounters (By role / Interactions) · Pairing · Scenes · My McKithan<br>         · <strong>Casting</strong> Casting history · Teams (Teams / Season Review)<br>         · <strong>Performers</strong> Performers (Gallery / List) · Favourites (Faves / Tags / Watchlist)<br>         · <strong>About</strong> Overview · Updates · FAQ<br>         · Backup·import·export live under <strong>⚙ Data</strong> at the top       </div>       <div>         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">Tips</div>         · In search, <code style="background:var(--paper-deep);border:1px solid var(--rule);padding:1px 5px;">Fate Witch = Haley Sung</code> enables <strong>role = performer pair search</strong><br>         · Click the dot beside a performer for <strong>color tags</strong> · use <strong>↶ UNDO</strong> at top to revert<br>         · Records are saved on this device and in the cloud. Sign in to continue on another device.       </div>     </div>' },
   helpTitle: { ko: '도움말 · 사용법', en: 'Help · Guide' },
   phIxSearch: { ko: '배역명 또는 퍼포머 검색…', en: 'Search role or performer…' },
   phFavesSearch: { ko: '배역 · 퍼포머 이름 검색…', en: 'Search role · performer…' },
@@ -4328,7 +4427,10 @@ const I18N = {
   recSubEnc: { ko: 'Select what unfolded · 인카운터 장면을 체크하세요', en: 'Select what unfolded' },
   recSelectedTitle: { ko: '선택된 장면 · Selected Encounters', en: 'Selected Encounters' },
   recTodayCast: { ko: '오늘의 캐스팅 · Today\'s Cast (선택사항)', en: 'Today\'s Cast (optional)' },
-  recCastHint: { ko: '이 회차의 캐스팅을 함께 기록해두면, 캐스팅 변천사와 페어링 분석이 자동으로 쌓입니다.', en: 'Recording this performance\'s casting too builds up casting history and pairing analysis automatically.' },
+  recCastHint: { ko: '회차 캐스팅은 관리자가 넣어 둡니다. 지금 비어 있어도 나중에 채워지면 인카운터 퍼포머가 자동으로 맞춰지니, 실제 공연과 달랐을 때만 고치세요.', en: 'Performance casting is entered by the admin. If it is empty now, encounter performers catch up once it is filled in. Only change it if the show differed.' },
+  mCastEdit: { ko: '캐스팅 직접 고치기 ▾', en: 'Edit casting myself ▾' },
+  mCastClose: { ko: '접기 ▴', en: 'Collapse ▴' },
+  recSaveShort: { ko: '기록 보존하기', en: 'Seal Entry' },
   statChartShow: { ko: '📊 차트 보기', en: '📊 Show charts' },
   statViewPerformer: { ko: '퍼포머별 출연 (공연 횟수)', en: 'By performer (show count)' },
   statViewEncounter: { ko: '인카운터별 (1:1/인터랙션/워크아웃)', en: 'By encounter (1:1/interaction/walkout)' },
@@ -4635,20 +4737,14 @@ function addSelectedScene(sceneId) {
   if (dupCount > 0) showToast(Lf('scDupAdded', { role: scene.role, n: dupCount + 1 }));
   // 인카운터를 추가하면, 목록 최상단 퍼포머가 아니라 '지금 선택된 회차에 그 배역으로 캐스팅된 퍼포머'를
   // 기본값으로 채운다. currentCasting = record 탭에서 로드된 회차의 캐스팅.
-  const visitForAuto = { casting: currentCasting || {} };
   if (isFreeComboScene(scene)) {
     const pool = getFreeComboPool(scene);
     const slots = scene.freeCombo.slots || 2;
-    const initial = Array.from({ length: slots }, () => pool[0] || '');
+    const initial = Array.from({ length: slots }, () => '');   // 자유 조합은 직접 고른다(예전: 첫 퍼포머로 모든 칸을 채움)
     selectedScenes.push({ sceneId, freeComboActors: initial });
   } else if (isComposedScene(scene)) {
-    // 각 구성 배역마다 이 회차의 캐스팅 퍼포머를 우선 채우고, 없으면 그 배역 풀의 첫 퍼포머로 폴백.
-    const componentActors = scene.composedOf.map(charName => {
-      const cast = (currentCasting && currentCasting[charName]) ? currentCasting[charName] : '';
-      if (cast) return cast;
-      const pool = getComponentActorPool(charName);
-      return pool.length > 0 ? pool[0] : '';
-    });
+    // 빈칸 = '자동'(그날 캐스팅을 따라감). 예전엔 캐스팅이 없으면 풀의 첫 퍼포머로 채워 틀린 이름이 저장됐다(2026-12-24).
+    const componentActors = scene.composedOf.map(() => '');
     selectedScenes.push({ sceneId, componentActors });
   } else {
     const pool = getSceneActorPool(scene);
@@ -4656,9 +4752,9 @@ function addSelectedScene(sceneId) {
       showToast(L('msgSceneNoActors'));
       return;
     }
-    // 이 회차 캐스팅에서 이 장면 배역의 퍼포머를 자동 결정. 못 찾으면(캐스팅 미입력 등) 풀 첫 퍼포머로 폴백.
-    const auto = autoActorForScene(scene, visitForAuto);
-    selectedScenes.push({ sceneId, actor: (auto && pool.includes(auto)) ? auto : (auto || pool[0]) });
+    // 빈칸('') = 자동: 저장 후에도 그 회차 캐스팅에서 퍼포머를 끌어온다(entryActor). 관리자가 캐스팅을 나중에 넣거나
+    // 고쳐도 기록이 따라간다. 예전엔 이름을 박아 넣었고, 캐스팅이 없으면 풀의 첫 퍼포머가 저장됐다(2026-12-24).
+    selectedScenes.push({ sceneId, actor: '' });
   }
   renderSelected();
 }
@@ -4718,10 +4814,12 @@ function renderSelected() {
       const compRows = scene.composedOf.map((charName, ci) => {
         const pool = getComponentActorPool(charName);
         const cur = (sel.componentActors && sel.componentActors[ci]) || '';
+        const autoNow = (currentCasting && currentCasting[charName]) || '';
         return `
           <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px;">
             <span style="font-family: var(--mono); font-size: 10px; color: var(--gold); min-width: 130px; letter-spacing: 0.1em;">${escapeHtml(charName)}</span>
             <select data-composed-idx="${i}" data-comp-idx="${ci}" style="flex: 1; background: var(--paper); border: 1px solid var(--rule); color: var(--ink); font-family: var(--serif-body); padding: 5px 8px; font-size: 12px;">
+              <option value="" ${cur ? '' : 'selected'}>${escapeHtml(autoNow ? Lf('scAutoCast', { name: autoNow }) : L('scAutoPending'))}</option>
               ${pool.map(a => `<option value="${escapeHtml(a)}" ${a === cur ? 'selected' : ''}>${escapeHtml(a)}</option>`).join('')}
             </select>
           </div>
@@ -4749,6 +4847,7 @@ function renderSelected() {
           <div class="role">${escapeHtml(scene.role)}</div>
         </div>
         <select data-idx="${i}">
+          <option value="" ${sel.actor ? '' : 'selected'}>${escapeHtml((() => { const a = autoActorForScene(scene, { casting: currentCasting || {} }); return a ? Lf('scAutoCast', { name: a }) : L('scAutoPending'); })())}</option>
           ${getSceneActorPool(scene).map(a => `<option value="${escapeHtml(a)}" ${a === sel.actor ? 'selected' : ''}>${escapeHtml(a)}</option>`).join('')}
         </select>
         <button class="remove" data-idx="${i}" title="${L('wordDelete')}">×</button>
@@ -4873,6 +4972,7 @@ function wireCastingSlots(containerSel, prefix, slotsObj, rerender, onChange) {
   }));
 }
 function syncCurrentCasting() {
+  setTimeout(() => { if (selectedScenes.length) renderSelected(); }, 0);   // '자동 · 이름' 표시 갱신(2026-12-24)
   currentCasting = {};
   Object.keys(currentCastingSlots).forEach(ch => {
     const v = slotsToValue(currentCastingSlots[ch]);
@@ -13658,16 +13758,19 @@ document.addEventListener('keydown', (e) => {
 </script>
 <!-- PWA-INSTALL-UI (source: snm_pwa/install_snippet.html) — 앱 설치 / 홈화면 추가 -->
 <style>
-#pwaBar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9000;
- display:none;align-items:center;gap:13px;max-width:calc(100vw - 24px);
+#pwaBar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom, 0px) + 18px);transform:translateX(-50%);z-index:9000;
+ display:none;align-items:center;gap:13px;width:max-content;max-width:calc(100vw - 24px);
  background:var(--paper-raised,#1c1813);border:1px solid var(--gold-dim,#8a7444);
  border-radius:10px;padding:9px 11px 9px 14px;box-shadow:0 10px 30px rgba(0,0,0,.55)}
 #pwaBar .pwa-ico{width:34px;height:34px;border-radius:7px;flex:0 0 auto}
-#pwaBar .pwa-txt{font-family:var(--serif-body,serif);color:var(--ink,#f0ebe0);font-size:13px;line-height:1.3}
+#pwaBar .pwa-txt{flex:1 1 auto;min-width:0;font-family:var(--serif-body,serif);color:var(--ink,#f0ebe0);font-size:13px;line-height:1.3}
 #pwaBar .pwa-txt b{font-family:var(--serif-display,serif);font-style:italic;color:var(--gold,#b89b5e);font-weight:600}
 #pwaBar button{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-#pwaBar .pwa-go{background:var(--gold,#b89b5e);color:#14110d;border:none;border-radius:6px;padding:8px 14px;font-weight:700}
+#pwaBar .pwa-go{white-space:nowrap;flex:0 0 auto;background:var(--gold,#b89b5e);color:#14110d;border:none;border-radius:6px;padding:8px 14px;font-weight:700}
 #pwaBar .pwa-x{background:none;border:none;color:var(--ink-faint,#9a8d72);font-size:19px;line-height:1;padding:2px 4px}
+/* 휴대폰 하단 저장 바가 떠 있으면 설치 바는 숨기고, 새 버전 알림은 저장 바 위로 올린다(2026-12-24). */
+@media (max-width:600px){ body:has(.mobile-save-bar.show) #pwaBar{display:none !important}
+ body:has(.mobile-save-bar.show) #updBar{bottom:calc(env(safe-area-inset-bottom, 0px) + 92px)} }
 #pwaSheet{position:fixed;inset:0;z-index:9001;display:none;background:rgba(0,0,0,.72);
  align-items:center;justify-content:center;padding:20px}
 #pwaSheet .pwa-card{background:var(--paper-raised,#1c1813);border:1px solid var(--gold-dim,#8a7444);
@@ -13688,7 +13791,7 @@ document.addEventListener('keydown', (e) => {
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
   var KEY='mckithan_pwa_dismissed';
-  function dismissed(){ try{ var t=+localStorage.getItem(KEY)||0; return (Date.now()-t) < 7*864e5; }catch(e){ return false; } }
+  function dismissed(){ try{ var t=+localStorage.getItem(KEY)||0; return (Date.now()-t) < 30*864e5; }catch(e){ return false; } }
   function setDismissed(){ try{ localStorage.setItem(KEY, Date.now()); }catch(e){} }
   function standalone(){ return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
   var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
@@ -13710,7 +13813,10 @@ document.addEventListener('keydown', (e) => {
     };
     return bar;
   }
-  function showBar(){ if(dismissed()||standalone())return; buildBar().style.display='flex'; }
+  // 폐막 공지·마일스톤 같은 팝업이나 새 버전 알림이 떠 있으면 겹치지 않게 닫힐 때까지 기다린다(2026-12-24).
+  function busy(){ var u=document.getElementById('updBar');
+    return !!(document.getElementById('closingPopBack') || document.querySelector('.modal-backdrop.open') || (u && u.style.display==='flex')); }
+  function showBar(){ if(dismissed()||standalone())return; if(busy()){ setTimeout(showBar, 3000); return; } buildBar().style.display='flex'; }
 
   function buildSheet(){
     if(sheet) return sheet;
@@ -14065,5 +14171,53 @@ document.addEventListener('keydown', (e) => {
 })();
 </script>
 
+
+<script id="mobileLayoutJs">
+(function(){
+  'use strict';
+  var mq = window.matchMedia('(max-width: 600px)');
+  // 닫기 바(폐막 카운트다운) 높이만큼 아래에 하위 탭을 고정
+  function setCb(){ var c = document.getElementById('closingBar'); var h = c ? c.getBoundingClientRect().height : 0; document.documentElement.style.setProperty('--cb-h', h + 'px'); }
+  setCb(); try { new ResizeObserver(setCb).observe(document.getElementById('closingBar')); } catch (e) {}
+  // 하단 탭바: 위쪽 그룹 탭을 그대로 누른다(기존 로직 재사용)
+  var nav = document.createElement('div'); nav.id = 'mNav'; nav.setAttribute('role', 'navigation'); nav.setAttribute('aria-label', 'Menu');   // <nav>면 기존 'nav' 규칙(margin-bottom)이 걸려 바닥에서 뜬다
+  function parts(gt){ var full = gt.dataset.ko || gt.textContent; var i = full.indexOf(' · '); return { k: i >= 0 ? full.slice(0, i) : full, e: gt.dataset.en || (i >= 0 ? full.slice(i + 3) : full) }; }
+  function build(){
+    nav.innerHTML = '';
+    document.querySelectorAll('.nav-groups .group-tab').forEach(function(gt){
+      if (gt.classList.contains('gt-hidden')) return;
+      var p = parts(gt), b = document.createElement('button'); b.type = 'button'; b.dataset.group = gt.dataset.group;
+      b.innerHTML = (document.documentElement.getAttribute('data-lang') === 'en') ? '<span class="mk">' + p.e + '</span>' : '<span class="mk">' + p.k + '</span><span class="me">' + p.e + '</span>';
+      b.addEventListener('click', function(){ gt.click(); window.scrollTo(0, 0); sync(); });
+      nav.appendChild(b);
+    });
+    sync();
+  }
+  var tabsNav = document.querySelector('.container > nav');
+  function sync(){
+    nav.querySelectorAll('button').forEach(function(b){ var gt = document.querySelector('.group-tab[data-group="' + b.dataset.group + '"]'); b.classList.toggle('on', !!(gt && gt.classList.contains('active'))); });
+    if (mq.matches && tabsNav) { var t = tabsNav.querySelector('.tab.active'); if (t) tabsNav.scrollLeft = Math.max(0, t.offsetLeft - (tabsNav.clientWidth - t.offsetWidth) / 2); }
+  }
+  document.body.appendChild(nav);
+  build();
+  window.addEventListener('load', function(){ setTimeout(build, 300); });
+  new MutationObserver(sync).observe(document.querySelector('.nav-groups'), { subtree: true, attributes: true, attributeFilter: ['class'] });
+  if (tabsNav) new MutationObserver(sync).observe(tabsNav, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  // 언어가 바뀌면(applyLang이 <html data-lang>을 바꾼다) 라벨 다시 그리기
+  new MutationObserver(function(){ build(); if (window.__mCastLab) window.__mCastLab(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+  // 하위 탭을 누르면 그 탭 맨 위로
+  if (tabsNav) tabsNav.addEventListener('click', function(e){ if (mq.matches && e.target.closest('.tab')) window.scrollTo(0, 0); });
+
+  // 기록 탭 캐스팅: 일반 유저는 접어 두고 '직접 고치기'로 연다
+  var cr = document.querySelector('#page-record .casting-record');
+  if (cr) {
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mini-btn m-cast-toggle';
+    function lab(){ btn.textContent = L(cr.classList.contains('m-open') ? 'mCastClose' : 'mCastEdit'); }
+    btn.addEventListener('click', function(){ cr.classList.toggle('m-open'); lab(); });
+    var hint = cr.querySelector('.hint'); (hint || cr.firstElementChild).insertAdjacentElement('afterend', btn); lab();
+    window.__mCastLab = lab;
+  }
+})();
+</script>
 </body>
 </html>
